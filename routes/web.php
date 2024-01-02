@@ -13,6 +13,56 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+// Route::get('/', function () {
+//     return view('example');
+// });
+
 Route::get('/', function () {
-    return view('welcome');
+    return view('home');
 });
+
+// Principal pages
+Route::get('/about', function () {
+    return view('about');
+});
+Route::get('/family', function () {
+    return view('family');
+});
+Route::get('/admin', function () {
+    return view('admin');
+});
+Route::get('/contact', function () {
+    return view('contact');
+});
+Route::get('/forms', function () {
+    return view('forms');
+});
+
+// Forms
+Route::get('/form/enter-person', function () {
+    return view('form.enter-person');
+});
+
+Route::get('/form/enter-spouse', function () {
+    return view('form.enter-spouse');
+});
+
+Route::get('/form/enter-child', function () {
+    return view('form.enter-child');
+});
+
+Route::get('/form/update-person', function () {
+    return view('form.update-person');
+});
+
+Route::get('/form/standard-searches', function () {
+    return view('form.enter-spouse');
+});
+
+
+// Route::get('/components/file-upload', function () {
+//     return view('components.file-upload');
+// });
+
+
+
