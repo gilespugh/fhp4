@@ -19,18 +19,29 @@
         @vite('resources/css/app.css')
         
     </head>
-    <body>
+    <body class="text-green_dark bg-beige_cream mx-8 font-trad_body">
+        <main>
         
-        @isset($heading)
-        {{ $heading }}
-        @endisset
+            @isset($heading)
+            {{ $heading }}
+            @endisset
 
-        @isset($content)
-        {{ $content }}
-        @endisset
+            <div class="flex justify-center md:justify-end">
+                <a href="#" class="btn bg-green_dark border-emerald-500 text-yellow-500 hover:text-yellow-200 font-semibold">Log in</a>
+                <a href="#" class="btn bg-green_dark border-emerald-500 text-yellow-500  hover:text-yellow-200 font-semibold ml-2">Sign up</a>
+            </div>
+
+            @isset($content)
+            {{ $content }}
+            @endisset
+
+            
+
+        </main>
 
         {{-- JS files and Not used Sass  --}}
-        @vite( 'resources/sass/app.scss','resources/js/add-remove.js')
+        @vite( 'resources/sass/app.scss','resources/js/add-remove.js', 'resources/js/dropdown.js')
+
         {{-- jQuery  --}}
         @vite(['resources/js/app.js'])
     </body>

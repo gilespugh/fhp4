@@ -1,3 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.btn {
+    @apply rounded-full py-2 px-3 uppercase text-xs font-bold border-2 cursor-pointer tracking-wider;
+}
+
+.card{
+    @apply rounded bg-white border-gray-200 shadow-md overflow-hidden;
+  }
+  
+  .badge{
+    @apply ml-2 p-2 mt-2 bg-green-500 text-white text-xs uppercase font-bold rounded-full;
+  }
