@@ -1,6 +1,6 @@
-const dropdown = document.querySelector('#down_chevron');
+const dropdown = document.querySelector('#dropdownButton');
 console.log(dropdown);
-const menu = document.querySelector('#menu');
+const menu = document.querySelector('#dropdown');
 console.log(menu);
 
 dropdown.addEventListener('click', (e) => {

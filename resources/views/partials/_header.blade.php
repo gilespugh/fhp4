@@ -27,27 +27,28 @@
                 </a>
               </li>
 
-              <li>
-                <a href="/forms" class="px-4 flex justify-end">
-                  <span>Forms</span>
-                  <svg class="w-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
-                  </svg>
-                </a>
-                <div class="flex justify-center">
-                  <svg class="w-4 ml-2" id="down_chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 5.25 7.5 7.5 7.5-7.5m-15 6 7.5 7.5 7.5-7.5" />
-                  </svg>
-                </div>                   
-                
-                <ul class="text-sm hidden" id="menu" aria-labelledby="navDropdown">
-                    <li><a class="" href="/form.enter-person">Enter a Person</a></li>
-                    <li><a class="" href="/form/enter-spouse">Enter a Spouse</a></li>
-                    <li><a class="" href="/form/enter-child">Enter a Child</a></li>
-                    <li><a class="" href="/form/update-person">Update a Person</a></li>
-                    <li><hr class="dropdown-divider"></li>
-                    <li><a class="" href="/form/standard-search">Database Search</a></li>
-                </ul>
+              <li class="">
+                <div class="w-32 px-0 flex justify-center relative group" >
+                  <a href="/forms" class="flex justify-end">
+                    <span>Forms</span>
+               
+                    <div class="pt-2">
+                      <svg class="w-4 ml-2"  xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 5.25 7.5 7.5 7.5-7.5m-15 6 7.5 7.5 7.5-7.5" />
+                      </svg>
+                    </div>                  
+                  </a>
+
+                  <ul class="items-center bg-white text-xs mt-6 absolute invisible group-hover:visible w-auto">
+                      <li><a class="px-4 py-2 block text-black hover:bg-grey-lighter" href="/form/enter-person">Enter a Person</a></li>
+                      <li><a class="px-4 py-2 block text-black hover:bg-grey-lighter" href="/form/enter-spouse">Enter a Spouse</a></li>
+                      <li><a class="px-4 py-2 block text-black hover:bg-grey-lighter" href="/form/enter-child">Enter a Child</a></li>
+                      <li><a class="px-4 py-2 block text-black hover:bg-grey-lighter" href="/form/update-person">Update a Person</a></li>
+                      <li><hr class="border-t mx-2 border-grey-light"></li>
+                      <li><a class="px-4 py-2 block text-black hover:bg-grey-lighter" href="/form/standard-search">Database Search</a></li>
+                  </ul>
+                    
+                </div>
               </li>
               
               <li>

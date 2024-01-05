@@ -40,9 +40,17 @@
         </main>
 
         {{-- JS files and Not used Sass  --}}
-        @vite( 'resources/sass/app.scss','resources/js/add-remove.js', 'resources/js/dropdown.js')
+        @vite( 'resources/sass/app.scss','resources/js/dropdown.js')
 
         {{-- jQuery  --}}
         @vite(['resources/js/app.js'])
+
+        {{-- JS Script --}}
+        {{-- <script>
+            function toggleDropdown(){
+                let dropdown = document.querySelector('#dropdownButton #dropdown');
+                dropdown.classlist.toggle('hidden');
+            }
+        </script> --}}
     </body>
 </html>
