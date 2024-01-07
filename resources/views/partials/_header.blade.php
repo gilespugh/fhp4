@@ -13,7 +13,7 @@
                 </a>
               </h1>
             </div>
-            <ul class="flex flex-row text-lg text-beige_cream ml-4">
+            <ul class="flex flex-row text-lg text-beige_cream ml-4 pt-4">
               
               <li>
                 <a href="/about" class="px-4 flex justify-end hover:text-yellow-50">
@@ -37,7 +37,7 @@
                     </div>                  
                   </a>
 
-                  <ul class="items-center bg-green-300 text-xs mt-8 absolute invisible group-hover:visible w-auto">
+                  <ul class="items-center bg-green-300 text-xs mt-6 absolute invisible group-hover:visible w-auto">
                       <li><a class="px-4 py-2 block text-black " href="/form/enter-person">Enter a Person</a></li>
                       <li><a class="px-4 py-2 block text-black " href="/form/enter-spouse">Enter a Spouse</a></li>
                       <li><a class="px-4 py-2 block text-black " href="/form/enter-child">Enter a Child</a></li>

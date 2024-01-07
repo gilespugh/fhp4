@@ -47,7 +47,7 @@
                         </div>
                     </div>
                     
-                    <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-sm font-bold hover:text-yellow-300 border border-black cursor-pointer tracking-wider bg-blue-400  focus:shadow-outline"> <input type="submit" value="Submit"></button>
+                    <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-sm font-bold hover:text-yellow-300 border border-black cursor-pointer tracking-wider bg-green-400  focus:shadow-outline"> <input type="submit" value="Submit"></button>
                   </form>
 
             </div>
