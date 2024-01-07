@@ -1,24 +1,22 @@
 <header>
     <div>
-        <div class="bg-green_dark">
+        <div class="bg-khaki">
           <nav class="flex flex-row">
             <div>
-              <h1 class="text-yellow-500 text-base sm:text-xl  md:text-2xl font-bold p-4">
-                <a href="/">Family History</a>
-              </h1>
-            </div>
-            <ul class="flex flex-row text-lg text-beige_cream ml-4">
-              <li>
-                <a href="/" class="px-4 flex justify-end">  
-                  <span>Home</span>
+              <h1 class="text-yellow-500 hover:text-yellow-200 text-base sm:text-xl  md:text-2xl font-bold p-4">
+                <a href="/" class="flex justify-end">
+                  Family History
                   <svg class="w-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
                     <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
                   </svg>
-                </a>
-              </li>
 
+                </a>
+              </h1>
+            </div>
+            <ul class="flex flex-row text-lg text-beige_cream ml-4">
+              
               <li>
-                <a href="/about" class="px-4 flex justify-end">
+                <a href="/about" class="px-4 flex justify-end hover:text-yellow-50">
                   <span>About</span>
                   <svg class="w-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z" />
@@ -28,7 +26,7 @@
               </li>
 
               <li class="">
-                <div class="w-32 px-0 flex justify-center relative group" >
+                <div class="w-32 px-0 flex justify-center relative group hover:text-yellow-50" >
                   <a href="/forms" class="flex justify-end">
                     <span>Forms</span>
                
@@ -39,20 +37,20 @@
                     </div>                  
                   </a>
 
-                  <ul class="items-center bg-white text-xs mt-6 absolute invisible group-hover:visible w-auto">
-                      <li><a class="px-4 py-2 block text-black hover:bg-grey-lighter" href="/form/enter-person">Enter a Person</a></li>
-                      <li><a class="px-4 py-2 block text-black hover:bg-grey-lighter" href="/form/enter-spouse">Enter a Spouse</a></li>
-                      <li><a class="px-4 py-2 block text-black hover:bg-grey-lighter" href="/form/enter-child">Enter a Child</a></li>
-                      <li><a class="px-4 py-2 block text-black hover:bg-grey-lighter" href="/form/update-person">Update a Person</a></li>
+                  <ul class="items-center bg-green-300 text-xs mt-8 absolute invisible group-hover:visible w-auto">
+                      <li><a class="px-4 py-2 block text-black " href="/form/enter-person">Enter a Person</a></li>
+                      <li><a class="px-4 py-2 block text-black " href="/form/enter-spouse">Enter a Spouse</a></li>
+                      <li><a class="px-4 py-2 block text-black " href="/form/enter-child">Enter a Child</a></li>
+                      <li><a class="px-4 py-2 block text-black " href="/form/update-person">Update a Person</a></li>
                       <li><hr class="border-t mx-2 border-grey-light"></li>
-                      <li><a class="px-4 py-2 block text-black hover:bg-grey-lighter" href="/form/standard-search">Database Search</a></li>
+                      <li><a class="px-4 py-2 block text-black " href="/form/standard-search">Database Search</a></li>
                   </ul>
                     
                 </div>
               </li>
               
               <li>
-                <a href="/admin" class="px-4 flex justify-end">            
+                <a href="/admin" class="px-4 flex justify-end hover:text-yellow-50">            
                   
                   <span>Admin</span>
                   <svg class="w-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
@@ -61,7 +59,7 @@
                 </a>
               </li>
               <li>
-                <a href="/contact" class="px-4 flex justify-end">                 
+                <a href="/contact" class="px-4 flex justify-end hover:text-yellow-50">                 
                   <span>Contact</span>
                   <svg class="w-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />

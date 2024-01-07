@@ -14,34 +14,13 @@
 
             <div class="mt-4 grid grid-cols-6 gap-4">
                 <div class="col-start-2 col-span-4 ...">
-                    <p class="lead"><strong>The core purpose of this site is to provide a repository of our family history.</strong></p> 
-                            <p class="my-3">In the process it aims to meet a number of objectives:</p> 
-                            <ul class="mx-3 list-disc">
-                                <li>To provide a forum to which everyone can contribute their family knowledge;</li>
-                                <li>To provide an accessible shared record of current and past family;</li>
-                                <li>To provide an interesting resource on who our forebears are and what they have done</li>
-                            </ul> 
-                            <p class="mt-3">If you have any suggestions for additional functionality or content on the site, do contact me via the contacts section and I will investigate.  The nature of programming is that some things can be done easily and others take a long time, so turnaround time of agreed changes might be variable!  
-                            </p> 
-
-                            <h3 class="mt-4 text-xl">What one can do with the database</h3>
-                            <div class="badge">
-                                <svg class="inline-block w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
-                                </svg>
-                                <span>Review Documents</span>
-                            </div>
-
+                    <p class="">My name is Giles Pugh and, for context, I am married to Beverley, am the son of Alastair and Sylvia and have three children.  We are based in rural Kent as is the family of my late uncle and aunt, Geoffrey and Wendy Pugh. I have developed this site for two reasons.  First, to create a test bed for software development (I completed a computer sciences degree at a mature age); second, to gather together details of our diverse and interesting family.</p>
+                    <p class="mt-3">If you have any suggestions for additional functionality or content on the site, do contact me via the <a href="/contact" class="text-blue-800 underline underline-offset-2 font-medium" >Contact</a> page and I will explore it further.  The nature of programming is that some things can be done surprisingly easily and others take rather longer, so the speed of turnaround of agreed changes might be variable!  
+                    </p> 
+                    <p class="mt-3">I am interested to hear about the family in different locations, so do get in touch initially via the <a href="/contact" class="text-blue-800 underline underline-offset-2 font-medium" >Contact</a> page to let me know about you and your family circle, and do register to add your details to the family record!</p>
+                                         
                 </div>
             </div>
-            
-                    
-            
-                           
-                            
-                    
-
-                    
 
 
     </x-slot>

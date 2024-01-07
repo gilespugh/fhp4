@@ -7,7 +7,7 @@
         @include('partials._header')
         
         <div class="text-center mt-5">
-            <h1>Update Person</h1>
+            <h1 class="text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Update Person</h1>
         </div>   
     </x-slot>
     
