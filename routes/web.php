@@ -38,10 +38,13 @@ Route::get('/forms', function () {
     return view('forms');
 });
 // Form Navigation
-Route::get('/form_navigation/select-person-entry', function () {
-    return view('form_navigation.select-person-entry');
+Route::get('/form_navigation/select-spouse-one', function () {
+    return view('form_navigation.select-spouse-one');
 });
 
+Route::get('/form_navigation/select-child-add-spouse', function () {
+    return view('form_navigation.select-child-add-spouse');
+});
 
 // Forms
 Route::get('/form/enter-person', function () {

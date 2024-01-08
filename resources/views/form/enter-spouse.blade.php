@@ -180,6 +180,13 @@
                 <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Mother last name" aria-label="Mother last name">
             </div>
         </div>
+
+        <div class="mt-8 grid grid-cols-12 gap-4">
+            <div class="col-start-2 col-span-5 ...">
+                <p class="pl-2 underline decoration-solid font-semibold">Additional Information</p>
+            </div>
+        </div>
+
         <div class="mt-10 grid grid-cols-12 gap-4">
             <div class="col-start-2 col-span-10 ..."> 
                 <textarea class="w-full h-16 px-3 py-2 text-base text-gray-700 placeholder-gray-400 border rounded-lg focus:shadow-outline" placeholder="Comment or additional information" aria-label="Comment"></textarea>                        
@@ -229,7 +236,19 @@
                     <button type="button" class="px-6 bg-khaki border-2 border-black text-yellow-500 hover:text-yellow-200 font-semibold rounded-full"> Remove </button>
                 </div>
             </div>
-        </div>                   
+        </div>  
+        
+        <div class="mt-8 grid grid-cols-12 gap-4">
+            <div class="col-start-2 col-span-5 ...">
+                <p class="pl-2 underline decoration-solid font-semibold">Sources</p>
+            </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-12 gap-4">
+            <div class="col-start-2 col-span-10 ..."> 
+                <textarea class="w-full h-16 px-3 py-2 text-base text-gray-700 placeholder-gray-400 border rounded-lg focus:shadow-outline" placeholder="Please give as much information as possible on your sources e.g. Birth/Marriage/Death Certificates, other documents, archives and records, census, interviews." aria-label="Sources"></textarea>                        
+            </div>
+        </div>
 
         <div class="mt-4 grid grid-cols-12 gap-4">
             <div class="col-start-2 col-span-5 ...">

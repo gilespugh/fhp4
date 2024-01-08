@@ -8,38 +8,59 @@
         @include('partials._header')
         
         <div class="text-center mt-5">
-            <h1 class="text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Child Entry Form</h1>
+            <h1 class="text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold"> Entry of a Child</h1>
         </div>   
     </x-slot>
     
     <x-slot name="content">
         
-        <h2 class="mt-4">Add a child</h2>
-        <form class="row g-3">   
+        <div class=" mt-4 grid grid-cols-12 gap-4">
+            <div class="col-start-2 col-span-10 ... ">            
+                <p class="italic text-center mt-6 px-4">Thank you for coming to this page to enter the child of a couple into the system.  When you have submitted the details on the person, we will ask you if you would also like to add another of their children or add another spouse/partner.</p>
+            </div>
+        </div>
 
-            <div class="row">
-                <div class="col">
-                    <input type="text" class="form-control" placeholder="First name *" aria-label="First name " required>
-                </div>
-                <div class="col">
-                    <input type="text" class="form-control" placeholder="Last name *" aria-label="Last name *" required>
+        <form action="upload.php" method="post" enctype="multipart/form-data"> 
+        {{-- Adjust file name, see inter alia https://www.w3schools.com/php/php_file_upload.asp --}}
+            <div class=" mt-4 grid grid-cols-12 gap-4">
+                <div class="col-start-2 col-span-5 ...">
+                    <h2 class="text-2xl font-semibold">Enter a child of a couple </h2>
+                    <p class="italic">Fields marked with <span class="text-red-500">*</span> are required</p>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-6">
-                <input type="text" class="form-control" placeholder="Middle names" aria-label="Middle names">
+
+            <div class="mt-8 grid grid-cols-12 gap-4">
+                <div class="col-start-2 col-span-5 ...">
+                    <p class="pl-2 underline decoration-solid font-semibold">Names</p>
                 </div>
-                <div class="col-6 pt-2">
-                    <input type="radio" id="adopted" name="adopted" value="">
-                    <label class="px-2"   for="adopted">Click button if adopted by parents</label><br>
-                </div>                       
             </div>
-            
-            <div class="row">
-                <div class="col-6">
-                <input type="text" class="form-control" placeholder="Nickname e.g. Bob, Liz" aria-label="Nickname">
+
+            <div class="mt-4 grid grid-cols-12 gap-4">                    
+                <div class="col-start-2 col-span-5 ...">                       
+                    <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="First name *" aria-label="First name" required>
                 </div>
-                <div class="col-6 pt-2">
+                <div class="col-start-7 col-span-5 ...">
+                    <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Last name *" aria-label="Last name" required>
+                </div> 
+            </div>                                       
+            <div class="mt-4 grid grid-cols-12 gap-4"> 
+                <div class="col-start-2 col-span-5 ...">
+                    <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Middle names" aria-label="Middle names">
+                </div>                     
+            </div>
+            <div class="mt-4 grid grid-cols-12 gap-4">
+                <div class="col-start-2 col-span-5 ...">
+                    <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Previous or maiden name" aria-label="Previous or maiden name">
+                </div>
+                <div class="col-start-7 col-span-5 ...">
+                    <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Second previous name" aria-label="Second previous name">
+                </div>
+            </div>
+            <div class="mt-4 grid grid-cols-12 gap-4">
+                <div class="col-start-2 col-span-5 ...">
+                <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Nickname e.g. Bob, Liz" aria-label="Nickname">
+                </div>
+                <div class="col-start-7 col-span-5 ...">
                     <label for="gender" class="px-2">Gender:</label>
                         <select id="gender">
                             <option value="male">Male</option>
@@ -48,112 +69,144 @@
                         </select>
                 </div>                       
             </div>
-            <div class="row">
-                <div class="col-6">
-                    <div class="row">
-                        <div class="col-8 ">
-                            <label class="px-2" for="d_o_b" >Date of Birth <sup>*</sup> <i>(if only year known use 1st Jan)</i></label>
-                        </div>
-                        <div class="col-4 ">
-                            <input type="date" class="form-control" id="d_o_b"  aria-describedby="Date of Birth">
-                        </div>
-                    </div>                       
-                </div>
-                <div class="col ">
-                <input type="text" class="form-control" placeholder="Place of Birth" aria-describedby="Place of Birth">
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-6">
-                    <div class="row">
-                        <div class="col-8 ">
-                            <label class="px-2" for="d_o_d" >Date of Death <i>(if only year known use 1st Jan)</i></label>
-                        </div>
-                        <div class="col-4 ">
-                            <input type="date" class="form-control" id="d_o_d"  aria-describedby="Date of Death">
-                        </div>
-                    </div>    
-                </div>
-                <div class="col">
-                <input type="text" class="form-control" placeholder="Place of Death" aria-label="Place of Death">
+
+            <div class="mt-8 grid grid-cols-12 gap-4">
+                <div class="col-start-2 col-span-5 ...">
+                    <p class="pl-2 underline decoration-solid font-semibold">Lifespan</p>
                 </div>
             </div>
 
-            <div class="row">
-                <div class="col"> {{-- Textarea needs investigating --}}
-                    <input type="textarea" class="form-control" placeholder="Comment or additional information"  rows="20"  aria-label="Comment">
+            <div class="mt-4 grid grid-cols-12 gap-4">
+                <div class="col-start-2 col-span-5 ...">
+                    <label class="pl-2" for="d_o_b" >Date of Birth <span class="text-red-500">*</span> <span class="italic text-sm">(if only year known, use 1st Jan)</span></label>
+                
+                    <input type="date" class="pl-2" id="d_o_b"  aria-describedby="Date of Birth">
+                
+                </div>                                                
+                <div class="col-start-7 col-span-5 ...">
+                    <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Place of Birth" aria-describedby="Place of Birth">
+                </div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-12 gap-4">
+                <div class="col-start-2 col-span-5 ...">
+                    <label class="px-2" for="d_o_d" >Date of Death <span class="italic text-sm">(if only year known, use 1st Jan)</span></label>
+                    <input type="date" class="" id="d_o_d"  aria-describedby="Date of Death">                               
+                </div>
+                <div class="col-start-7 col-span-5 ...">
+                <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Place of Death" aria-describedby="Place of Death">
+                </div>
+            </div>
+
+            <div class="mt-8 grid grid-cols-12 gap-4">
+                <div class="col-start-2 col-span-5 ...">
+                    <p class="pl-2 underline decoration-solid font-semibold">Parents</p>
+                </div>
+            </div>
+
+            <div class=" grid grid-cols-12 gap-4"> 
+                <div class="col-start-7 col-span-5 ...">
+                    <input type="radio" id="adopted" name="adopted" value="">
+                    <label class="px-2"   for="adopted">Click button if adopted by parents</label><br>
+                </div>                       
+            </div>
+
+            <div class="mt-4 grid grid-cols-12 gap-4">
+                <div class="col-start-2 col-span-5 ...">
+                <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Father first name" aria-label="Father first name">
+                </div>
+                <div class="col-start-7 col-span-5 ...">
+                <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Father last name" aria-label="Father last name">
+                </div>
+            </div>
+            <div class="mt-4 grid grid-cols-12 gap-4">
+                <div class="col-start-2 col-span-5 ...">
+                    <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Mother first name" aria-label="Mother first name">
+                </div>
+                <div class="col-start-7 col-span-5 ...">
+                    <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Mother last name" aria-label="Mother last name">
+                </div>
+            </div>
+
+            <div class="mt-8 grid grid-cols-12 gap-4">
+                <div class="col-start-2 col-span-5 ...">
+                    <p class="pl-2 underline decoration-solid font-semibold">Additional Information</p>
+                </div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-12 gap-4">
+                <div class="col-start-2 col-span-10 ..."> 
+                    <textarea class="w-full h-16 px-3 py-2 text-base text-gray-700 placeholder-gray-400 border rounded-lg focus:shadow-outline" placeholder="Comment or additional information" aria-label="Comment"></textarea>                        
                 </div>
             </div>
 
         {{-- Uploads --}}
-            <div class="ms-5">
-                <div class="mainupload row pt-3">
-                    <div class="col-3">
-                        <label class="bg-primary text-light px-3" for="fileToUpload">Upload a document: </label>
-                    </div>
-                    <div class="col-4">
-                        <input type="file"  name="fileToUpload" id="fileToUpload">
-                    </div>
-                    <div class="col-3">
-                        <button type="button" class="btn btn-success btn-doc-add"> Add another document</button>
-                    </div>
-                    <div class="col-2">
-                    </div>
+            <div class="mainupload mt-4 grid grid-cols-12 gap-4">                    
+                <div class="col-start-2 col-span-5 ...">
+                    <label class="pl-3" for="fileToUpload">Upload a document: </label>
+                    <input type="file"  name="fileToUpload" id="fileToUpload">
                 </div>
-
-                <div class="clone row pt-2" style="display: none">                         
-                    <div class="duplicate">
-                        <div class="row py-2">
-                            <div class="col-3" >
-                                <label class="bg-primary text-light px-3" for="fileToUpload">Upload a document: </label>
-                            </div>
-                            <div class="col-4">    
-                                <input type="file" name="fileToUpload" id="fileToUpload">
-                            </div>
-                            <div class="col-3">
-                                <button type="button" class="btn btn-danger btn-doc-remove "> Remove </button>                        
-                            </div>
-                            <div class="col-2">
-                            </div>
-                        </div>
-                    </div>                   
+                <div class="col-start-7 col-span-5 ...">
+                    <button type="button" class=" px-6 bg-khaki border-2 border-black text-yellow-500 hover:text-yellow-200 font-semibold rounded-full"> Add another document</button>
                 </div>
             </div>
 
-            <div class="ms-5">
-                <div class="imageupload row pt-3">
-                    <div class="col-3">
-                        <label class="bg-primary text-light px-3" for="uploadImage">Upload an image: </label>
+            <div class="clone mt-4 grid grid-cols-12 gap-4" style="display: none">                         
+                <div class="duplicate">
+                    <div class="col-start-2 col-span-5 ...">                            
+                        <label class="pl-3" for="fileToUpload">Upload a document: </label>                               
+                        <input type="file" name="fileToUpload" id="fileToUpload">                            
                     </div>
-                    <div class="col-4">
-                        <input type="file"  name="uploadImage" id="uploadImage">
+                    <div class="col-start-7 col-span-5 ...">
+                        <button type="button" class="px-6 bg-khaki border-2 border-black text-yellow-500 hover:text-yellow-200 font-semibold rounded-full"> Remove </button>                        
                     </div>
-                    <div class="col-3">
-                        <button type="button" class="btn btn-success btn-image-add"> Add another image</button>
-                    </div>
-                    <div class="col-2">
-                    </div>
+                </div>                   
+            </div>
+            
+            <div class="imageupload mt-4 grid grid-cols-12 gap-4">
+                <div class="col-start-2 col-span-5 ...">
+                    <label class="pl-3" for="uploadImage">Upload an image: </label>
+                    <input type="file"  name="uploadImage" id="uploadImage">
                 </div>
-                
-                <div class="imageclone pt-2" style="display: none">
-                    <div class="image_duplicate">
-                        <div class="row py-2">                        
-                            <div class="col-3 ">
-                                <label class="bg-primary text-light px-3" for="uploadImage">Upload an image: </label>
-                            </div>
-                            <div class="col-4">
-                                <input type="file" name="uploadImage" id="uploadImage">
-                            </div>
-                            <div class="col-3">
-                                <button type="button" class="btn btn-danger btn-image-remove"> Remove </button>
-                            </div>
-                            <div class="col-2">
-                            </div>
-                        </div>
-                    </div>                   
+                <div class="col-start-7 col-span-5 ...">
+                    <button type="button" class="px-6 bg-khaki border-2 border-black text-yellow-500 hover:text-yellow-200 font-semibold rounded-full"> Add another image</button>
                 </div>
             </div>
-                
+            
+            <div class="imageclone pt-2" style="display: none">
+                <div class="image_duplicate">
+                    <div class="col-start-2 col-span-5 ...">                        
+                        <label class="pl-3" for="uploadImage">Upload an image: </label>
+                        <input type="file" name="uploadImage" id="uploadImage">
+                    </div>
+                    <div class="col-start-7 col-span-5 ...">
+                        <button type="button" class="px-6 bg-khaki border-2 border-black text-yellow-500 hover:text-yellow-200 font-semibold rounded-full"> Remove </button>
+                    </div>
+                </div>
+            </div> 
+            
+            <div class="mt-8 grid grid-cols-12 gap-4">
+                <div class="col-start-2 col-span-5 ...">
+                    <p class="pl-2 underline decoration-solid font-semibold">Sources</p>
+                </div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-12 gap-4">
+                <div class="col-start-2 col-span-10 ..."> 
+                    <textarea class="w-full h-16 px-3 py-2 text-base text-gray-700 placeholder-gray-400 border rounded-lg focus:shadow-outline" placeholder="Please give as much information as possible on your sources e.g. Birth/Marriage/Death Certificates, other documents, archives and records, census, interviews." aria-label="Sources"></textarea>                        
+                </div>
+            </div>
+            
+            <div class="mt-4 grid grid-cols-12 gap-4">
+                <div class="col-start-2 col-span-5 ...">
+                    <p class="text-base italic">Please submit this person, then you will have an opportunity to add another child or another spouse/partner.</p>                         
+                </div>
+                <div class="col-start-7 col-span-5 ...">
+                    <button type="submit" class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Submit</button>
+                </div>
+            </div>
+
         </form>
+
     </x-slot>
 </x-layout.guest>
