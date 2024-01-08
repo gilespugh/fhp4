@@ -38,7 +38,7 @@
                   </a>
 
                   <ul class="items-center bg-green-300 text-xs mt-6 absolute invisible group-hover:visible w-auto">
-                      <li><a class="px-4 py-2 block text-black " href="/form/enter-person">Enter a Person</a></li>
+                      <li><a class="px-4 py-2 block text-black " href="/form_navigation/select-person-entry">Enter a Person</a></li>
                       <li><a class="px-4 py-2 block text-black " href="/form/enter-spouse">Enter a Spouse</a></li>
                       <li><a class="px-4 py-2 block text-black " href="/form/enter-child">Enter a Child</a></li>
                       <li><a class="px-4 py-2 block text-black " href="/form/update-person">Update a Person</a></li>

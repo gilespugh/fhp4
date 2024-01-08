@@ -186,18 +186,64 @@
             </div>
         </div>
 
+        {{-- Uploads --}}
+        <div class="mainupload mt-4 grid grid-cols-12 gap-4">                    
+            <div class="col-start-2 col-span-5 ...">
+                <label class="pl-3" for="fileToUpload">Upload a document: </label>
+                <input type="file"  name="fileToUpload" id="fileToUpload">
+            </div>
+            <div class="col-start-7 col-span-5 ...">
+                <button type="button" class=" px-6 bg-khaki border-2 border-black text-yellow-500 hover:text-yellow-200 font-semibold rounded-full"> Add another document</button>
+            </div>
+        </div>
+
+        <div class="clone mt-4 grid grid-cols-12 gap-4" style="display: none">                         
+            <div class="duplicate">
+                <div class="col-start-2 col-span-5 ...">                            
+                    <label class="pl-3" for="fileToUpload">Upload a document: </label>                               
+                    <input type="file" name="fileToUpload" id="fileToUpload">                            
+                </div>
+                <div class="col-start-7 col-span-5 ...">
+                    <button type="button" class="px-6 bg-khaki border-2 border-black text-yellow-500 hover:text-yellow-200 font-semibold rounded-full"> Remove </button>                        
+                </div>
+            </div>                   
+        </div>
+
+        <div class="imageupload mt-4 grid grid-cols-12 gap-4">
+            <div class="col-start-2 col-span-5 ...">
+                <label class="pl-3" for="uploadImage">Upload an image: </label>
+                <input type="file"  name="uploadImage" id="uploadImage">
+            </div>
+            <div class="col-start-7 col-span-5 ...">
+                <button type="button" class="px-6 bg-khaki border-2 border-black text-yellow-500 hover:text-yellow-200 font-semibold rounded-full"> Add another image</button>
+            </div>
+        </div>
+
+        <div class="imageclone pt-2" style="display: none">
+            <div class="image_duplicate">
+                <div class="col-start-2 col-span-5 ...">                        
+                    <label class="pl-3" for="uploadImage">Upload an image: </label>
+                    <input type="file" name="uploadImage" id="uploadImage">
+                </div>
+                <div class="col-start-7 col-span-5 ...">
+                    <button type="button" class="px-6 bg-khaki border-2 border-black text-yellow-500 hover:text-yellow-200 font-semibold rounded-full"> Remove </button>
+                </div>
+            </div>
+        </div>                   
+
         <div class="mt-4 grid grid-cols-12 gap-4">
             <div class="col-start-2 col-span-5 ...">
                 <p class="text-base italic">Submit this person, then next you will have an opportunity to add one or more of the couple's children.</p>                         
             </div>
-        </div>
-        <div class="mt-4 mb-8 grid grid-cols-12 gap-4">    
-            <div class="col-start-2 col-span-5 ...">
-                <button type="submit" class="px-6 h-10 bg-khaki border-2 border-red-400 text-yellow-500 hover:text-yellow-200 font-semibold uppercase rounded-full">Submit</button>
+            <div class="col-start-7 col-span-5 ...">
+                <button type="submit" class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Submit</button>
             </div>
         </div>
     
         </form>
+
+        <div class="mb-10"></div>
+
     </x-slot>
 
 </x-layout.guest>

@@ -37,6 +37,11 @@ Route::get('/contact', function () {
 Route::get('/forms', function () {
     return view('forms');
 });
+// Form Navigation
+Route::get('/form_navigation/select-person-entry', function () {
+    return view('form_navigation.select-person-entry');
+});
+
 
 // Forms
 Route::get('/form/enter-person', function () {

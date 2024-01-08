@@ -26,6 +26,13 @@
                     <p class="italic">Fields marked with <span class="text-red-500">*</span> are required</p>
                 </div>
             </div>
+
+            <div class="mt-8 grid grid-cols-12 gap-4">
+                <div class="col-start-2 col-span-5 ...">
+                    <p class="pl-2 underline decoration-solid font-semibold">Names</p>
+                </div>
+            </div>
+
             <div class="mt-4 grid grid-cols-12 gap-4">                    
                 <div class="col-start-2 col-span-5 ...">                       
                     <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="First name *" aria-label="First name" required>
@@ -37,11 +44,7 @@
             <div class="mt-4 grid grid-cols-12 gap-4"> 
                 <div class="col-start-2 col-span-5 ...">
                     <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Middle names" aria-label="Middle names">
-                </div>
-                <div class="col-start-7 col-span-5 ...">
-                    <input type="radio" id="adopted" name="adopted" value="">
-                    <label class="px-2"   for="adopted">Click button if adopted by parents</label><br>
-                </div>                       
+                </div>                     
             </div>
             <div class="mt-4 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">
@@ -64,6 +67,13 @@
                         </select>
                 </div>                       
             </div>
+
+            <div class="mt-8 grid grid-cols-12 gap-4">
+                <div class="col-start-2 col-span-5 ...">
+                    <p class="pl-2 underline decoration-solid font-semibold">Lifespan</p>
+                </div>
+            </div>
+
             <div class="mt-4 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">
                     <label class="pl-2" for="d_o_b" >Date of Birth <span class="text-red-500">*</span> <span class="italic text-sm">(if only year known, use 1st Jan)</span></label>
@@ -85,6 +95,20 @@
                 <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Place of Death" aria-describedby="Place of Death">
                 </div>
             </div>
+
+            <div class="mt-8 grid grid-cols-12 gap-4">
+                <div class="col-start-2 col-span-5 ...">
+                    <p class="pl-2 underline decoration-solid font-semibold">Parents</p>
+                </div>
+            </div>
+
+            <div class=" grid grid-cols-12 gap-4"> 
+                <div class="col-start-7 col-span-5 ...">
+                    <input type="radio" id="adopted" name="adopted" value="">
+                    <label class="px-2"   for="adopted">Click button if adopted by parents</label><br>
+                </div>                       
+            </div>
+
             <div class="mt-4 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">
                 <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Father first name" aria-label="Father first name">
@@ -102,7 +126,7 @@
                 </div>
             </div>
             <div class="mt-4 grid grid-cols-12 gap-4">
-                <div class="col-start-2 col-span-10 ..."> {{-- Textarea needs investigating --}}
+                <div class="col-start-2 col-span-10 ..."> 
                     <textarea class="w-full h-16 px-3 py-2 text-base text-gray-700 placeholder-gray-400 border rounded-lg focus:shadow-outline" placeholder="Comment or additional information" aria-label="Comment"></textarea>                        
                 </div>
             </div>
@@ -154,10 +178,10 @@
             
             <div class="mt-4 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">
-                    <p class="text-base">Enter this person, you will next have an opportunity to add one or more spouses and one or more children.</p>                         
+                    <p class="text-base italic">Enter this person, you will next have an opportunity to add one or more spouses and one or more children.</p>                         
                 </div>
                 <div class="col-start-7 col-span-5 ...">
-                    <button type="submit" class="px-6 h-10 bg-khaki border-2 border-red-400 text-yellow-500 hover:text-yellow-200 font-semibold uppercase rounded-full">Submit</button>
+                    <button type="submit" class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Submit</button>
                 </div>
             </div>
 

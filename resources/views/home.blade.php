@@ -35,7 +35,7 @@
                     <li class="my-3">Then to find out information on any family member or complete family units, there is a Database Search Form. Use this to:</li>
                     <ul class="ml-5 list-none">
                         <li class="my-2">Find information about an individual and access any written biographical details or images lodged in the cloud.</li>
-                        <li class="my-2">Find information on someone's family (parents, spouse, children), this links from family to family.</li>
+                        <li class="my-2">Find information on someone's family (parents, spouse, children) in the form of a chart, which links from family to family.</li>
                         <li class="my-2">See a complete family tree.</li>                        
                     </ul>
                     <p class="ml-2">Depending on the nature of the information sought, it is presented as a table, a document or image, or a chart.</p>
