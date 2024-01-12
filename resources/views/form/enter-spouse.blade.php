@@ -15,7 +15,7 @@
 
     <x-slot name="content">
 
-        <div class=" mt-4 grid grid-cols-12 gap-4">
+        <div class=" mt-0 grid grid-cols-12 gap-4">
             <div class="col-start-2 col-span-10 ... ">            
                 <p class="italic text-center mt-6 px-4">The next step is to enter whether the family member had a spouse or partner into the system.  When you have submitted the details on the spouse/partner, we will ask you if you would also like to add some brief details of the couple's children.</p>
             </div>
@@ -30,7 +30,7 @@
             </div>
         </div>
 
-        <div class="mt-8 grid grid-cols-12 gap-4">
+        <div class="mt-4 grid grid-cols-12 gap-4">
             <div class="col-start-2 col-span-5 ...">
                 <p class="pl-2 underline decoration-solid font-semibold">Names</p>
             </div>
@@ -185,6 +185,33 @@
             <div class="col-start-2 col-span-5 ...">
                 <p class="pl-2 underline decoration-solid font-semibold">Additional Information</p>
             </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-12 gap-4">
+            <div class="col-start-2 col-span-5 ...">
+                <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Qualifications and medals" aria-label="Qualifications">
+            </div> 
+            <div class="col-start-7 col-span-5 ...">
+                <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Country of domicile" aria-label="Country of domicile">
+            </div>         
+        </div>
+
+        <div class="mt-4 grid grid-cols-12 gap-4">
+            <div class="col-start-2 col-span-5 ...">
+                <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Occupation 1" aria-label="Occupation 1">
+            </div> 
+            <div class="col-start-7 col-span-5 ...">
+                <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Occupation 2" aria-label="Occupation 2">
+            </div> 
+        </div>
+        
+        <div class="mt-4 grid grid-cols-12 gap-4">
+            <div class="col-start-2 col-span-5 ...">
+                <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Occupation 3" aria-label="Occupation 4">
+            </div> 
+            <div class="col-start-7 col-span-5 ...">
+                <textarea  class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Other Occupations" aria-label="Other Occupations"></textarea>
+            </div> 
         </div>
 
         <div class="mt-10 grid grid-cols-12 gap-4">

@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
 
 /*
 |--------------------------------------------------------------------------
@@ -28,16 +29,21 @@ Route::get('/about', function () {
 Route::get('/family', function () {
     return view('family');
 });
-Route::get('/admin', function () {
-    return view('admin');
-});
+
+
 Route::get('/contact', function () {
     return view('contact');
 });
+
 Route::get('/forms', function () {
     return view('forms');
 });
+
 // Form Navigation
+Route::get('/form_navigation/select-next-entry', function () {
+    return view('form_navigation.select-next-entry');
+});
+
 Route::get('/form_navigation/select-spouse-one', function () {
     return view('form_navigation.select-spouse-one');
 });
@@ -68,9 +74,6 @@ Route::get('/form/standard-searches', function () {
 });
 
 
-// Route::get('/components/file-upload', function () {
-//     return view('components.file-upload');
-// });
 
 
 
