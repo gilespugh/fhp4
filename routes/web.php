@@ -70,10 +70,16 @@ Route::get('/form/update-person', function () {
 });
 
 Route::get('/form/standard-searches', function () {
-    return view('form.enter-spouse');
+    return view('form.standard-searches');
 });
 
+Route::get('/form/enter-address', function () {
+    return view('form.enter-address');
+});
 
+Route::get('/form/enter-occupation', function () {
+    return view('form.enter-occupation');
+});
 
 
 

@@ -154,7 +154,7 @@
             </div>
             <div class="mt-4 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">
-                    <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Occupation 3" aria-label="Occupation 4">
+                    <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Occupation 3" aria-label="Occupation 3">
                 </div> 
                 <div class="col-start-7 col-span-5 ...">
                     <textarea  class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Other Occupations" aria-label="Other Occupations"></textarea>
@@ -219,8 +219,11 @@
             </div>
 
             <div class="mt-4 grid grid-cols-12 gap-4">
-                <div class="col-start-2 col-span-10 ..."> 
-                    <textarea class="w-full h-16 px-3 py-2 text-base text-gray-700 placeholder-gray-400 border rounded-lg focus:shadow-outline" placeholder="Please give as much information as possible on each source e.g. Birth/Marriage/Death Certificates, other documents, archives and records, census, interviews.  Please relate the source to the item of information included in the form." aria-label="Sources"></textarea>                        
+                <div class="col-start-2 col-span-5 ...">
+                    <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Links to sources" aria-label="Occupation 1">
+                </div>
+                <div class="col-start-7 col-span-5 ..."> 
+                    <textarea class="w-full h-16 px-3 py-2 text-base text-gray-700 placeholder-gray-400 border rounded-lg focus:shadow-outline" placeholder="Please give source citations or, as much information as possible on each source.  This might for example include Birth/Marriage/Death Certificates, other documents, censuses, archives and parish records, census, interviews and where available their HTTP links.  Please relate the source to the item of information included in the form." aria-label="Sources"></textarea>                        
                 </div>
             </div>
             
