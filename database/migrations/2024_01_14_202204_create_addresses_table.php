@@ -13,6 +13,17 @@ return new class extends Migration
     {
         Schema::create('addresses', function (Blueprint $table) {
             $table->id();
+            $table->string('building_name_no');
+            $table->string('road_name');
+            $table->string('village_area_of_town');
+            $table->string('town_city');
+            $table->string('county_state');
+            $table->string('postal_code');
+            $table->string('country');
+            $table->string('landline_telephone');
+            $table->string('mobile_telephone');
+            $table->string('email');
+            $table->string('other_address_details');
             $table->timestamps();
         });
     }

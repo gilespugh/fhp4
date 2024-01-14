@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('address_people', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('address_id');
+            $table->foreignId('person_id');
+            $table->date('start_date');
+            $table->date('end_date');
             $table->timestamps();
         });
     }

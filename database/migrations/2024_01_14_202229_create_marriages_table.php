@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('marriages', function (Blueprint $table) {
             $table->id();
+            $table->boolean('married');
+            $table->boolean('civil_partner');
+            $table->boolean('long_term_relationship');
+            $table->date('marriage_date');
+            $table->string('marriage_location');
+            $table->date('divorce_date');
             $table->timestamps();
         });
     }
