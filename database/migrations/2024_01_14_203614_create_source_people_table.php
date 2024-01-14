@@ -11,14 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('marriages', function (Blueprint $table) {
+        Schema::create('source_people', function (Blueprint $table) {
             $table->id();
-            $table->boolean('married');
-            $table->boolean('civil_partner');
-            $table->boolean('long_term_relationship');
-            $table->date('marriage_date');
-            $table->string('marriage_location');
-            $table->date('divorce_date');
             $table->timestamps();
         });
     }
@@ -28,6 +22,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('marriage');
+        Schema::dropIfExists('source_people');
     }
 };
