@@ -12,8 +12,14 @@ class AddressPerson extends Model
 
     protected $guarded = ['id'];
 
+    public function address(): BelongsTo
+    {
+        return $this->belongsTo(Address::class);
+    }
+
     public function person(): BelongsTo
     {
         return $this->belongsTo(Person::class);
     }
+   
 }

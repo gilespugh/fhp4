@@ -10,7 +10,7 @@ class Child extends Model
 {
     use HasFactory;
 
-    protected $guarded = ['child_id'];
+    protected $guarded = ['id'];
 
     public function parents(): BelongsTo
     {
