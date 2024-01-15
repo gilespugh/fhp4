@@ -26,8 +26,13 @@ Route::get('/', function () {
 Route::get('/about', function () {
     return view('about');
 });
-Route::get('/family', function () {
-    return view('family');
+
+Route::get('/forms', function () {
+    return view('forms');
+});
+
+Route::get('/admin', function () {
+    return view('admin');
 });
 
 
@@ -35,9 +40,7 @@ Route::get('/contact', function () {
     return view('contact');
 });
 
-Route::get('/forms', function () {
-    return view('forms');
-});
+
 
 // Form Navigation
 Route::get('/form_navigation/select-next-entry', function () {
