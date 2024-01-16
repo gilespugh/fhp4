@@ -30,12 +30,7 @@ return new class extends Migration
             $table->foreignId('mother_person_id');
             $table->string('qualifs_medals');
             $table->string('country_of_domicile');
-            $table->foreignId('occupation_id');
             $table->longText('comment');
-            $table->foreignId('document_person_id');
-            $table->foreignId('image_person_id');
-            $table->foreignId('source_person_id');
-            $table->foreignId('address_person_id');
             $table->timestamps();
         });
     }
