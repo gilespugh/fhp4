@@ -16,11 +16,11 @@ return new class extends Migration
             $table->string('title');
             $table->string('first_name');
             $table->string('last_name');
-            $table->text('middle_names');
-            $table->text('previous_or_maiden_names');
-            $table->text('previous_name2');
-            $table->string('nickname');
-            $table->enum('gender', ['male', 'female', 'other']);
+            $table->string('middle_names', 2000);
+            $table->string('previous_or_maiden_names', 2000);
+            $table->string('previous_name2', 2000);
+            $table->string('nickname', 1000);
+            $table->string('gender');
             $table->date('date_of_birth');
             $table->string('place_of_birth');
             $table->date('date_of_death');
@@ -30,7 +30,7 @@ return new class extends Migration
             $table->foreignId('mother_person_id');
             $table->string('qualifs_medals');
             $table->string('country_of_domicile');
-            $table->longText('comment');
+            $table->text('comment');
             $table->timestamps();
         });
     }

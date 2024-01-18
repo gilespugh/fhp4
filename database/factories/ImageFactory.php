@@ -17,7 +17,7 @@ class ImageFactory extends Factory
     public function definition(): array
     {
         return [
-            'document_link' => $this->faker->imageUrl,
+            'image_link' => $this->faker->imageUrl,
         ];
     }
 }

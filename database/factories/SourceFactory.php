@@ -17,7 +17,7 @@ class SourceFactory extends Factory
     public function definition(): array
     {
         return [
-            'source_commentary'  => $this->faker->paragraphs,
+            'source_commentary'  => $this->faker->text,
         ];
     }
 }

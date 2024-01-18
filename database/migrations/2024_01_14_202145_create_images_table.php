@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('images', function (Blueprint $table) {
             $table->id();
-            $table->ipAddress('document_link');
+            $table->string('image_link', 4096);
             $table->timestamps();
         });
     }

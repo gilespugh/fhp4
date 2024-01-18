@@ -18,6 +18,7 @@ class PersonFactory extends Factory
     public function definition(): array
     {
         return [
+            'title' => $this->faker->word,
             'first_name' => $this->faker->word,
             'last_name' => $this->faker->word,
             'middle_names' => $this->faker->sentence,
@@ -33,7 +34,7 @@ class PersonFactory extends Factory
             'father_person_id'=> Person::factory(),
             'mother_person_id'=> Person::factory(),
             'qualifs_medals' => $this->faker->randomLetter,
-            'country_of_domicile'  => $this->faker->country,
+            'country_of_domicile' => $this->faker->country,
             'comment' => $this->faker->sentence,
         ];
     }

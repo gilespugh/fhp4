@@ -17,7 +17,7 @@ class AddressFactory extends Factory
     public function definition(): array
     {
         return [
-            'building_name_no' => $this->faker->sentence,
+            'building_name_no' => $this->faker->numerify,
             'road_name' => $this->faker->streetName,
             'village_area_of_town' => $this->faker->city,
             'town_city' => $this->faker->city,
@@ -25,7 +25,7 @@ class AddressFactory extends Factory
             'postal_code' => $this->faker->postcode,
             'country' => $this->faker->country,
             'landline_telephone' => $this->faker->numerify,
-            'mobile_telephone' => $this->faker->word,
+            'mobile_telephone' => $this->faker->numerify,
             'email' => $this->faker->email,
             'other_address_details' => $this->faker->sentence,
         ];

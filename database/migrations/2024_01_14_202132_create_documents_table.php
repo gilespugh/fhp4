@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('documents', function (Blueprint $table) {
             $table->id();
-            $table->ipAddress('document_link');
+            $table->string('document_link', 4096);
             $table->timestamps();
         });
     }

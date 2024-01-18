@@ -19,7 +19,7 @@ class ImagePersonFactory extends Factory
     public function definition(): array
     {
         return [
-            'document_id' => Image::factory(),
+            'image_id' => Image::factory(),
             'person_id' => Person::factory(),
         ];
     }
