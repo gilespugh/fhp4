@@ -26,8 +26,8 @@ return new class extends Migration
             $table->date('date_of_death');
             $table->string('place_of_death');
             $table->boolean('adopted');
-            $table->foreignId('father_person_id');
-            $table->foreignId('mother_person_id');
+            // $table->foreignId('father_person_id');
+            // $table->foreignId('mother_person_id');
             $table->string('qualifs_medals');
             $table->string('country_of_domicile');
             $table->text('comment');

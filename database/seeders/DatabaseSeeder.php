@@ -44,6 +44,5 @@ class DatabaseSeeder extends Seeder
         Person::factory()->count(10)->create();
         Source::factory()->count(10)->create();
         SourcePerson::factory()->count(10)->create();
-
     }
 }
