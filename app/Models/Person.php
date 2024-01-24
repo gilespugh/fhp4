@@ -44,14 +44,15 @@ class Person extends Model
         return $this->hasMany(SourcePerson::class, 'person_id');
     }
 
-    // public function father(): HasOne
-    // {
-    //     return $this->hasOne(Person::class, 'person_id');
-    // }
+    public function father_id()
+    {
+    return $this->hasOne(SELF::class, 'father_id');
+    }
 
-    // public function mother(): HasOne
-    // {
-    //     return $this->hasOne(Person::class, 'person_id');
-    // }
+    public function mother_id()
+    {
+    return $this->hasOne(SELF::class, 'mother_id');
+    }
+
 
 }

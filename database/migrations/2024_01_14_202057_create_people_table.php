@@ -13,24 +13,28 @@ return new class extends Migration
     {
         Schema::create('people', function (Blueprint $table) {
             $table->id();
-            $table->string('title');
+            $table->string('title')->nullable();
             $table->string('first_name');
             $table->string('last_name');
-            $table->string('middle_names', 2000);
-            $table->string('previous_or_maiden_names', 2000);
-            $table->string('previous_name2', 2000);
-            $table->string('nickname', 1000);
+            $table->string('middle_names', 2000)->nullable();
+            $table->string('previous_or_maiden_names', 2000)->nullable();
+            $table->string('previous_name2', 2000)->nullable();
+            $table->string('nickname', 1000)->nullable();
             $table->string('gender');
             $table->date('date_of_birth');
-            $table->string('place_of_birth');
-            $table->date('date_of_death');
-            $table->string('place_of_death');
-            $table->boolean('adopted');
-            // $table->foreignId('father_person_id');
-            // $table->foreignId('mother_person_id');
-            $table->string('qualifs_medals');
-            $table->string('country_of_domicile');
-            $table->text('comment');
+            $table->string('place_of_birth')->nullable();
+            $table->date('date_of_death')->nullable();
+            $table->string('place_of_death')->nullable();
+            $table->boolean('adopted')->nullable();
+            $table->string('father_first_name')->nullable();
+            $table->string('father_last_name')->nullable();
+            $table->string('mother_first_name')->nullable();
+            $table->string('mother_last_name')->nullable();
+            $table->unsignedBigInteger('father_id')->nullable();
+            $table->unsignedBigInteger('mother_id')->nullable();
+            $table->string('qualifs_medals')->nullable();
+            $table->string('country_of_domicile')->nullable();
+            $table->text('comment')->nullable();
             $table->timestamps();
         });
     }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PersonController;
 use Illuminate\Support\Facades\Route;
 use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
 
@@ -83,6 +84,9 @@ Route::get('/form/enter-address', function () {
 Route::get('/form/enter-occupation', function () {
     return view('form.enter-occupation');
 });
+
+//Database Controllers
+Route::get('/person', [PersonController::class, 'create'])->name('person.create');
 
 
 
