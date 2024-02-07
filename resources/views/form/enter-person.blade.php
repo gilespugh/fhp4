@@ -37,10 +37,10 @@
 
             <div class="mt-4 grid grid-cols-12 gap-4">                    
                 <div class="col-start-2 col-span-5 ...">                       
-                    <input type="text" name="title" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Title" aria-label="First name" required>
-                </div>
-        
-            </div>    
+                    <input type="text" name="title" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Title" aria-label="Title" required>
+                </div>        
+            </div> 
+
             <div class="mt-4 grid grid-cols-12 gap-4">                    
                 <div class="col-start-2 col-span-5 ...">                       
                     <input type="text" name="first_name" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="First name *" aria-label="First name" required>
@@ -56,7 +56,7 @@
             </div>
             <div class="mt-4 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">
-                    <input type="text" name="previous_or_maiden_names" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Previous or maiden name" aria-label="Previous or maiden name">
+                    <input type="text" name="previous_or_maiden_name" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Previous or maiden name" aria-label="Previous or maiden name">
                 </div>
                 <div class="col-start-7 col-span-5 ...">
                     <input type="text" name="previous_name2" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Second previous name" aria-label="Second previous name">
@@ -66,6 +66,7 @@
                 <div class="col-start-2 col-span-5 ...">
                 <input type="text" name="nickname" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Nickname e.g. Bob, Liz" aria-label="Nickname">
                 </div>
+
                 <div class="col-start-7 col-span-5 ...">
                     <label for="gender" class="px-2">Gender:</label>
                         <select id="gender" name="gender" >
@@ -98,7 +99,7 @@
             <div class="mt-4 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">
                     <label class="px-2" for="d_o_d" >Date of Death <span class="italic text-sm">(if only year known, use 1st Jan)</span></label>
-                    <input type="date" name="date_of_death"class="" id="d_o_d"  aria-describedby="Date of Death">                               
+                    <input type="date" name="date_of_death" class="" id="d_o_d"  aria-describedby="Date of Death">                               
                 </div>
                 <div class="col-start-7 col-span-5 ...">
                 <input type="text" name="place_of_death" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Place of Death" aria-describedby="Place of Death">
@@ -144,33 +145,33 @@
 
             <div class="mt-4 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">
-                    <input type="text" name="" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Qualifications and medals" aria-label="Qualifications">
+                    <input type="text" name="qualifs_medals" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Qualifications and medals" aria-label="Qualifications">
                 </div> 
                 <div class="col-start-7 col-span-5 ...">
-                    <p  class="w-full h-7 px-3 text-sm italic" name="">Give the initials of qualifications and medals here.  If they are less well-known or non-UK please give details in 'Comment and Additional Information' below.</p>
+                    <p  class="w-full h-7 px-3 text-sm italic" >Give the initials of qualifications and medals here.  If they are less well-known or non-UK please give details in 'Comment and Additional Information' below.</p>
                 </div>         
             </div>
 
             <div class="mt-10 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">
-                    <input type="text" name="" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Country of domicile" aria-label="Country of domicile">
+                    <input type="text" name="country_of_domicile" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Country of domicile" aria-label="Country of domicile">
                 </div> 
                 <div class="col-start-7 col-span-5 ...">
-                    <p  class="w-full h-7 px-3 text-sm italic" name="">Give the principal country of domicile here.  You will have the opportunity later to add address details using a dedicated form.</p>
+                    <p  class="w-full h-7 px-3 text-sm italic" >Give the principal country of domicile here.  You will have the opportunity later to add address details using a dedicated form.</p>
                 </div> 
             </div>
             <div class="mt-10 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">
-                    <input type="text" name="" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Principal Occupation" aria-label="Principal Occupation">
+                    <input type="text" name="principal_occupation" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Principal Occupation" aria-label="Principal Occupation">
                 </div> 
                 <div class="col-start-7 col-span-5 ...">
-                    <p  class="w-full h-7 px-3 text-sm italic" name="">Give the principal occupation here if known.  You will also have the opportunity later to add more details about occupations using a dedicated form.</p>
+                    <p  class="w-full h-7 px-3 text-sm italic">Give the principal occupation here if known.  You will also have the opportunity later to add more details about occupations using a dedicated form.</p>
                 </div> 
             </div>
 
             <div class="mt-10 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-10 ..."> 
-                    <textarea class="w-full h-16 px-3 py-2 text-base text-gray-700 placeholder-gray-400 border rounded-lg focus:shadow-outline" name="" placeholder="Comment or additional information" aria-label="Comment"></textarea>                        
+                    <textarea class="w-full h-16 px-3 py-2 text-base text-gray-700 placeholder-gray-400 border rounded-lg focus:shadow-outline" name="comment" placeholder="Comment or additional information" aria-label="Comment"></textarea>                        
                 </div>
             </div>
 
@@ -189,7 +190,7 @@
                 <div class="duplicate">
                     <div class="col-start-2 col-span-5 ...">                            
                         <label class="pl-3" for="fileToUpload">Upload a document: </label>                               
-                        <input type="file" name="fileToUpload" id="fileToUpload">                            
+                        <input type="file" name="fileToUpload2" id="fileToUpload">                            
                     </div>
                     <div class="col-start-7 col-span-5 ...">
                         <button type="button" class="px-6 bg-khaki border-2 border-black text-yellow-500 hover:text-yellow-200 font-semibold rounded-full"> Remove </button>                        
@@ -227,19 +228,10 @@
 
             <div class="mt-4 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">
-                    <input type="text" name="" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Links to sources" aria-label="Links to Sources">
+                    <textarea class="w-full h-16 px-3 py-2 text-base text-gray-700 placeholder-gray-400 border rounded-lg focus:shadow-outline" rows="10" name="sources" placeholder="Source information." aria-label="Source information"></textarea>
                 </div>
                 <div class="col-start-7 col-span-5 ..."> 
-                    <p class="w-full h-16 px-3 py-2 text-sm italic text-gray-700 placeholder-gray-400 border rounded-lg focus:shadow-outline" rows="4" name=""  aria-label="">Please add any HTTP links to sources here.</p>                        
-                </div>
-            </div>
-
-            <div class="mt-4 grid grid-cols-12 gap-4">
-                <div class="col-start-2 col-span-5 ...">
-                    <textarea class="w-full h-16 px-3 py-2 text-base text-gray-700 placeholder-gray-400 border rounded-lg focus:shadow-outline" rows="10" name="" placeholder="Source information." aria-label="Source information"></textarea>
-                </div>
-                <div class="col-start-7 col-span-5 ..."> 
-                    <p class="w-full h-8 px-3 py-2 text-sm italic text-gray-700 border rounded-lg" rows="10" name="" aria-label="Sources">Please add here source citations and as many references as possible to source documents that relate to each input field, such as Birth/Marriage/Death Certificates, censuses, parish records, personal accounts etc.</p>                        
+                    <p class="w-full h-8 px-3 py-2 text-sm italic text-gray-700 border rounded-lg" rows="10" name="sources" aria-label="Sources">Please add here source citations, HTTP links ( 'url' ), and as many references as possible to source documents and relate them to each input field.  These include but are not limited to Birth/Marriage/Death Certificates, censuses, parish records, personal accounts etc.</p>                        
                 </div>
             </div>
             

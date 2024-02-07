@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('first_name');
             $table->string('last_name');
             $table->string('middle_names', 2000)->nullable();
-            $table->string('previous_or_maiden_names', 2000)->nullable();
+            $table->string('previous_or_maiden_name', 2000)->nullable();
             $table->string('previous_name2', 2000)->nullable();
             $table->string('nickname', 1000)->nullable();
             $table->string('gender');
@@ -34,7 +34,14 @@ return new class extends Migration
             $table->unsignedBigInteger('mother_id')->nullable();
             $table->string('qualifs_medals')->nullable();
             $table->string('country_of_domicile')->nullable();
+            $table->string('principal_occupation')->nullable();
             $table->text('comment')->nullable();
+            $table->text('sources')->nullable();
+            $table->string('partner_type')->nullable();
+            $table->date('date_of_marriage')->nullable();
+            $table->string('place_of_marriage')->nullable();
+            $table->date('date_of_divorce')->nullable();
+            
             $table->timestamps();
         });
     }

@@ -86,7 +86,7 @@ Route::get('/form/enter-occupation', function () {
 });
 
 //Database Controllers
-Route::get('/person', [PersonController::class, 'create'])->name('person.create');
+Route::get('/form.enter-person', [PersonController::class, 'store'])->name('person.create');
 
 
 
