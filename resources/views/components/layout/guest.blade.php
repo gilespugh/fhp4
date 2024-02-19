@@ -14,7 +14,7 @@
        
         <!-- Fonts -->       
         <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-
+        <script src="https://kit.fontawesome.com/a978a3ca7c.js" crossorigin="anonymous"></script>
         <!-- Styles -->
         @vite('resources/css/app.css')
         

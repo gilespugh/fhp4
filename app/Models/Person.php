@@ -54,17 +54,17 @@ class Person extends Model
     return $this->hasOne(SELF::class, 'mother_id');
     }
 
-    public function insert() {
+    // public function insert() {
 
-        $person = new Person;
+    //     $person = new Person;
     
-        $person->first_name = "Giles";
-        $person->last_name = "Pugh";
+    //     $person->first_name = "Giles";
+    //     $person->last_name = "Pugh";
     
-        $person->save();
+    //     $person->save();
     
-        echo "Insert Successful!";
+    //     echo "Insert Successful!";
     
-    }
+    // }
 
 }

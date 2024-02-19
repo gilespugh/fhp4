@@ -1,7 +1,10 @@
 <?php
 
-use App\Http\Controllers\PersonController;
+use Illuminate\Http\Request;
+use Faker\Provider\da_DK\Person;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PersonController;
+use App\Http\Controllers\SearchidController;
 use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
 
 /*
@@ -15,10 +18,7 @@ use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
 |
 */
 
-// Route::get('/', function () {
-//     return view('example');
-// });
-
+//PAGE VIEWS
 Route::get('/', function () {
     return view('home');
 });
@@ -41,9 +41,11 @@ Route::get('/contact', function () {
     return view('contact');
 });
 
+/*
+* FORM NAVIGATION
+*/
 
-
-// Form Navigation
+// Form: Select Next Entry
 Route::get('/form_navigation/select-next-entry', function () {
     return view('form_navigation.select-next-entry');
 });
@@ -56,9 +58,103 @@ Route::get('/form_navigation/select-child-add-spouse', function () {
     return view('form_navigation.select-child-add-spouse');
 });
 
-// Forms
+// Form Navigation - Search ID Form
+Route::get('/form_navigation/search-id', function () {
+    return view('form_navigation.search-id');
+});
+
+// Form Navigation - Search For Id
+Route::get('/people/show', [PersonController::class, 'show'])->name('SearchId.show');
+
+
+
+
+/*
+* CRUD FOR ALL FORMS
+*
+*/
+// Common Resource Routes:
+// index - Show all listings
+// show - Show single listing
+// create - Show form to create new listing
+// store - Store new listing
+// edit - Show form to edit listing
+// update - Update listing
+// destroy - Delete listing  
+
+
+/*
+* CRUD - PERSON
+*/
+
+// // Universal resource controller
+// Route::resource('/people', PersonController::class);
+
+// Show All People
+Route::get('/people/index', [PersonController::class, 'index']);
+
+// Show Create Form
+Route::get('/people/create', [PersonController::class, 'create']);
+
+// Store Person Data
+Route::post('/people', [PersonController::class, 'store']);
+
+// Select Person to Edit
+Route::get('/people/index', [PersonController::class, 'index']);
+
+// Show Edit Form
+Route::get('/people/{person}/edit', [PersonController::class, 'edit'])->name('people.edit');
+
+
+// Update Person
+Route::put('/people/{person}', [PersonController::class, 'update']);
+
+// Delete Listing
+Route::delete('/people/{person}', [PersonController::class, 'destroy']);
+
+// Manage Listings
+Route::get('/people/manage', [PersonController::class, 'manage']);
+
+
+// Show Single Person
+Route::get('/people/{person}', [PersonController::class, 'show'])->name('a_person');
+
+/*
+* USER DISPLAY
+*/
+
+// // Show Register/Create Form
+// Route::get('/register', [UserController::class, 'create'])->middleware('guest');
+
+// // Create New User
+// Route::post('/users', [UserController::class, 'store']);
+
+// // Log User Out
+// Route::post('/logout', [UserController::class, 'logout'])->middleware('auth');
+
+// // Show Login Form
+// Route::get('/login', [UserController::class, 'login'])->name('login')->middleware('guest');
+
+// // Log In User
+// Route::post('/users/authenticate', [UserController::class, 'authenticate']);
+
+
+
+/* 
+* SIMPLE FORM DISPLAY
+*/
+
+// Form - Show Person
 Route::get('/form/enter-person', function () {
     return view('form.enter-person');
+});
+
+// Route::get('/form/enter-person', function () {
+//     return view('form.enter-spouse');
+// });
+
+Route::get('/form/enter-spouse', function () {
+    return view('form.enter-spouse');
 });
 
 Route::get('/form/enter-spouse', function () {
