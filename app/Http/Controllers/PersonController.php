@@ -121,7 +121,7 @@ class PersonController extends Controller
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
             'middle_names' => 'string|nullable',
-            'previous_or_maiden_names' => 'string|nullable',
+            'previous_or_maiden_name' => 'string|nullable',
             'previous_name2' => 'string|nullable',
             'nickname' => 'string|nullable',
             'gender' => 'string|nullable',
@@ -158,9 +158,6 @@ class PersonController extends Controller
     {
         return view('people.edit', ['person' => $person]);
 
-        // return view('people.edit', [
-        //     'people' => Person::where('first_name','=', request()->first_name )->where('last_name', request()->last_name)->get()
-        // ]);
     }
 
     /**
@@ -168,12 +165,15 @@ class PersonController extends Controller
      */
     public function update(Request $request, Person $person)
     {
+        //dump($person->id,$person->first_name,$person->last_name, $person->previous_or_maiden_name );
+
         $formFields = $request->validate([
+            
             'title' => 'string|nullable',
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
             'middle_names' => 'string|nullable',
-            'previous_or_maiden_names' => 'string|nullable',
+            'previous_or_maiden_name' => 'string|nullable',
             'previous_name2' => 'string|nullable',
             'nickname' => 'string|nullable',
             'gender' => 'string|nullable',
@@ -199,17 +199,27 @@ class PersonController extends Controller
 
         $person->update($formFields);
 
-        return redirect('/');
+        //return redirect('/');
 
-        // return back()->with('message', 'Listing updated successfully');
+        return back()->with('message', 'Listing updated successfully');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Person $person)
     {
-        //
+        // // Make sure logged in user is owner
+        // if($listing->user_id != auth()->id()) {
+        //     abort(403, 'Unauthorized Action');
+        // }
+        
+        // if($listing->logo && Storage::disk('public')->exists($listing->logo)) {
+        //     Storage::disk('public')->delete($listing->logo);
+        // }
+        $person->delete();
+
+        return redirect('/')->with('message', 'Person deleted successfully');
     }
 
 }

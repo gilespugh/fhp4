@@ -107,12 +107,12 @@ Route::get('/people/{person}/edit', [PersonController::class, 'edit'])->name('pe
 
 
 // Update Person
-Route::put('/people/{person}', [PersonController::class, 'update']);
+Route::put('/people/{person}', [PersonController::class, 'update'])->name('people.update');
 
-// Delete Listing
-Route::delete('/people/{person}', [PersonController::class, 'destroy']);
+// Delete Person
+Route::delete('/people/{person}', [PersonController::class, 'destroy'])->name('people.destroy');
 
-// Manage Listings
+// Manage People
 Route::get('/people/manage', [PersonController::class, 'manage']);
 
 

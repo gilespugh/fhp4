@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('previous_or_maiden_name', 2000)->nullable();
             $table->string('previous_name2', 2000)->nullable();
             $table->string('nickname', 1000)->nullable();
-            $table->string('gender');
+            $table->string('gender')->nullable();
             $table->date('date_of_birth');
             $table->string('place_of_birth')->nullable();
             $table->date('date_of_death')->nullable();

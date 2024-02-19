@@ -39,7 +39,7 @@
 
             <div class="mt-4 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">
-                    <input type="text" name="title" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Title" aria-label="Title" value="{{old('title')}}" required>
+                    <input type="text" name="title" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Title" aria-label="Title" value="{{old('title')}}">
 
                     @error('title')
                         <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -122,7 +122,7 @@
             <div class="mt-4 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">
                     <label class="pl-2" for="d_o_b">Date of Birth <span class="text-red-500">*</span> <span class="italic text-sm">(if only year known, use 1st Jan)</span></label>
-                    <input type="date" name="date_of_birth" class="pl-2" id="d_o_b" aria-describedby="Date of Birth" value="{{old('date_of_birth')}}">
+                    <input type="date" name="date_of_birth" class="pl-2" id="d_o_b" aria-describedby="Date of Birth" value="{{old('date_of_birth')}}" required>
 
                     @error('date_of_birth')
                         <p class="text-red-500 text-xs mt-1">{{$message}}</p>

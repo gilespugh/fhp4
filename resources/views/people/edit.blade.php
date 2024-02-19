@@ -19,8 +19,8 @@
                 <p class="italic text-center px-4"></p>
             </div>
         </div>
-    
-        <form method="POST" action="/people/{{ $person->id }}" name="person" enctype="multipart/form-data">
+
+        <form method="POST" action="{{ route('people.update', [$person->id]) }}" name="person" enctype="multipart/form-data">
             {{-- Adjust file name, see inter alia https://www.w3schools.com/php/php_file_upload.asp --}}
             @csrf
             @method('PUT')
