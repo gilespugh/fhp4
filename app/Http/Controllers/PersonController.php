@@ -204,6 +204,11 @@ class PersonController extends Controller
         return back()->with('message', 'Listing updated successfully');
     }
 
+    public function delete(Person $person)
+    {
+        return view('people.delete', ['person' => $person]);
+    }
+
     /**
      * Remove the specified resource from storage.
      */
@@ -217,6 +222,8 @@ class PersonController extends Controller
         // if($listing->logo && Storage::disk('public')->exists($listing->logo)) {
         //     Storage::disk('public')->delete($listing->logo);
         // }
+
+        
         $person->delete();
 
         return redirect('/')->with('message', 'Person deleted successfully');
