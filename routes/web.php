@@ -105,11 +105,13 @@ Route::get('/people/index', [PersonController::class, 'index']);
 // Show Edit Form
 Route::get('/people/{person}/edit', [PersonController::class, 'edit'])->name('people.edit');
 
-
 // Update Person
 Route::put('/people/{person}', [PersonController::class, 'update'])->name('people.update');
 
-// Delete Person
+// Show Delete Form
+Route::get('/people/{person}/delete', [PersonController::class, 'delete'])->name('people.delete');
+
+// Destroy a Person Entry
 Route::delete('/people/{person}', [PersonController::class, 'destroy'])->name('people.destroy');
 
 // Manage People

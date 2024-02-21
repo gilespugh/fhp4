@@ -226,7 +226,7 @@ class PersonController extends Controller
         
         $person->delete();
 
-        return redirect('/')->with('message', 'Person deleted successfully');
+        return redirect('/')->with('success', 'Person deleted successfully');
     }
 
 }

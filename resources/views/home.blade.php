@@ -9,6 +9,9 @@
         
         <div class="text-center mt-5">
             <h1 class="text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Welcome to the Our Family History Website</h1>
+            <div class="mt-4">
+                @include('partials._success-message')
+            </div>
         </div>   
     </x-slot>
     

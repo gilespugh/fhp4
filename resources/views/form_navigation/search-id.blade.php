@@ -1,21 +1,21 @@
 <x-layout.guest>
 
     <x-slot name="title">
-        Person to Edit
+        Person to Find
     </x-slot>
 
     <x-slot name="heading">
         @include('partials._header')
         
         <div class="text-center mt-5">
-            <h1 class="text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Select the Person To Update</h1>
+            <h1 class="text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Find a Person's Details</h1>
         </div>   
     </x-slot>
     
     <x-slot name="content">
         
         <div class="text-center ">            
-            <p class="px-3">Please enter below the First Name and Last Name of the Person you want to update.</p>
+            <p class="px-3">Please enter below the First Name and Last Name of the Person you are searching for.</p>
         </div>
       
         {{-- {{ route('search.index') }} --}}
@@ -40,7 +40,7 @@
             </div>
                         
             <div class="mt-6 flex justify-center">
-                <button type="submit" class="w-52 h-16 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Find Update Form</button>
+                <button type="submit" class="w-52 h-16 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Find Person</button>
             </div>
         </form> 
  
