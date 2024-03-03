@@ -5,9 +5,13 @@
 
         <h3 class=" text-yellow-400 text-base sm:text-lg  md:text-xl lg:text-2xl font-bold p-2">Database Entry: {{ $person->first_name }} {{ $person->last_name }}</h3>
         
-        <a href="{{ route('people.edit', [$person->id]) }}"> <button class="bg-beige_cream hover:bg-green-400 text-red-600 text-xl font-bold py-2 my-2 mx-6 px-4 rounded-full border border-black ">
-            <i class="fa-solid fa-pencil mx-3 pt-2 "></i> Edit
-        </button></a>
+        <form method="GET" action="{{ route('people.edit', $person->id) }}">
+            @csrf
+             
+            <button class="bg-beige_cream hover:bg-green-400 text-red-600 text-xl font-bold py-2 my-2 mx-6 px-4 rounded-full border border-black ">
+                <i class="fa-solid fa-pencil mx-3 pt-2 "></i> Edit
+            </button>
+        </form>
 
         <form method="POST" action="{{ route('people.destroy', $person->id) }}">
             @csrf

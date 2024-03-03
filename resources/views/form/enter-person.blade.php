@@ -20,7 +20,7 @@
             </div>
         </div>
 
-        <form action="{{ route('person.create') }}" name="person" method="post" enctype="multipart/form-data"> 
+        <form action="{{ route('person.store') }}" name="person" method="post" enctype="multipart/form-data"> 
         {{-- Adjust file name, see inter alia https://www.w3schools.com/php/php_file_upload.asp --}}
             <div class=" mt-4 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">

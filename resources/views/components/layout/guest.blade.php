@@ -1,3 +1,5 @@
+@inject('carbon', 'Carbon\Carbon')
+
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
@@ -5,7 +7,6 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        {{-- <title>{{ config('app.name', 'Family History Project') }}</title> --}}
         <title>
             @isset($title)
                 {{ $title }}
@@ -21,7 +22,7 @@
     </head>
     <body class="text-green_dark bg-beige_cream mx-8 font-trad_body">
         <main>
-        
+            
             @isset($heading)
             {{ $heading }}
             @endisset
@@ -38,6 +39,14 @@
             
 
         </main>
+        <footer class="flex flex-row justify-center mt-32 mb-8">
+            <div class="flex text-sm font-bold">
+                <a href="/privacy-policy"  class="hover:text-red-400"><p> Privacy Policy</p></a>
+                <p class="mx-10">&copy; {{ $carbon->year }} Giles Pugh - All Rights Reserved</p>
+                <a href="/contact" class="hover:text-red-400"><p> Contact</p></a>
+            </div>
+        </footer>
+
 
         {{-- JS files and Not used Sass  --}}
         @vite( 'resources/sass/app.scss','resources/js/dropdown.js')

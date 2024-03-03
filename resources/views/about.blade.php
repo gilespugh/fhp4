@@ -19,10 +19,10 @@
 
                 <p class="mt-3">The site has been developed for two reasons.  First, to gather together details of our diverse and interesting family.  Second, to create a test bed for me to try out new software development techniques. </p>
                 
-                <p class="mt-3">If you have any suggestions for additional functionality or content on the site, do contact me via the <a href="/contact" class="text-blue-800 underline underline-offset-2 font-medium" >Contact</a> page.  The nature of programming is that some things can be done surprisingly easily and others take rather longer, so the speed of turnaround of agreed changes may be vary.  
+                <p class="mt-3">If you have any suggestions for additional functionality or content on the site, do contact me via the <a href="/contact" class="text-blue-800 underline underline-offset-2 font-medium" >Contact</a> page.  The nature of programming is that some things can be done surprisingly easily and others take rather longer, so the speed of turnaround of agreed changes may vary.  
                 </p> 
 
-                <p class="mt-3">It will be interesting to hear about the family in different locations, so do get in touch via the <a href="/contact" class="text-blue-800 underline underline-offset-2 font-medium" >Contact</a> page to let me know about you and your immediate family circle, and do register to add your details to the family record!</p>
+                <p class="mt-3">It will be interesting to hear about the family in different locations, so do get in touch via the <a href="/contact" class="text-blue-800 underline underline-offset-2 font-medium" >Contact</a> page to let me know about you and your immediate family circle, and do add your details to the family record!</p>
                                         
             </div>
         </div>

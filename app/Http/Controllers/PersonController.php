@@ -10,81 +10,7 @@ use Illuminate\Support\Facades\DB;
 
 class PersonController extends Controller
 {
-        
     
-        // // Store Listing Data
-        // public function store(Request $request) {
-        //     $formFields = $request->validate([
-        //         'title' => 'required',
-        //         'company' => ['required', Rule::unique('listings', 'company')],
-        //         'location' => 'required',
-        //         'website' => 'required',
-        //         'email' => ['required', 'email'],
-        //         'tags' => 'required',
-        //         'description' => 'required'
-        //     ]);
-    
-        //     if($request->hasFile('logo')) {
-        //         $formFields['logo'] = $request->file('logo')->store('logos', 'public');
-        //     }
-    
-        //     $formFields['user_id'] = auth()->id();
-    
-        //     Listing::create($formFields);
-    
-        //     return redirect('/')->with('message', 'Listing created successfully!');
-        // }
-    
-        // // Show Edit Form
-        // public function edit(Listing $listing) {
-        //     return view('listings.edit', ['listing' => $listing]);
-        // }
-    
-        // // Update Listing Data
-        // public function update(Request $request, Listing $listing) {
-        //     // Make sure logged in user is owner
-        //     if($listing->user_id != auth()->id()) {
-        //         abort(403, 'Unauthorized Action');
-        //     }
-            
-        //     $formFields = $request->validate([
-        //         'title' => 'required',
-        //         'company' => ['required'],
-        //         'location' => 'required',
-        //         'website' => 'required',
-        //         'email' => ['required', 'email'],
-        //         'tags' => 'required',
-        //         'description' => 'required'
-        //     ]);
-    
-        //     if($request->hasFile('logo')) {
-        //         $formFields['logo'] = $request->file('logo')->store('logos', 'public');
-        //     }
-    
-        //     $listing->update($formFields);
-    
-        //     return back()->with('message', 'Listing updated successfully!');
-        // }
-    
-        // // Delete Listing
-        // public function destroy(Listing $listing) {
-        //     // Make sure logged in user is owner
-        //     if($listing->user_id != auth()->id()) {
-        //         abort(403, 'Unauthorized Action');
-        //     }
-            
-        //     if($listing->logo && Storage::disk('public')->exists($listing->logo)) {
-        //         Storage::disk('public')->delete($listing->logo);
-        //     }
-        //     $listing->delete();
-        //     return redirect('/')->with('message', 'Listing deleted successfully');
-        // }
-    
-        // // Manage Listings
-        // public function manage() {
-        //     return view('listings.manage', ['listings' => auth()->user()->listings()->get()]);
-        // }
-
     /**
      * Show a list of all of the application's people.
      */
@@ -99,7 +25,7 @@ class PersonController extends Controller
     public function show(){
    
         return view('people.show', [
-            'people' => Person::where('first_name','=', request()->first_name )->where('last_name', request()->last_name)->get()
+            'people' => Person::where('first_name','=', request()->first_name)->where('last_name', request()->last_name)->get()
         ]);
     }
 
@@ -145,9 +71,11 @@ class PersonController extends Controller
             'updated_at' => 'date',
         ]);
 
-        Person::create($formFields);
+        $person = Person::create($formFields);
+        $firstPersonId = $person->id;
+        $full_name = $person->first_name . ' ' . $person->last_name;
 
-        return redirect('/');
+        return redirect( route('selectNextEntries.show',['firstPersonId' => $firstPersonId, 'full_name' => $full_name ]) )->with('success', 'Person stored successfully');
     }
 
 
@@ -165,7 +93,6 @@ class PersonController extends Controller
      */
     public function update(Request $request, Person $person)
     {
-        //dump($person->id,$person->first_name,$person->last_name, $person->previous_or_maiden_name );
 
         $formFields = $request->validate([
             
@@ -201,7 +128,7 @@ class PersonController extends Controller
 
         //return redirect('/');
 
-        return back()->with('message', 'Listing updated successfully');
+        return back()->with('success', 'Entry edited successfully');
     }
 
     public function delete(Person $person)
@@ -228,5 +155,4 @@ class PersonController extends Controller
 
         return redirect('/')->with('success', 'Person deleted successfully');
     }
-
 }

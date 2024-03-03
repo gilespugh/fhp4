@@ -16,9 +16,7 @@
         
         <div class="text-center ">            
             <p class="px-3">Please enter below the First Name and Last Name of the Person you are searching for.</p>
-        </div>
-      
-        {{-- {{ route('search.index') }} --}}
+        </div>     
     
         <form method="GET" action="\people\show" name="find_person" enctype="multipart/form-data">
             @csrf

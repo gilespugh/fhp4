@@ -27,8 +27,24 @@
 
               <li class="">
                 <div class="w-32 px-0 flex justify-center relative group hover:text-yellow-50" >
+                    <span>Enter/Update</span>               
+                    <div class="pt-2">
+                      <svg class="w-4 ml-2"  xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 5.25 7.5 7.5 7.5-7.5m-15 6 7.5 7.5 7.5-7.5" />
+                      </svg>
+                    </div>                  
+
+                  <ul class="items-center bg-green-300 text-xs mt-6 absolute invisible group-hover:visible w-auto">
+                      <li><a class="px-4 py-2 block text-black " href="/people/create">Enter a Person</a></li>
+                      
+                      <li><a class="px-4 py-2 block text-black" href="/form_navigation/search-id">Update a Person</a></li>
+                  </ul>
+              </li> 
+
+              <li class="">
+                <div class="w-32 px-0 flex justify-center relative group hover:text-yellow-50" >
                   <a href="/forms" class="flex justify-end">
-                    <span>Forms</span>
+                    <span>Search</span>
                
                     <div class="pt-2">
                       <svg class="w-4 ml-2"  xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
@@ -38,16 +54,13 @@
                   </a>
 
                   <ul class="items-center bg-green-300 text-xs mt-6 absolute invisible group-hover:visible w-auto">
-                      <li><a class="px-4 py-2 block text-black " href="/people/create">Enter a Person</a></li>
-                      {{-- <li><a class="px-4 py-2 block text-black " href="/form/enter-spouse">Enter a Spouse</a></li>
-                      <li><a class="px-4 py-2 block text-black " href="/form/enter-child">Enter a Child</a></li> --}}
-                      <li><a class="px-4 py-2 block text-black" href="/form_navigation/search-id">Update a Person</a></li>
-                      {{-- <li><a class="px-4 py-2 block text-black " href="{{ route('form_navigation.search-id-form') }}">Update a Person</a></li> --}}
+                      <li><a class="px-4 py-2 block text-black" href="/form_navigation/search-id">Find a Person</a></li>   
+                      <li><a class="px-4 py-2 block text-red-400" href="/form_navigation/search-id">Find a Family</a></li>                     
                       <li><hr class="border-t mx-2 border-grey-light"></li>
-                      <li><a class="px-4 py-2 block text-black " href="/form_navigation/searches">Database Search</a></li>
+                      <li><a class="px-4 py-2 block text-red-400 " href="/form_navigation/searches">Database Searches</a></li>
                   </ul>
+              </li>
 
-              </li>              
               <li>
                 <a href="/contact" class="px-4 flex justify-end hover:text-yellow-50">                 
                   <span>Contact</span>

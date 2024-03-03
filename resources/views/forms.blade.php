@@ -18,6 +18,7 @@
             
                 <p class="text-center -ml-4">This page is for selecting the appropriate form for data entry.</p>
             </div>
+            
             <div class="col-start-5 col-span-2 ">
 
                 <div class="mt-4 -ml-4">
@@ -33,11 +34,15 @@
                  </div>
 
                  <div class="mt-4 -ml-4">
-                    <a href="/form/update-person"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Update a Person Form</button></a>
+                    <a href="/addresses/create-address"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Addresses</button></a>
                  </div>
 
                  <div class="mt-4 -ml-4">
-                    <a href="/form/standard-search"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Database Search Form</button></a>
+                    <a href="/occupations/create-occupation"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Occupations</button></a>
+                 </div>
+
+                 <div class="mt-4 -ml-4">
+                    <a href="/form/update-person"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Update a Person Form</button></a>
                  </div>
 
             </div>

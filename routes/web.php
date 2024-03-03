@@ -4,7 +4,9 @@ use Illuminate\Http\Request;
 use Faker\Provider\da_DK\Person;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PersonController;
+use App\Http\Controllers\SpouseController;
 use App\Http\Controllers\SearchidController;
+use App\Http\Controllers\SelectNextEntryController;
 use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
 
 /*
@@ -41,14 +43,22 @@ Route::get('/contact', function () {
     return view('contact');
 });
 
+Route::get('/privacy-policy', function () {
+    return view('privacy-policy');
+});
+
+/* 
+* COMPONENT CONTROLLERS
+*/ 
+
+
+
 /*
 * FORM NAVIGATION
 */
 
 // Form: Select Next Entry
-Route::get('/form_navigation/select-next-entry', function () {
-    return view('form_navigation.select-next-entry');
-});
+Route::name('selectNextEntries.show')->get('/form_navigation/select-next-entry/{firstPersonId}/{full_name}', [SelectNextEntryController::class, 'show']);
 
 Route::get('/form_navigation/select-spouse-one', function () {
     return view('form_navigation.select-spouse-one');
@@ -84,7 +94,7 @@ Route::get('/people/show', [PersonController::class, 'show'])->name('SearchId.sh
 
 
 /*
-* CRUD - PERSON
+* CRUD - PEOPLE
 */
 
 // // Universal resource controller
@@ -94,22 +104,18 @@ Route::get('/people/show', [PersonController::class, 'show'])->name('SearchId.sh
 Route::get('/people/index', [PersonController::class, 'index']);
 
 // Show Create Form
-Route::get('/people/create', [PersonController::class, 'create']);
+Route::get('/people/create', [PersonController::class, 'create'])->name('people.create');
+
+//Route::get('/form.enter-person', [PersonController::class, 'create']);
 
 // Store Person Data
-Route::post('/people', [PersonController::class, 'store']);
-
-// Select Person to Edit
-Route::get('/people/index', [PersonController::class, 'index']);
+Route::post('/people/store', [PersonController::class, 'store'])->name('people.store');
 
 // Show Edit Form
 Route::get('/people/{person}/edit', [PersonController::class, 'edit'])->name('people.edit');
 
 // Update Person
 Route::put('/people/{person}', [PersonController::class, 'update'])->name('people.update');
-
-// Show Delete Form
-Route::get('/people/{person}/delete', [PersonController::class, 'delete'])->name('people.delete');
 
 // Destroy a Person Entry
 Route::delete('/people/{person}', [PersonController::class, 'destroy'])->name('people.destroy');
@@ -120,6 +126,45 @@ Route::get('/people/manage', [PersonController::class, 'manage']);
 
 // Show Single Person
 Route::get('/people/{person}', [PersonController::class, 'show'])->name('a_person');
+
+/*
+* CRUD - SPOUSES
+*/
+
+Route::name('spouses.create')->get('/spouses/create-spouse/{firstPersonId}/{full_name}', [SpouseController::class, 'create']);
+
+// Store Spouse Person Data
+Route::post('/people', [PersonController::class, 'store'])->name('spouses.store');
+
+/*
+* CRUD - CHILDREN
+*/
+
+Route::get('/children/create', [SpouseController::class, 'create'])->name('children.create');
+
+/*
+* CRUD - ADDRESSES
+*/
+
+Route::get('/addresses/create', [SpouseController::class, 'create'])->name('addresses.create');
+
+/*
+* CRUD - OCCUPATIONS
+*/
+
+Route::get('/occupations/create', [SpouseController::class, 'create'])->name('occupations.create');
+
+
+/* 
+* ADDITIONAL FORM DISPLAY
+*/
+
+
+Route::get('/form/standard-searches', function () {
+    return view('form.standard-searches');
+});
+
+
 
 /*
 * USER DISPLAY
@@ -139,52 +184,6 @@ Route::get('/people/{person}', [PersonController::class, 'show'])->name('a_perso
 
 // // Log In User
 // Route::post('/users/authenticate', [UserController::class, 'authenticate']);
-
-
-
-/* 
-* SIMPLE FORM DISPLAY
-*/
-
-// Form - Show Person
-Route::get('/form/enter-person', function () {
-    return view('form.enter-person');
-});
-
-// Route::get('/form/enter-person', function () {
-//     return view('form.enter-spouse');
-// });
-
-Route::get('/form/enter-spouse', function () {
-    return view('form.enter-spouse');
-});
-
-Route::get('/form/enter-spouse', function () {
-    return view('form.enter-spouse');
-});
-
-Route::get('/form/enter-child', function () {
-    return view('form.enter-child');
-});
-
-Route::get('/form/update-person', function () {
-    return view('form.update-person');
-});
-
-Route::get('/form/standard-searches', function () {
-    return view('form.standard-searches');
-});
-
-Route::get('/form/enter-address', function () {
-    return view('form.enter-address');
-});
-
-Route::get('/form/enter-occupation', function () {
-    return view('form.enter-occupation');
-});
-
-//Database Controllers
-Route::get('/form.enter-person', [PersonController::class, 'store'])->name('person.create');
 
 
 

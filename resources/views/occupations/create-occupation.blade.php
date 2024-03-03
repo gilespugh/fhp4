@@ -21,7 +21,7 @@
         </div>
 
         <form action="upload.php" method="post" enctype="multipart/form-data"> 
-            {{-- Adjust file name, see inter alia https://www.w3schools.com/php/php_file_upload.asp --}}
+            @csrf            
             <div class=" mt-4 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">
                     <h2 class="text-2xl font-semibold">Enter an Occupation </h2>

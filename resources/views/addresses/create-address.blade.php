@@ -21,7 +21,7 @@
         </div>
 
         <form action="upload.php" method="post" enctype="multipart/form-data"> 
-            {{-- Adjust file name, see inter alia https://www.w3schools.com/php/php_file_upload.asp --}}
+            @csrf
             <div class=" mt-4 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">
                     <h2 class="text-2xl font-semibold">Enter an address </h2>
@@ -41,7 +41,7 @@
             
             <div class="mt-4 grid grid-cols-12 gap-4">                    
                 <div class="col-start-2 col-span-5 ...">                       
-                    <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Village or Area of Town " aria-label="Village or Area of Town" required>
+                    <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Village or Area of Town " aria-label="Village or Area of Town">
                 </div>
                 <div class="col-start-7 col-span-5 ...">
                     <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Town or City *" aria-label="Town or City" required>
@@ -50,7 +50,7 @@
 
             <div class="mt-4 grid grid-cols-12 gap-4">                    
                 <div class="col-start-2 col-span-5 ...">                       
-                    <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="County or State" aria-label="County or State" required>
+                    <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="County or State" aria-label="County or State">
                 </div>
                 <div class="col-start-7 col-span-5 ...">
                     <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Postcode or ZIP *" aria-label="Postcode or ZIP" required>
@@ -62,22 +62,22 @@
                     <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Country *" aria-label="Country" required>
                 </div>
                 <div class="col-start-7 col-span-5 ...">
-                    <input type="email" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Email" aria-label="Email" required>
+                    <input type="email" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Email" aria-label="Email">
                 </div> 
             </div> 
 
             <div class="mt-4 grid grid-cols-12 gap-4">                    
                 <div class="col-start-2 col-span-5 ...">                       
-                    <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Telephone - Landline" aria-label="Telephone - Landline" required>
+                    <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Telephone - Landline" aria-label="Telephone - Landline">
                 </div>
                 <div class="col-start-7 col-span-5 ...">
-                    <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Telephone - Mobile" aria-label="Telephone - Mobile" required>
+                    <input type="text" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Telephone - Mobile" aria-label="Telephone - Mobile">
                 </div> 
             </div> 
 
             <div class="mt-4 grid grid-cols-12 gap-4">                    
                 <div class="col-start-2 col-span-10 ...">                       
-                    <textarea  class="w-full h-21 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Other address details" aria-label="Other address details" required></textarea>
+                    <textarea  class="w-full h-21 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Other address details" aria-label="Other address details"></textarea>
                 </div>
                 
             </div> 
@@ -85,11 +85,11 @@
             <div class="mt-4 grid grid-cols-12 gap-4">                    
                 <div class="col-start-2 col-span-5 ..."> 
                     <label class="px-2" for="start_date" >Start Date <span class="italic text-sm">(at address)</span></label>                      
-                    <input type="date" id="start_date" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" aria-label="Start Date at this address" required>
+                    <input type="date" id="start_date" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" aria-label="Start Date at this address">
                 </div>
                 <div class="col-start-2 col-span-5 ..."> 
                     <label class="px-2" for="end_date" >End Date <span class="italic text-sm">(at address)</span></label>                      
-                    <input type="date" id="end_date" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" aria-label="End Date at this address" required>
+                    <input type="date" id="end_date" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" aria-label="End Date at this address">
                 </div>
             </div>
             

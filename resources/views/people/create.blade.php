@@ -7,7 +7,7 @@
     <x-slot name="heading">
         @include('partials._header')
 
-        <div class="text-center mt-5">
+        <div class="text-center mt-10">
             <h1 class="text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Entry of a Person</h1>
         </div>
     </x-slot>
@@ -16,13 +16,12 @@
 
         <div class=" mt-0 grid grid-cols-12 gap-4">
             <div class="col-start-2 col-span-10 ... ">
-                <p class="italic text-center mt-6 px-4">Thank you for coming to the page to enter a family member into the system. </p>
-                <p class="italic text-center px-4">When you have submitted the details about this person, we will ask you if you would also like to add some brief details of the person's spouse(s)/partner(s), any children and other details.</p>
+                <p class="italic font-semibold text-center mt-6 px-4">Thank you for coming to the page to enter a family member into the system. </p>
+                <p class="italic  text-center px-4">When you have submitted the details about this person, we will ask you if you would also like to add some brief details of the person's spouse(s)/partner(s), any children and other details.</p>
             </div>
         </div>
 
-        <form method="POST" action="/people" name="person" enctype="multipart/form-data">
-            {{-- Adjust file name, see inter alia https://www.w3schools.com/php/php_file_upload.asp --}}
+        <form method="POST" action="{{ route('people.store') }}" name="person" enctype="multipart/form-data">
             @csrf
             <div class=" mt-4 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">

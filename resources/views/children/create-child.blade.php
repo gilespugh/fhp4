@@ -21,7 +21,7 @@
         </div>
 
         <form action="upload.php" method="post" enctype="multipart/form-data"> 
-        {{-- Adjust file name, see inter alia https://www.w3schools.com/php/php_file_upload.asp --}}
+            @csrf
             <div class=" mt-4 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">
                     <h2 class="text-2xl font-semibold">Enter a child of a couple </h2>
@@ -37,7 +37,7 @@
 
             <div class="mt-4 grid grid-cols-12 gap-4">                    
                 <div class="col-start-2 col-span-5 ...">                       
-                    <input type="text" name="title" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Title" aria-label="Title" required>
+                    <input type="text" name="title" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Title" aria-label="Title">
                 </div>        
             </div> 
 
@@ -88,7 +88,7 @@
                 <div class="col-start-2 col-span-5 ...">
                     <label class="pl-2" for="d_o_b" >Date of Birth <span class="text-red-500">*</span> <span class="italic text-sm">(if only year known, use 1st Jan)</span></label>
                 
-                    <input type="date" name="date_of_birth" class="pl-2" id="d_o_b"  aria-describedby="Date of Birth">
+                    <input type="date" name="date_of_birth" class="pl-2" id="d_o_b"  aria-describedby="Date of Birth" required>
                 
                 </div>                                                
                 <div class="col-start-7 col-span-5 ...">
