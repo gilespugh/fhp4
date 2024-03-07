@@ -5,7 +5,10 @@ use Faker\Provider\da_DK\Person;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PersonController;
 use App\Http\Controllers\SpouseController;
+use App\Http\Controllers\MarriageController;
 use App\Http\Controllers\SearchidController;
+use App\Http\Controllers\OccupationController;
+use App\Http\Controllers\MarriagePersonController;
 use App\Http\Controllers\SelectNextEntryController;
 use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
 
@@ -134,7 +137,16 @@ Route::get('/people/{person}', [PersonController::class, 'show'])->name('a_perso
 Route::name('spouses.create')->get('/spouses/create-spouse/{firstPersonId}/{full_name}', [SpouseController::class, 'create']);
 
 // Store Spouse Person Data
-Route::post('/people', [PersonController::class, 'store'])->name('spouses.store');
+Route::post('/people/{firstPersonId}/{full_name}', [PersonController::class, 'store'])->name('spouses.store');
+
+
+/*
+* CRUD - MARRIAGEPEOPLE
+*/
+
+Route::post('/marriage_people', [MarriagePersonController::class, 'store'])->name('marriage_people.store');
+
+
 
 /*
 * CRUD - CHILDREN
@@ -152,7 +164,8 @@ Route::get('/addresses/create', [SpouseController::class, 'create'])->name('addr
 * CRUD - OCCUPATIONS
 */
 
-Route::get('/occupations/create', [SpouseController::class, 'create'])->name('occupations.create');
+
+Route::get('/occupations/create-occupation', [OccupationController::class, 'create'])->name('occupations.create');
 
 
 /* 

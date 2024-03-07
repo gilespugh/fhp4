@@ -38,11 +38,13 @@ class SpouseController extends Controller
     public function store(Request $request, String $firstPersonId, String $full_name)
     {
         try{
-            DB::transaction(function () use ($request, $firstPersonId, $full_name){  
+            DB::transaction(function() use ($request, $firstPersonId, $full_name){  
                 
                 dump($firstPersonId, $full_name);
+                $partner_id = $firstPersonId;
+                dump($partner_id);
         
-                $formFields = $request->validate([
+                $spouseFormFields = $request->validate([
                     'title' => 'string|nullable',
                     'first_name' => 'required|string|max:255',
                     'last_name' => 'required|string|max:255',
@@ -60,16 +62,17 @@ class SpouseController extends Controller
                     'father_last_name' => 'string|nullable',
                     'mother_first_name' => 'string|nullable|max:40',
                     'mother_last_name' => 'string|nullable',
-                    'father_id' =>['nullable', Rule::unique('people', 'father_id')],
-                    'mother_id' =>['nullable', Rule::unique('people', 'mother_id')],
+                    'father_id' =>'nullable',
+                    'mother_id' =>'nullable',
                     'qualifs_medals' => 'string|nullable',
                     'country_of_domicile' => 'string|nullable|max:60',
                     'principal_occupation' => 'string|nullable|max:255',
                     'comment' => 'string|nullable',
                     'sources' => 'string|nullable',
-                    'created_at' => 'date',
-                    'updated_at' => 'date',
                 ]);
+
+                $person = Person::create($spouseFormFields);
+                dump($person);
 
                 $marriageFields = $request->validate([
                     'married' => 'boolean',
@@ -77,27 +80,20 @@ class SpouseController extends Controller
                     'long_term_relationship' => 'boolean',
                     'marriage_date' => 'before:today|nullable',
                     'marriage_location' => 'string|nullable',
-                    'divorce_date' => 'before:today|nullable',
-                    'created_at' => 'date',
-                    'updated_at' => 'date',
+                    'divorce_date' => 'before:today|nullable',                    
                 ]);
 
-                $spouse = Person::create($formFields);
+                // People in spouse's marriage
+                $addMarriagePeople = array('person_id' => $partner_id, 'spouse_id' => $person->id );
 
-                $marriage = Marriage::create($marriageFields);
+                // Add people and marriage fields together
+                $marriagePeopleFieldsFull =  $addMarriagePeople + $marriageFields;
+                dump($marriagePeopleFieldsFull);
 
-                // Following fields have all been validated at the Spouse entry stage
-                MarriagePerson::create([
-                    'person_id' => $spouse->id,
-                    'marriage_id' => $marriage->id,
-                ]);
+                $marriage = MarriagePerson::create($marriagePeopleFieldsFull);
+                dump($marriage);
 
-                MarriagePerson::create([
-                    'person_id' => $firstPersonId,
-                    'marriage_id' => $marriage->id,
-                ]);
-
-                return redirect( route('selectNextEntries.show',['firstPersonId' => $firstPersonId, 'full_name' => $full_name]) )->with('success', 'Spouse/partner and marriage stored successfully');
+                return redirect( route('selectNextEntries.show', $marriage) )->with('success', 'Spouse/partner and marriage stored successfully');
             });
 
         }catch (\Exception $e) {

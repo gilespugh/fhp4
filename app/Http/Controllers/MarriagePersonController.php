@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-class ChildController extends Controller
+class MarriagePersonController extends Controller
 {
     /**
      * Display a listing of the resource.

@@ -12,11 +12,6 @@ class MarriagePerson extends Model
 
     protected $guarded = ['id'];
 
-    public function marriage(): BelongsTo
-    {
-        return $this->belongsTo(Marriage::class);
-    }
-
     public function person(): BelongsTo
     {
         return $this->belongsTo(Person::class);

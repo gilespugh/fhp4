@@ -60,8 +60,8 @@ class PersonController extends Controller
             'father_last_name' => 'string|nullable',
             'mother_first_name' => 'string|nullable|max:40',
             'mother_last_name' => 'string|nullable',
-            'father_id' =>['nullable', Rule::unique('people', 'father_id')],
-            'mother_id' =>['nullable', Rule::unique('people', 'mother_id')],
+            'father_id' =>'nullable',
+            'mother_id' =>'nullable',
             'qualifs_medals' => 'string|nullable',
             'country_of_domicile' => 'string|nullable|max:60',
             'principal_occupation' => 'string|nullable|max:255',
@@ -70,10 +70,13 @@ class PersonController extends Controller
             'created_at' => 'date',
             'updated_at' => 'date',
         ]);
+        
 
         $person = Person::create($formFields);
         $firstPersonId = $person->id;
         $full_name = $person->first_name . ' ' . $person->last_name;
+        // dump($person->full_name);
+        // $full_name = $person->full_name;
 
         return redirect( route('selectNextEntries.show',['firstPersonId' => $firstPersonId, 'full_name' => $full_name ]) )->with('success', 'Person stored successfully');
     }
