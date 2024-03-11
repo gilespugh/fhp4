@@ -9,7 +9,9 @@
 
         <div class="text-center mt-10">
             <h1 class="text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Entry of a Person</h1>
+            
         </div>
+        
     </x-slot>
 
     <x-slot name="content">

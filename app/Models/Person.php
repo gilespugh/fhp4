@@ -19,11 +19,6 @@ class Person extends Model
         return $this->hasMany(MarriagePerson::class, 'person_id');
     }
 
-    public function child(): HasOne
-    {
-        return $this->hasOne(Child::class, 'person_id');
-    }
-
     public function document_person(): HasMany
     {
         return $this->hasMany(DocumentPerson::class, 'person_id');
@@ -39,9 +34,9 @@ class Person extends Model
         return $this->hasMany(AddressPerson::class, 'person_id');
     }
 
-    public function source_person(): HasMany
+    public function occupation_person(): HasMany
     {
-        return $this->hasMany(SourcePerson::class, 'person_id');
+        return $this->hasMany(OccupationPerson::class, 'person_id');
     }
 
     public function father_id()
@@ -53,18 +48,5 @@ class Person extends Model
     {
     return $this->hasOne(SELF::class, 'mother_id');
     }
-
-    // public function insert() {
-
-    //     $person = new Person;
-    
-    //     $person->first_name = "Giles";
-    //     $person->last_name = "Pugh";
-    
-    //     $person->save();
-    
-    //     echo "Insert Successful!";
-    
-    // }
 
 }

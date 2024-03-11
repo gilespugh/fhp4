@@ -35,18 +35,8 @@ class SelectNextEntryController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(String $firstPersonId, String $full_name, $marriage = null )
+    public function show(String $firstPersonId, String $full_name )
     {
-        dump($full_name, $firstPersonId);
-
-
-        if($marriage){
-            $firstPersonId = MarriagePerson::find('person_id');
-            $full_name = Person::find('full_name')->where($firstPersonId);
-        }
-
-        dump($full_name, $firstPersonId);
-
         return view('form_navigation.select-next-entry')->with(['firstPersonId' => $firstPersonId])->with(['full_name' => $full_name]);
     }
 

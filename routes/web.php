@@ -4,9 +4,9 @@ use Illuminate\Http\Request;
 use Faker\Provider\da_DK\Person;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PersonController;
-use App\Http\Controllers\SpouseController;
-use App\Http\Controllers\MarriageController;
+use App\Http\Controllers\AddressController;
 use App\Http\Controllers\SearchidController;
+use App\Http\Controllers\SearchIdsController;
 use App\Http\Controllers\OccupationController;
 use App\Http\Controllers\MarriagePersonController;
 use App\Http\Controllers\SelectNextEntryController;
@@ -24,7 +24,7 @@ use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
 */
 
 //PAGE VIEWS
-Route::get('/', function () {
+Route::get('/home', function () {
     return view('home');
 });
 
@@ -61,20 +61,26 @@ Route::get('/privacy-policy', function () {
 */
 
 // Form: Select Next Entry
-Route::name('selectNextEntries.show')->get('/form_navigation/select-next-entry/{firstPersonId}/{full_name}', [SelectNextEntryController::class, 'show']);
+Route::get('/form_navigation/select-next-entry/{firstPersonId}/{full_name}', [SelectNextEntryController::class, 'show'])->name('selectNextEntries.show');
 
-Route::get('/form_navigation/select-spouse-one', function () {
-    return view('form_navigation.select-spouse-one');
-});
+// Route::get('/form_navigation/select-spouse-one', function () {
+//     return view('form_navigation.select-spouse-one');
+// });
 
-Route::get('/form_navigation/select-child-add-spouse', function () {
-    return view('form_navigation.select-child-add-spouse');
-});
+// Route::get('/form_navigation/select-child-add-spouse', function () {
+//     return view('form_navigation.select-child-add-spouse');
+// });
 
-// Form Navigation - Search ID Form
+// Form Navigation - Search Single ID Form
 Route::get('/form_navigation/search-id', function () {
     return view('form_navigation.search-id');
 });
+
+// Form Navigation - Search Two ID Form
+Route::get('/form_navigation/search-ids', function () {
+    return view('form_navigation.search-ids');
+});
+
 
 // Form Navigation - Search For Id
 Route::get('/people/show', [PersonController::class, 'show'])->name('SearchId.show');
@@ -109,8 +115,6 @@ Route::get('/people/index', [PersonController::class, 'index']);
 // Show Create Form
 Route::get('/people/create', [PersonController::class, 'create'])->name('people.create');
 
-//Route::get('/form.enter-person', [PersonController::class, 'create']);
-
 // Store Person Data
 Route::post('/people/store', [PersonController::class, 'store'])->name('people.store');
 
@@ -134,38 +138,33 @@ Route::get('/people/{person}', [PersonController::class, 'show'])->name('a_perso
 * CRUD - SPOUSES
 */
 
-Route::name('spouses.create')->get('/spouses/create-spouse/{firstPersonId}/{full_name}', [SpouseController::class, 'create']);
+// Route::name('spouses.create')->get('/spouses/create-spouse/{firstPersonId}/{full_name}', [SpouseController::class, 'create']);
 
-// Store Spouse Person Data
-Route::post('/people/{firstPersonId}/{full_name}', [PersonController::class, 'store'])->name('spouses.store');
+// // Store Spouse Person Data
+// Route::post('/people/{firstPersonId}/{full_name}', [PersonController::class, 'store'])->name('spouses.store');
 
 
 /*
 * CRUD - MARRIAGEPEOPLE
 */
 
-Route::post('/marriage_people', [MarriagePersonController::class, 'store'])->name('marriage_people.store');
+Route::resource('marriage_people', MarriagePersonController::class);
 
+// Route::get('/marriage_people/search_id', MarriagePersonController::class, 'search_id')->name('marriage_people.search_id');
 
-
-/*
-* CRUD - CHILDREN
-*/
-
-Route::get('/children/create', [SpouseController::class, 'create'])->name('children.create');
 
 /*
 * CRUD - ADDRESSES
 */
 
-Route::get('/addresses/create', [SpouseController::class, 'create'])->name('addresses.create');
+Route::get('/addresses/create', [AddressController::class, 'create'])->name('addresses.create');
 
 /*
 * CRUD - OCCUPATIONS
 */
 
 
-Route::get('/occupations/create-occupation', [OccupationController::class, 'create'])->name('occupations.create');
+ Route::get('/occupations/create-occupation', [OccupationController::class, 'create'])->name('occupations.create');
 
 
 /* 
@@ -173,9 +172,9 @@ Route::get('/occupations/create-occupation', [OccupationController::class, 'crea
 */
 
 
-Route::get('/form/standard-searches', function () {
-    return view('form.standard-searches');
-});
+// Route::get('/form/standard-searches', function () {
+//     return view('form.standard-searches');
+// });
 
 
 
@@ -197,6 +196,3 @@ Route::get('/form/standard-searches', function () {
 
 // // Log In User
 // Route::post('/users/authenticate', [UserController::class, 'authenticate']);
-
-
-

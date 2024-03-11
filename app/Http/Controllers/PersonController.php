@@ -20,6 +20,13 @@ class PersonController extends Controller
             'people' => Person::all()
         ]);
     }
+
+    // // Search for a couple
+    // public function couple(){
+    //     return view('marriage_people.create', [
+    //         'person' => Person::where('first_name','=', request()->first_name1)->where('last_name', request()->last_name1)->get()
+    //     ]);
+    // }
     
     //Show selected/single people
     public function show(){
@@ -75,8 +82,6 @@ class PersonController extends Controller
         $person = Person::create($formFields);
         $firstPersonId = $person->id;
         $full_name = $person->first_name . ' ' . $person->last_name;
-        // dump($person->full_name);
-        // $full_name = $person->full_name;
 
         return redirect( route('selectNextEntries.show',['firstPersonId' => $firstPersonId, 'full_name' => $full_name ]) )->with('success', 'Person stored successfully');
     }

@@ -20,7 +20,8 @@ return new class extends Migration
             $table->boolean('long_term_relationship')->nullable();
             $table->date('marriage_date')->nullable();
             $table->string('marriage_location')->nullable();
-            $table->date('divorce_date')->nullable();
+            $table->date('divorce_date')->nullable();            
+            $table->string('sources')->nullable();
             $table->timestamps();
         });
     }

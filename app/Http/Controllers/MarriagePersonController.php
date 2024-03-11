@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\MarriagePerson;
+use App\Models\Person;
 use Illuminate\Http\Request;
 
 class MarriagePersonController extends Controller
@@ -17,9 +19,15 @@ class MarriagePersonController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
-    {
-        //
+    public function create(Request $request)
+    {        
+        $person = Person::where('first_name', '=', request()->first_name_1)->where('last_name', '=',  request()->last_name_1)->get();
+
+        $spouse = Person::where('first_name', $request->first_name_2)->where('last_name', $request->last_name_2)->get();
+
+        dump($person, $spouse);
+
+        return view('/marriage_people/create')->with('person', $person)->with('spouse', $spouse);        
     }
 
     /**
@@ -27,7 +35,21 @@ class MarriagePersonController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $marriageFields = $request->validate([
+            'person_id' => 'nullable',
+            'spouse_id' => 'nullable',
+            'married' => 'boolean|nullable',
+            'civil_partner' => 'boolean|nullable',
+            'long_term_relationship' => 'boolean|nullable',
+            'marriage_date' => 'before:today|nullable',
+            'marriage_location' => 'string|nullable',
+            'divorce_date' => 'before:today|nullable',          
+            'sources' => 'string|nullable',
+        ]);
+
+        MarriagePerson::create($marriageFields);
+
+        return redirect('/home')->with('success', 'Marriage/Partnership stored successfully');
     }
 
     /**
