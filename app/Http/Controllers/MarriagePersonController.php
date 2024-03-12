@@ -25,7 +25,7 @@ class MarriagePersonController extends Controller
 
         $spouse = Person::where('first_name', $request->first_name_2)->where('last_name', $request->last_name_2)->get();
 
-        dump($person, $spouse);
+        // dump($person, $spouse);
 
         return view('/marriage_people/create')->with('person', $person)->with('spouse', $spouse);        
     }

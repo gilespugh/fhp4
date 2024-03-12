@@ -15,9 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('person_id');
             $table->foreignId('spouse_id');
-            $table->boolean('married')->nullable();
-            $table->boolean('civil_partner')->nullable();
-            $table->boolean('long_term_relationship')->nullable();
+            $table->string('partner_type')->nullable();
             $table->date('marriage_date')->nullable();
             $table->string('marriage_location')->nullable();
             $table->date('divorce_date')->nullable();            

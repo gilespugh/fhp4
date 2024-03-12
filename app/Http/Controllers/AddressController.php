@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Person;
 use Illuminate\Http\Request;
 
 class AddressController extends Controller
@@ -18,8 +19,10 @@ class AddressController extends Controller
      * Show the form for creating a new resource.
      */
     public function create()
-    {
-        //
+    {   
+        return view('addresses.create',[
+                'people' => Person::where('first_name','=', request()->first_name)->where('last_name', request()->last_name)->get()
+        ]);
     }
 
     /**

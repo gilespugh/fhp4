@@ -71,15 +71,6 @@ Route::get('/form_navigation/select-next-entry/{firstPersonId}/{full_name}', [Se
 //     return view('form_navigation.select-child-add-spouse');
 // });
 
-// Form Navigation - Search Single ID Form
-Route::get('/form_navigation/search-id', function () {
-    return view('form_navigation.search-id');
-});
-
-// Form Navigation - Search Two ID Form
-Route::get('/form_navigation/search-ids', function () {
-    return view('form_navigation.search-ids');
-});
 
 
 // Form Navigation - Search For Id
@@ -132,40 +123,57 @@ Route::get('/people/manage', [PersonController::class, 'manage']);
 
 
 // Show Single Person
-Route::get('/people/{person}', [PersonController::class, 'show'])->name('a_person');
+Route::get('/people/show', [PersonController::class, 'show'])->name('people.show');
 
-/*
-* CRUD - SPOUSES
-*/
+// Search Single ID - Form
+Route::get('/people/search-id', function () {
+    return view('people.search-id');
+});
 
-// Route::name('spouses.create')->get('/spouses/create-spouse/{firstPersonId}/{full_name}', [SpouseController::class, 'create']);
-
-// // Store Spouse Person Data
-// Route::post('/people/{firstPersonId}/{full_name}', [PersonController::class, 'store'])->name('spouses.store');
 
 
 /*
-* CRUD - MARRIAGEPEOPLE
+* CRUD - MARRIAGE_PEOPLE
 */
+
+// Search for Two ID - Form
+Route::get('/marriage_people/search-ids', function () {
+    return view('marriage_people.search-ids');
+});
 
 Route::resource('marriage_people', MarriagePersonController::class);
-
-// Route::get('/marriage_people/search_id', MarriagePersonController::class, 'search_id')->name('marriage_people.search_id');
 
 
 /*
 * CRUD - ADDRESSES
 */
 
-Route::get('/addresses/create', [AddressController::class, 'create'])->name('addresses.create');
+Route::get('/addresses/search-id', function () {
+    return view('addresses.search-id');
+});
+
+Route::resource('addresses', AddressController::class);
+
+// Route::get('/addresses/create', [AddressController::class, 'create'])->name('addresses.create');
 
 /*
 * CRUD - OCCUPATIONS
 */
 
+Route::get('/occupations/search-id', function () {
+    return view('occupations.search-id');
+});
 
- Route::get('/occupations/create-occupation', [OccupationController::class, 'create'])->name('occupations.create');
-
+// Use of Route Group Controller approach
+Route::controller( OccupationController::class)->group(function () {
+    Route::get('/occupations', 'index')->name('occupations.index');
+    Route::get('/occupations/{occupation}', 'show')->name('occupations.show');
+    Route::get('/occupations/create', 'create')->name('occupations.create');
+    Route::post('/occupations', 'store')->name('occupations.store');
+    Route::get('/occupations/{occupation}/edit', 'edit')->name('occupations.edit');
+    Route::put('/occupations/{occupation}', 'update')->name('occupations.update');
+    Route::delete('/occupations', 'destroy')->name('occupations.destroy');    
+});
 
 /* 
 * ADDITIONAL FORM DISPLAY

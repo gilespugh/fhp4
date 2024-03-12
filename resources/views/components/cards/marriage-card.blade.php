@@ -31,14 +31,14 @@
         <div class="col-start-2 col-span-5 ...">
             <fieldset>
                 
-                    <input type="radio" name="partner_type" id="married" value="true" checked/>
+                    <input type="radio" name="partner_type" id="married" value="married" checked/>
                     <label for="long_term_relationship"class="ml-1">Married</label>
                 
-                    <input type="radio" name="partner_type" id="civil_partner" value="true"/>
-                    <label for="married"class="ml-1">Civil Partner</label>
+                    <input type="radio" name="partner_type" id="civil_partner" value="civil partner"/>
+                    <label for="civil_partner"class="ml-1">Civil Partner</label>
                 
-                    <input type="radio" name="partner_type" id="long_term_relationship" value="true"/>
-                    <label for="civil_partner" class="ml-1">Long term relationship</label>
+                    <input type="radio" name="partner_type" id="long_term_relationship" value="long term relationship"/>
+                    <label for="long_term_relationship" class="ml-1">Long term relationship</label>
                
             </fieldset>
         </div> 
