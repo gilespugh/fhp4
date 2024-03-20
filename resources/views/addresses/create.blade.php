@@ -15,7 +15,7 @@
 
     <x-slot name="content">
 
-    @unless(count($people) == 0)
+      @unless(count($people) == 0)
 
       @foreach($people as $person)
         <x-cards.address-card :person="$person" />
@@ -26,5 +26,10 @@
       @endunless
             
     </x-slot> 
+
+    <x-slot name="script">
+        @vite(['resources/js/additional_address.js'])
+    </x-slot>
     
+
 </x-layout.guest>

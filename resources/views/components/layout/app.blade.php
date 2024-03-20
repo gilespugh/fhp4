@@ -12,7 +12,7 @@
             @endisset
         </title>      
         
-        @vite('resources/css/app.css', 'resources/scss/app.scss','resources/js/app.js','resources/js/add-remove.js')
+        @vite('resources/css/app.css', 'resources/js/app.js')
 
         <!-- Fonts -->       
         <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">

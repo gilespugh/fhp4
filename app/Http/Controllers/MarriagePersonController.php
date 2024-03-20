@@ -55,9 +55,9 @@ class MarriagePersonController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Request $request)
     {
-        //
+        return view('/marriage_people/search-ids-with-name', ['first_name' => $request->first_name, 'last_name' => $request->last_name]);
     }
 
     /**

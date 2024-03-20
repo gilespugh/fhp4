@@ -13,19 +13,19 @@ return new class extends Migration
     {
         Schema::create('addresses', function (Blueprint $table) {
             $table->id();
-            $table->date('start_date');
-            $table->date('end_date');
-            $table->string('building_name_no');
-            $table->string('road_name');
-            $table->string('village_area_of_town');
+            $table->date('start_date')->nullable();
+            $table->date('end_date')->nullable();
+            $table->string('building_name')->nullable();
+            $table->string('number_road_name');
+            $table->string('village_area_of_town')->nullable();
             $table->string('town_city');
-            $table->string('county_state');
-            $table->string('postal_code');
+            $table->string('county_state')->nullable();
+            $table->string('postal_code')->nullable();
             $table->string('country');
-            $table->string('landline_telephone');
-            $table->string('mobile_telephone');
-            $table->string('email');
-            $table->string('other_address_details');
+            $table->string('landline_telephone')->nullable();
+            $table->string('mobile_telephone')->nullable();
+            $table->string('email')->nullable();
+            $table->string('other_address_details')->nullable();
             $table->timestamps();
         });
     }

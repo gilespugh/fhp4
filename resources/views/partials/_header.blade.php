@@ -27,7 +27,7 @@
 
               <li class="">
                 <div class="w-32 px-0 flex justify-center relative group hover:text-yellow-50" >
-                    <span>Enter/Update</span>               
+                    <span>Enter</span>               
                     <div class="pt-2">
                       <svg class="w-4 ml-2"  xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 5.25 7.5 7.5 7.5-7.5m-15 6 7.5 7.5 7.5-7.5" />
@@ -39,9 +39,26 @@
                       <li><a class="px-4 py-2 block text-black " href="/marriage_people/search-ids">Enter a Marriage / Partnership</a></li>
                       <li><a class="px-4 py-2 block text-black " href="/addresses/search-id">Enter an Address</a></li>
                       <li><a class="px-4 py-2 block text-black " href="/occupations/search-id">Enter an Occupation</a></li>
-                      <li><a class="px-4 py-2 block text-black" href="/people/search-id">Update a Person</a></li>
                   </ul>
               </li> 
+
+              <li class="">
+                <div class="w-32 px-0 flex justify-center relative group hover:text-yellow-50" >
+                    <span>Update</span>               
+                    <div class="pt-2">
+                      <svg class="w-4 ml-2"  xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 5.25 7.5 7.5 7.5-7.5m-15 6 7.5 7.5 7.5-7.5" />
+                      </svg>
+                    </div>                  
+
+                  <ul class="items-center bg-green-300 text-xs mt-6 absolute invisible group-hover:visible w-auto">
+                      <li><a class="px-4 py-2 block text-black " href="/people/search-id">Update a Person</a></li>
+                      <li><a class="px-4 py-2 block text-black " href="/addresses/search-id">Update an Address</a></li>
+                      <li><a class="px-4 py-2 block text-black " href="/occupations/search-id">Update an Occupation</a></li>
+                      <li><a class="px-4 py-2 block text-black" href="/marriage_people/search-ids">Update a Marriage / Partnership</a></li>
+                      <li><a class="px-4 py-2 block text-black " href="/people/search-ids">Update a Parent</a></li>
+                  </ul>
+              </li>
 
               <li class="">
                 <div class="w-32 px-0 flex justify-center relative group hover:text-yellow-50" >

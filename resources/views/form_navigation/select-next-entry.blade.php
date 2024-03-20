@@ -1,3 +1,5 @@
+@props(['first_name', 'last_name'])
+
 <x-layout.guest>
 
     <x-slot name="title">
@@ -8,7 +10,7 @@
         @include('partials._header')
         
         <div class="text-center mt-5">
-            <h1 class="text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Adding Additional Details to the Database for {{ $full_name }}</h1>
+            <h1 class="text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Additional Details for {{ $first_name . ' ' . $last_name}}</h1>
             <div class="mt-4">
                 @include('partials._success-message')
             </div>
@@ -18,53 +20,24 @@
     <x-slot name="content">
         <div class="mt-4 grid grid-cols-3 gap-4">
             <div class="col-start-2 col-span-1 ... ">            
-                <p class="">You have been redirected to add additional details related to <span class="font-bold">{{ $full_name }}</span> into the database.</p>
-                <p class="mt-6"> To proceed please click on the most appropriate button below.</p>
+                <p class="text-lg">This page enables you to add additional details related to <span class="font-bold">{{ $first_name . ' ' . $last_name }}</span> into the database.</p>
             </div>
 
-            {{-- <div class="col-start-2 col-span-1 ... ">            
-                <p class="mt-4">This allows you to add for <span class="font-bold">{{ $full_name }}</span>, the details of any marriage to a person already loaded into the database.  </p>
-            </div>
-
-            <div class="col-start-2 col-span-1 ">
-
-                    <form method="GET" action="{{ route('spouses.create', ['firstPersonId' => $firstPersonId, 'full_name' => $full_name]) }}">
-                        @csrf            
-                        <button class="bg-green-400 hover:text-red-500 text-black text-base font-sans font-medium w-3/4 justify-items-center ms-14 mb-4 py-2 px-2 rounded-full border-2 border-black">
-                            <i class="fa-solid fa-user mx-3 pt-2" aria-hidden="true"></i> Add a Spouse / Partner for <span class="font-bold">{{ $full_name }}</span>
-                        </button>                       
-                    </form>
-
-            </div>
-            
             <div class="col-start-2 col-span-1 ... ">            
-                <p class="mt-4">This allows you to add <span class="font-bold">{{ $full_name }}</span>'s child.  Once submitted you will revert back here to add other children.</p>
+                <p class="mt-4">Click on the button below to add the address(es) where <span class="font-bold">{{ $first_name . ' ' . $last_name }}</span> lived or lives and the years resident there.</p>
             </div>
 
             <div class="col-start-2 col-span-1 ">
                 <div class="">
 
-                    <form method="GET" action="{{ route('children.create', ['firstPersonId' => $firstPersonId, 'full_name' => $full_name]) }}">
-                        @csrf            
-                        <button class="bg-green-400 hover:text-red-500 text-black text-base font-sans font-medium w-3/4 justify-items-center ms-14 mb-4 py-2 px-2 rounded-full border-2 border-black ">
-                            <i class="fa-solid fa-child"></i> Add a Child for <span class="font-bold">{{ $full_name }}</span>
-                        </button>
-                    </form>
+                    <form method="GET" action="{{ route('addresses.create') }}">
+                        @csrf  
+                        
+                        <input type="text" name="first_name" value="{{ $first_name }}" hidden>
+                        <input type="text" name="last_name" value="{{ $last_name }}" hidden>
 
-                </div>                
-            </div> --}}
-
-            <div class="col-start-2 col-span-1 ... ">            
-                <p class="mt-4">This allows you to add the address(es) where <span class="font-bold">{{ $full_name }}</span> lived or lives and the years resident there.</p>
-            </div>
-
-            <div class="col-start-2 col-span-1 ">
-                <div class="">
-
-                    <form method="GET" action="{{ route('addresses.create', ['firstPersonId' => $firstPersonId, 'full_name' => $full_name]) }}">
-                        @csrf            
-                        <button class="bg-green-400 hover:text-red-500 text-black text-base font-sans font-medium w-3/4 justify-items-center ms-14 mb-4 py-2 px-2 rounded-full border-2 border-black ">
-                            <i class="fa-solid fa-address-book"></i> Add an Address for <span class="font-bold">{{ $full_name }}</span>
+                        <button type="submit" class="bg-green-400 hover:text-red-500 text-black text-base font-sans font-medium w-3/4 justify-items-center ms-14 mb-4 py-2 px-2 rounded-full border-2 border-black ">
+                            <i class="fa-solid fa-address-book"></i> Add an Address for <span class="font-bold">{{ $first_name . ' ' . $last_name }}</span>
                         </button>
                     </form>
 
@@ -72,20 +45,49 @@
             </div>
 
             <div class="col-start-2 col-span-1 ... ">            
-                <p class="mt-4">This allows you to add further details on the occupation(s) that <span class="font-bold">{{ $full_name }}</span> had or has, including the role, the organisation and the years.</p>
+                <p class="mt-4">Click on the button below to add further details on the occupation(s) that <span class="font-bold">{{ $first_name . ' ' . $last_name }}</span> had or has.</p>
             </div>
 
             <div class="col-start-2 col-span-1 ">
                 <div class="">
 
-                    <form method="GET" action="{{ route('occupations.create', ['firstPersonId' => $firstPersonId, 'full_name' => $full_name]) }}">
-                        @csrf            
-                        <button class="bg-green-400 hover:text-red-500 text-black text-base font-sans font-medium w-3/4 justify-items-center ms-14 mb-4 py-2 px-2 rounded-full border-2 border-black ">
-                            <i class="fa-solid fa-briefcase"></i> Add further Occupations for <span class="font-bold">{{ $full_name }}</span>
+                    <form method="GET" action="{{ route('occupations.create', ['first_name' => $first_name, 'last_name' => $last_name]) }}">
+                        @csrf    
+                        
+                        <input type="text" name="first_name" value="{{ $first_name }}" hidden>
+                        <input type="text" name="last_name" value="{{ $last_name }}" hidden>
+
+                        <button type="submit" class="bg-green-400 hover:text-red-500 text-black text-base font-sans font-medium w-3/4 justify-items-center ms-14 mb-4 py-2 px-2 rounded-full border-2 border-black ">
+                            <i class="fa-solid fa-briefcase"></i> Add further Occupation details for <span class="font-bold">{{ $first_name . ' ' . $last_name }}</span>
                         </button>
                     </form>
                 
                 </div>
+            </div>
+
+            <div class="col-start-2 col-span-1 ... ">            
+                <p class="mt-4">Click on the button below if you would like to link  <span class="font-bold">{{ $first_name . ' ' . $last_name }}</span> with another person already on the database in a marriage, civil partnership or long-term relationship.</p>
+            </div>
+
+            <div class="col-start-2 col-span-1 ">
+                <div class="">
+
+                    <form method="GET" action="{{ route ('marriage_people.show') }}">
+                        @csrf    
+                        
+                        <input type="text" name="first_name" value="{{ $first_name }}" hidden>
+                        <input type="text" name="last_name" value="{{ $last_name }}" hidden>
+
+                        <button type="submit" class="bg-green-400 hover:text-red-500 text-black text-base font-sans font-medium w-3/4 justify-items-center ms-14 mb-4 py-2 px-2 rounded-full border-2 border-black ">
+                            <i class="fa-solid fa-briefcase"></i> Enter a marriage/partnership/long-term relationship <span class="font-bold">{{ $first_name . ' ' . $last_name }}</span>
+                        </button>
+                    </form>
+                
+                </div>
+            </div>
+
+            <div class="col-start-2 col-span-1 ... ">            
+                <p class="">If the spouse or partner of <span class="font-bold">{{ $first_name . ' ' . $last_name }}</span> has not yet been entered into the database, go to the top of the page and click Enter > Enter a Person. </p>
             </div>
 
             <div class="col-start-2 col-span-1 ... ">            
@@ -95,7 +97,7 @@
             <div class="col-start-2 col-span-1 ">
                 <div class="mb-8">
 
-                    <a href="/">          
+                    <a href="/home">          
                         <button class="bg-green-400 hover:text-red-500 text-black text-base font-sans font-medium w-3/4 justify-items-center ms-14 py-2 px-2 rounded-full border-2 border-black ">
                             <i class="fa-solid fa-house"></i> Back to Home Page
                         </button>

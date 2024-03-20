@@ -2,7 +2,7 @@
 
 <div class=" mt-0 grid grid-cols-12 gap-4">
     <div class="col-start-2 col-span-10 ">       
-        <p class="italic text-center mt-6 px-4">The couple are {{ $person->first_name . ' ' . $person->last_name }}  and {{ $spouse->first_name. ' ' . $spouse->last_name }}. TEST {{ $person->full_name }} AND {{ $spouse->full_name }}Please enter the details of their marriage / relationship below. </p>
+        <p class="italic text-center mt-6 px-4">The couple are <span class="font-bold"> {{  $person->first_name . ' ' . $person->last_name }}</span>  and <span class="font-bold"> {{ $spouse->first_name. ' ' . $spouse->last_name }}</span>. Please enter the details of their marriage / relationship below. </p>
     </div>
 </div>
 

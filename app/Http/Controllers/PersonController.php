@@ -80,10 +80,10 @@ class PersonController extends Controller
         
 
         $person = Person::create($formFields);
-        $firstPersonId = $person->id;
-        $full_name = $person->first_name . ' ' . $person->last_name;
+        $first_name = $person->first_name;
+        $last_name = $person->last_name;
 
-        return redirect( route('selectNextEntries.show',['firstPersonId' => $firstPersonId, 'full_name' => $full_name ]) )->with('success', 'Person stored successfully');
+        return redirect( route('selectNextEntries.show',['first_name' => $first_name, 'last_name' => $last_name ]) )->with('success', 'Person stored successfully');
     }
 
 

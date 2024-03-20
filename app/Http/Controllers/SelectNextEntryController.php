@@ -35,9 +35,9 @@ class SelectNextEntryController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(String $firstPersonId, String $full_name )
+    public function show(String $first_name, String $last_name )
     {
-        return view('form_navigation.select-next-entry')->with(['firstPersonId' => $firstPersonId])->with(['full_name' => $full_name]);
+        return view('form_navigation.select-next-entry')->with(['first_name' => $first_name])->with(['last_name' => $last_name]);
     }
 
     /**

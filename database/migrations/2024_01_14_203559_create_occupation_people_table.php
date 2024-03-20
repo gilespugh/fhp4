@@ -15,9 +15,6 @@ return new class extends Migration
             $table->id();
             $table->foreignId('occupation_id');
             $table->foreignId('person_id');
-            $table->string('occupation_role');
-            $table->date('start_date');
-            $table->date('end_date');
             $table->timestamps();
         });
     }

@@ -61,16 +61,7 @@ Route::get('/privacy-policy', function () {
 */
 
 // Form: Select Next Entry
-Route::get('/form_navigation/select-next-entry/{firstPersonId}/{full_name}', [SelectNextEntryController::class, 'show'])->name('selectNextEntries.show');
-
-// Route::get('/form_navigation/select-spouse-one', function () {
-//     return view('form_navigation.select-spouse-one');
-// });
-
-// Route::get('/form_navigation/select-child-add-spouse', function () {
-//     return view('form_navigation.select-child-add-spouse');
-// });
-
+Route::get('/form_navigation/select-next-entry/{first_name}/{last_name}', [SelectNextEntryController::class, 'show'])->name('selectNextEntries.show');
 
 
 // Form Navigation - Search For Id
@@ -141,20 +132,37 @@ Route::get('/marriage_people/search-ids', function () {
     return view('marriage_people.search-ids');
 });
 
-Route::resource('marriage_people', MarriagePersonController::class);
 
+
+// Route::resource('marriage_people', MarriagePersonController::class);
+
+Route::get('/marriage_people/search-ids-with-name', [MarriagePersonController::class, 'show'])->name('marriage_people.show');
+
+Route::get('/marriage_people/create', [MarriagePersonController::class, 'create'])->name('marriage_people.create');
+
+Route::post('/marriage_people/store', [MarriagePersonController::class, 'store'])->name('marriage_people.store');
+
+
+// Route::get('/marriage_people/search-ids-with-name', function () {
+//     return view('marriage_people.search-ids-with-name');
+// });
 
 /*
 * CRUD - ADDRESSES
 */
 
+Route::get('/addresses/create', [AddressController::class, 'create'])->name('addresses.create');
+
+Route::post('/addresses', [AddressController::class, 'store'])->name('addresses.store');
+
+// Route::resource('addresses', AddressController::class);
+
 Route::get('/addresses/search-id', function () {
     return view('addresses.search-id');
 });
 
-Route::resource('addresses', AddressController::class);
 
-// Route::get('/addresses/create', [AddressController::class, 'create'])->name('addresses.create');
+
 
 /*
 * CRUD - OCCUPATIONS
@@ -166,9 +174,9 @@ Route::get('/occupations/search-id', function () {
 
 // Use of Route Group Controller approach
 Route::controller( OccupationController::class)->group(function () {
-    Route::get('/occupations', 'index')->name('occupations.index');
-    Route::get('/occupations/{occupation}', 'show')->name('occupations.show');
     Route::get('/occupations/create', 'create')->name('occupations.create');
+    Route::get('/occupations', 'index')->name('occupations.index');
+    Route::get('/occupations/{occupation}', 'show')->name('occupations.show');   
     Route::post('/occupations', 'store')->name('occupations.store');
     Route::get('/occupations/{occupation}/edit', 'edit')->name('occupations.edit');
     Route::put('/occupations/{occupation}', 'update')->name('occupations.update');

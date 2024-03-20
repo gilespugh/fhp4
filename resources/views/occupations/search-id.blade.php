@@ -20,7 +20,7 @@
     
     <x-slot name="content">
 
-        <form method="GET" action="\occupations\create" name="find_person" enctype="multipart/form-data">
+        <form method="GET" action="{{ route('occupations.create') }}" name="find_person" enctype="multipart/form-data">
             @csrf
 
             <x-cards.search-id-card />

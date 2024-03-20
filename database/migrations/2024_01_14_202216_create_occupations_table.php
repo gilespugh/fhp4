@@ -13,7 +13,11 @@ return new class extends Migration
     {
         Schema::create('occupations', function (Blueprint $table) {
             $table->id();
-            $table->string('occupation_name');
+            $table->string('role');
+            $table->string('organisation')->nullable();
+            $table->text('comments')->nullable();
+            $table->date('start_date')->nullable();
+            $table->date('end_date')->nullable();
             $table->timestamps();
         });
     }

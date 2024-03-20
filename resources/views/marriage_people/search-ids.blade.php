@@ -9,7 +9,10 @@
         
         <div class="text-center mt-5">
             <h1 class="text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Find a Couple's Details</h1>
-        </div>   
+        </div> 
+        <div>
+            <p class="font-bold italic text-center mt-4">If the spouse/partner has not yet been entered into the database you should do this step first.</p>
+        </div> 
     </x-slot>
     
     <x-slot name="content">
@@ -18,12 +21,12 @@
             @csrf
             <div class="grid grid-cols-12 gap-4">
                 <div class="col-start-4 col-span-6 ">
-                    <p class="text-center">Please enter below the First Name and Last Name of the first spouse or partner you are seeking to create a relationship between. <span class="font-bold italic">If the spouse/partner has not yet been entered into the database you should do this step first.</span></p>
+                    <p class="text-center">Please enter below the First Name and Last Name of the first spouse or partner you are seeking to record a relationship between.</p>
                 </div>
             </div>
             <div class="mt-4 grid grid-cols-12 gap-4">
                 <div class="col-start-5 col-span-2 ">
-                    <input type="text" name="first_name_1" class="w-48 h-7 ml-16 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="First name *" aria-label="First name 1" value="{{old('first_name_1')}}" required>
+                    <input type="text" name="first_name_1" class="w-40 h-7 ml-16 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="First name *" aria-label="First name 1" value="{{old('first_name_1')}}" required>
 
                     @error('first_name_1')
                         <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -40,12 +43,12 @@
 
             <div class="grid grid-cols-12 gap-4">
                 <div class="col-start-4 col-span-6 ">
-                    <p class="text-center mt-6">Please enter below the First Name and Last Name of the second spouse or partner you are seeking to create a relationship between. <span class="font-bold italic">If the spouse/partner has not yet been entered into the database you should do this step first.</span></p>
+                    <p class="text-center mt-6">Please enter below the First Name and Last Name of the second spouse or partner you are seeking to record a relationship between. </p>
                 </div>
             </div>
             <div class="mt-4 grid grid-cols-12 gap-4">
                 <div class="col-start-5 col-span-2 ">
-                    <input type="text" name="first_name_2" class="w-48 h-7 ml-16 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="First name *" aria-label="First name 2" value="{{old('first_name_2')}}" required>
+                    <input type="text" name="first_name_2" class="w-40 h-7 ml-16 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="First name *" aria-label="First name 2" value="{{old('first_name_2')}}" required>
 
                     @error('first_name_2')
                         <p class="text-red-500 text-xs mt-1">{{$message}}</p>
