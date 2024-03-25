@@ -3,6 +3,13 @@ import './bootstrap';
 import jQuery from 'jquery';
 window.$ = jQuery;
 
-// import './additional_address';
+import.meta.glob([
+    // Imports all the files in /resources/images/
+    '../images/**',
+  ]);
 
-// import './additional_occupation';
+import './additional_address.js';
+import './additional_occupation.js';
+import './additional_document.js';
+import './additional_image.js';
+  

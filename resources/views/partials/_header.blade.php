@@ -37,7 +37,7 @@
                   <ul class="items-center bg-green-300 text-xs mt-6 absolute invisible group-hover:visible w-auto">
                       <li><a class="px-4 py-2 block text-black " href="/people/create">Enter a Person</a></li>
                       <li><a class="px-4 py-2 block text-black " href="/marriage_people/search-ids">Enter a Marriage / Partnership</a></li>
-                      <li><a class="px-4 py-2 block text-black " href="/addresses/search-id">Enter an Address</a></li>
+                      <li><a class="px-4 py-2 block text-black " href="/addresses/search-id-create">Enter an Address</a></li>
                       <li><a class="px-4 py-2 block text-black " href="/occupations/search-id">Enter an Occupation</a></li>
                   </ul>
               </li> 

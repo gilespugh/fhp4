@@ -264,58 +264,47 @@
                 </div>
             </div>
 
+           
             {{-- Uploads --}}
-            <div class="mainupload mt-4 grid grid-cols-12 gap-4">
-                <div class="col-start-2 col-span-5 ...">
-                    <label class="pl-3" for="fileToUpload">Upload a document: </label>
-                    <input type="file" name="fileToUpload" id="fileToUpload">
+            
+                <div class="mainupload mt-4 grid grid-cols-12 gap-4">
+                    <div class="col-start-2 col-span-5 ..." id="document-container">
+                        <label class="pl-3" for="uploaded_file">Upload a document: </label>
+                        <input type="file" name="documents[1][uploaded_file]" id="uploaded_file">
 
-                    @error('fileToUpload')
-                        <p class="text-red-500 text-xs mt-1">{{$message}}</p>
-                    @enderror
-                </div>
-                <div class="col-start-7 col-span-5 ...">
-                    <button type="button" class=" px-6 bg-khaki border-2 border-black text-yellow-500 hover:text-yellow-200 font-semibold rounded-full"> Add another document</button>
-                </div>
-            </div>
-
-            <div class="clone mt-4 grid grid-cols-12 gap-4" style="display: none">
-                <div class="duplicate">
-                    <div class="col-start-2 col-span-5 ...">
-                        <label class="pl-3" for="fileToUpload">Upload a document: </label>
-                        <input type="file" name="fileToUpload2" id="fileToUpload">
-
-                        @error('fileToUpload2')
-                        <p class="text-red-500 text-xs mt-1">{{$message}}</p>
+                        @error('documents[1][uploaded_file')
+                            <p class="text-red-500 text-xs mt-1">{{$message}}</p>
                         @enderror
                     </div>
                     <div class="col-start-7 col-span-5 ...">
-                        <button type="button" class="px-6 bg-khaki border-2 border-black text-yellow-500 hover:text-yellow-200 font-semibold rounded-full"> Remove </button>
+                        <a href="javascript:;" id="add-new-document" class="add-new-document"> <button type="button" class=" px-6 bg-khaki border-2 border-black text-yellow-500 hover:text-yellow-200 font-semibold rounded-full"> Add Another Document</button></a>
+                    </div>            
+                </div>
+           
+
+            
+                <div class="imageupload mt-4 grid grid-cols-12 gap-4">
+                    <div class="col-start-2 col-span-5" id="image-container">
+                        <label class="pl-3 me-5" for="uploaded_image">Upload an image: </label>
+                        <input type="file" name="images[1][uploaded_image]" id="uploaded_image">
+
+                        @error('images[1][uploaded_image]')
+                            <p class="text-red-500 text-xs mt-1">{{$message}}</p>
+                        @enderror
+                    </div>
+                    <div class="col-start-7 col-span-5 ...">
+                        <a href="javascript:;" id="add-new-image" class="add-new-image"><button type="button" class="px-6 bg-khaki border-2 border-black text-yellow-500 hover:text-yellow-200 font-semibold rounded-full"> Add Another Image</button></a>
                     </div>
                 </div>
-            </div>
+           
 
-            <div class="imageupload mt-4 grid grid-cols-12 gap-4">
-                <div class="col-start-2 col-span-5 ...">
-                    <label class="pl-3" for="uploadImage">Upload an image: </label>
-                    <input type="file" name="uploadImage" id="uploadImage">
-
-                    @error('uploadImage')
-                        <p class="text-red-500 text-xs mt-1">{{$message}}</p>
-                    @enderror
-                </div>
-                <div class="col-start-7 col-span-5 ...">
-                    <button type="button" class="px-6 bg-khaki border-2 border-black text-yellow-500 hover:text-yellow-200 font-semibold rounded-full"> Add another image</button>
-                </div>
-            </div>
-
-            <div class="imageclone pt-2" style="display: none">
+            {{-- <div class="imageclone pt-2" style="display: none">
                 <div class="image_duplicate">
                     <div class="col-start-2 col-span-5 ...">
-                        <label class="pl-3" for="uploadImage">Upload an image: </label>
-                        <input type="file" name="uploadImage_2" id="uploadImage">
+                        <label class="pl-3" for="uploaded_image_2">Upload an image: </label>
+                        <input type="file" name="uploaded_image[]" id="uploaded_image_2">
 
-                        @error('uploadImage_2')
+                        @error('uploaded_image_2')
                             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
                         @enderror
                     </div>
@@ -323,7 +312,7 @@
                         <button type="button" class="px-6 bg-khaki border-2 border-black text-yellow-500 hover:text-yellow-200 font-semibold rounded-full"> Remove </button>
                     </div>
                 </div>
-            </div>
+            </div> --}}
 
             <div class="mt-8 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">
@@ -346,7 +335,7 @@
 
             <div class="mt-10 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">
-                    <p class="text-base ">Enter this person into the database by clicking Submit. You will next be able to choose to add one or more spouses, children, addresses and other occupations.</p>
+                    <p class="text-base ">Enter this person into the database by clicking Submit. You will next be able to choose to add one or more marriages, addresses and other occupations.</p>
                 </div>
                 <div class="col-start-7 col-span-5 ...">
                     <button type="submit" name="" class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Submit</button>
@@ -356,6 +345,11 @@
         </form>
 
         <div class="mb-10"></div>
+    </x-slot>
+
+    <x-slot name="script">
+        @vite(['resources/js/additional_document.js'])
+        @vite(['resources/js/additional_image.js'])
     </x-slot>
 
 </x-layout.guest>

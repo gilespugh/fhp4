@@ -11,8 +11,8 @@
 
 .card{
     @apply rounded bg-white border-gray-200 shadow-md overflow-hidden;
-  }
+}
   
-  .badge{
+.badge{
     @apply ml-2 p-2 mt-2 bg-green-500 text-white text-xs uppercase font-bold rounded-full;
-  }
+}

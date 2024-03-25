@@ -157,8 +157,12 @@ Route::post('/addresses', [AddressController::class, 'store'])->name('addresses.
 
 // Route::resource('addresses', AddressController::class);
 
-Route::get('/addresses/search-id', function () {
-    return view('addresses.search-id');
+Route::get('/addresses/search-id-create', function () {
+    return view('addresses.search-id-create');
+});
+
+Route::get('/addresses/search-id-show', function () {
+    return view('addresses.search-id-show');
 });
 
 

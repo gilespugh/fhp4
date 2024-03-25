@@ -35,49 +35,51 @@ class AddressController extends Controller
      */
     public function store(Request $request)
     {
+        DB::transaction(function () use($request) {
+
+            $enteredAddresses = $request->addresses;  // Get just the addresses (the name of the parent array) information from the $request
+
+            foreach($enteredAddresses as $address){ 
+
+                $validatedAddress = Validator::make($address, [
+                    'start_date' => 'date|nullable',
+                    'end_date' => 'date|nullable',
+                    'building_name' => 'string|nullable',
+                    'number_road_name' => 'string',
+                    'village_area_of_town' => 'string|nullable',
+                    'town_city' => 'string',
+                    'county_state' => 'string|nullable',
+                    'postal_code' => 'string',
+                    'country' => 'string|nullable',
+                    'landline_telephone' => 'string|nullable',
+                    'mobile_telephone' => 'string|nullable',
+                    'email'  => 'email:rfc,dns|nullable',
+                    'other_address_details' => 'string|nullable',        
+                ]);
+                
+                $inputtedAddress = Address::create($address);
+
+                $lastInsertedID = $inputtedAddress->id;
+
+                DB::table('address_people')->insert([
+
+                    'address_id' => $lastInsertedID,
+                    'person_id' => $request->input('person_id'),
+                    'created_at' => Carbon::now(),
+                    'updated_at' => Carbon::now(),
+                ]);
+            } // end of foreach loop
+
+            $redirectPeople = Person::where('id', $request->person_id)->get();
         
-        $enteredAddresses = $request->addresses;  // Get just the addresses information from the $request
-
-
-        foreach($enteredAddresses as $address){ 
-
-            $validatedAddress = Validator::make($address, [
-                'start_date' => 'date|nullable',
-                'end_date' => 'date|nullable',
-                'building_name' => 'string|nullable',
-                'number_road_name' => 'string',
-                'village_area_of_town' => 'string|nullable',
-                'town_city' => 'string',
-                'county_state' => 'string|nullable',
-                'postal_code' => 'string',
-                'country' => 'string|nullable',
-                'landline_telephone' => 'string|nullable',
-                'mobile_telephone' => 'string|nullable',
-                'email'  => 'email:rfc,dns|nullable',
-                'other_address_details' => 'string|nullable',        
-            ]);
+            foreach($redirectPeople as $redirectPerson){
+                $first_name = $redirectPerson->first_name;
+                $last_name = $redirectPerson->last_name;
+            }
             
-            $inputtedAddress = Address::create($address);
+            return redirect()->route('selectNextEntries.show', ['first_name' => $first_name, 'last_name' => $last_name ])->with('success', 'Address(es) stored successfully');
 
-            $lastInsertedID = $inputtedAddress->id;
-
-            DB::table('address_people')->insert([
-
-                'address_id' => $lastInsertedID,
-                'person_id' => $request->input('person_id'),
-                'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now(),
-            ]);
-        } // end of foreach loop
-
-        $redirectPeople = Person::where('id', $request->person_id)->get();
-    
-        foreach($redirectPeople as $redirectPerson){
-            $first_name = $redirectPerson->first_name;
-            $last_name = $redirectPerson->last_name;
-        }
-        
-        return redirect()->route('selectNextEntries.show', ['first_name' => $first_name, 'last_name' => $last_name ])->with('success', 'Address(es) stored successfully');
+        });
           
     } // end of store method
 

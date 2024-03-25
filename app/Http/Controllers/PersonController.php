@@ -2,11 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use Carbon\Carbon;
+use App\Models\Image;
 use App\Models\Person;
+use App\Models\Document;
 use Illuminate\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
 
 class PersonController extends Controller
 {
@@ -49,41 +54,98 @@ class PersonController extends Controller
      */
     public function store(Request $request)
     {
-        $formFields = $request->validate([
-            'title' => 'string|nullable',
-            'first_name' => 'required|string|max:255',
-            'last_name' => 'required|string|max:255',
-            'middle_names' => 'string|nullable',
-            'previous_or_maiden_name' => 'string|nullable',
-            'previous_name2' => 'string|nullable',
-            'nickname' => 'string|nullable',
-            'gender' => 'string|nullable',
-            'date_of_birth' => 'required|before:today',
-            'place_of_birth' => 'string|nullable',
-            'date_of_death' => 'before:today|nullable',
-            'place_of_death'  => 'string|nullable',
-            'adopted' => 'boolean',
-            'father_first_name' => 'string|nullable|max:40',
-            'father_last_name' => 'string|nullable',
-            'mother_first_name' => 'string|nullable|max:40',
-            'mother_last_name' => 'string|nullable',
-            'father_id' =>'nullable',
-            'mother_id' =>'nullable',
-            'qualifs_medals' => 'string|nullable',
-            'country_of_domicile' => 'string|nullable|max:60',
-            'principal_occupation' => 'string|nullable|max:255',
-            'comment' => 'string|nullable',
-            'sources' => 'string|nullable',
-            'created_at' => 'date',
-            'updated_at' => 'date',
-        ]);
-        
+        DB::transaction(function () use($request) {
+                    
+            $formFields = $request->validate([
+                'title' => 'string|nullable',
+                'first_name' => 'required|string|max:255',
+                'last_name' => 'required|string|max:255',
+                'middle_names' => 'string|nullable',
+                'previous_or_maiden_name' => 'string|nullable',
+                'previous_name2' => 'string|nullable',
+                'nickname' => 'string|nullable',
+                'gender' => 'string|nullable',
+                'date_of_birth' => 'required|before:today',
+                'place_of_birth' => 'string|nullable',
+                'date_of_death' => 'before:today|nullable',
+                'place_of_death'  => 'string|nullable',
+                'adopted' => 'boolean',
+                'father_first_name' => 'string|nullable|max:40',
+                'father_last_name' => 'string|nullable',
+                'mother_first_name' => 'string|nullable|max:40',
+                'mother_last_name' => 'string|nullable',
+                'father_id' =>'string|nullable',
+                'mother_id' =>'string|nullable',
+                'qualifs_medals' => 'string|nullable',
+                'country_of_domicile' => 'string|nullable|max:60',
+                'principal_occupation' => 'string|nullable|max:255',
+                'comment' => 'string|nullable',
+                'sources' => 'string|nullable',
+                'created_at' => 'date',
+                'updated_at' => 'date',
+            ]);
 
-        $person = Person::create($formFields);
-        $first_name = $person->first_name;
-        $last_name = $person->last_name;
+            $person = Person::create($formFields);
+            $first_name = $person->first_name;
+            $last_name = $person->last_name;
 
-        return redirect( route('selectNextEntries.show',['first_name' => $first_name, 'last_name' => $last_name ]) )->with('success', 'Person stored successfully');
+            $lastInsertedPersonID = $person->id;
+
+            $validator = Validator::make($request->file('documents'), [
+                'documents.*.uploaded_file' => 'file|max:10240',
+            ]);
+
+            foreach($request->file('documents') as $aFile)
+            {
+                
+                // Rename
+                $originalFileName = $aFile['uploaded_file']->getClientOriginalName();
+                $uniqueFileName = time().rand(99, 9999).$originalFileName;
+
+                // Save File
+                $file_path = Storage::putFileAs('public/documents', $aFile['uploaded_file'], $uniqueFileName);
+
+                $document = Document::create(['uploaded_file_path' => $file_path]);
+                $lastInsertedDocumentID = $document->id;
+
+                DB::table('document_people')->insert([
+
+                    'document_id' => $lastInsertedDocumentID,
+                    'person_id' => $lastInsertedPersonID,
+                    'created_at' => Carbon::now(),
+                    'updated_at' => Carbon::now(),
+                ]); 
+            } ;
+
+            // Validation
+            $validator = Validator::make($request->file('images'), [
+                'images.*.uploaded_image' => 'mimes:jpg, jpeg, png, pdf, bmp, gif, svg, webp|max:10240',
+            ]);
+                
+            foreach($request->file('images') as $anImage)
+            {
+                // Rename for uniqueness
+                $originalImageName = $anImage['uploaded_image']->getClientOriginalName();
+                $uniqueImageName = time().rand(99, 9999).$originalImageName;
+
+                // Save File
+                $image_path = Storage::putFileAs('public/images', $anImage['uploaded_image'], $uniqueImageName);
+
+                $image = Image::create(['uploaded_image_path' => $image_path]);
+                $lastInsertedImageID = $image->id;
+
+                DB::table('image_people')->insert([
+
+                    'image_id' => $lastInsertedImageID,
+                    'person_id' => $lastInsertedPersonID,
+                    'created_at' => Carbon::now(),
+                    'updated_at' => Carbon::now(),
+                ]); 
+            } ;
+
+            return redirect( route('selectNextEntries.show',['first_name' => $first_name, 'last_name' => $last_name ]) )->with('success', 'Person stored successfully');
+        });
+
     }
 
 
@@ -121,8 +183,8 @@ class PersonController extends Controller
             'father_last_name' => 'string|nullable',
             'mother_first_name' => 'string|nullable|max:40',
             'mother_last_name' => 'string|nullable',
-            'father_id' =>['nullable', Rule::unique('people', 'father_id')],
-            'mother_id' =>['nullable', Rule::unique('people', 'mother_id')],
+            'father_id' =>'string|nullable',
+            'mother_id' =>'string|nullable',
             'qualifs_medals' => 'string|nullable',
             'country_of_domicile' => 'string|nullable|max:60',
             'principal_occupation' => 'string|nullable|max:255',
@@ -134,7 +196,6 @@ class PersonController extends Controller
 
         $person->update($formFields);
 
-        //return redirect('/');
 
         return back()->with('success', 'Entry edited successfully');
     }
