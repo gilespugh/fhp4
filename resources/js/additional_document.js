@@ -15,4 +15,5 @@ document.getElementById('add-new-document').onclick = function () {
     container.appendChild(div);
 
     i++;
+   
 }

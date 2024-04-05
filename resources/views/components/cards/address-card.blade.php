@@ -1,15 +1,3 @@
-@props(['person'])
-
-<div class=" mt-0 grid grid-cols-12 gap-4">
-    <div class="col-start-2 col-span-10 ... ">            
-        <p class="italic text-center mt-6 px-4">Please enter one or more residential addresses for <span class="font-bold">{{ $person->full_name }}</span>.</p>
-    </div>
-</div>
-
-<form action="{{ route('addresses.store') }}" method="post" enctype="multipart/form-data"> 
-    @csrf
-
-    <input type="text" name="person_id" id="person_id" value="{{ $person->id }}" hidden>
 
     <div id="address-container">
         {{-- ADDRESS 1 --}}
@@ -33,7 +21,7 @@
 
         <div class="mt-4 grid grid-cols-12 gap-4">                    
             <div class="col-start-2 col-span-5 ...">                       
-                <input type="text" name="addresses[1][building_name]" id="building_name" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Building Name (please include if no street number)" aria-label="Building Name or Number" >
+                <input type="text" name="addresses[1][building_name]" id="building_name" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Building Name (please include if no street number)" aria-label="Building Name (please include if no street number)" >
             </div>
             <div class="col-start-7 col-span-5 ...">
                 <input type="text" name="addresses[1][number_road_name]" id="number_road_name" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Road or Street Number and Name *" aria-label="Road or Street Number and Name" required>
@@ -60,7 +48,7 @@
 
         <div class="mt-4 grid grid-cols-12 gap-4">                    
             <div class="col-start-2 col-span-5 ...">                       
-                <input type="text" name="addresses[1][country]" id="addresses[1][country]" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Country *" aria-label="Country" required>
+                <input type="text" name="addresses[1][country]" id="country" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Country *" aria-label="Country" required>
             </div>
             <div class="col-start-7 col-span-5 ...">
                 <input type="email" name="addresses[1][email]" id="email" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Email" aria-label="Email">
@@ -107,6 +95,14 @@
         </div>
     </div>
 
-</form>
+    @if ($errors->any())
+    <div class="alert alert-danger">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+    @endif
 
-<div class="mb-10"></div>
+

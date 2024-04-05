@@ -16,7 +16,7 @@
       @unless(count($people) == 0)
 
       @foreach($people as $person)
-      <x-cards.people-card :person="$person" />
+        <x-cards.people-card :person="$person" />
       @endforeach
 
       @else

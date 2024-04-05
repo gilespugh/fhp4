@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Occupation extends Model
@@ -12,8 +12,8 @@ class Occupation extends Model
 
     protected $guarded = ['id'];
 
-    public function occupation_person(): HasMany
+    public function person(): BelongsTo
     {
-        return $this->hasMany(OccupationPerson::class);
+        return $this->belongsTo(Person::class);
     }
 }

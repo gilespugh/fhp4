@@ -30,7 +30,7 @@
             <div class="col-start-2 col-span-1 ">
                 <div class="">
 
-                    <form method="GET" action="{{ route('addresses.create') }}">
+                    <form method="GET" action="{{ route('addresses.createWithinPerson') }}">
                         @csrf  
                         
                         <input type="text" name="first_name" value="{{ $first_name }}" hidden>
@@ -51,7 +51,8 @@
             <div class="col-start-2 col-span-1 ">
                 <div class="">
 
-                    <form method="GET" action="{{ route('occupations.create', ['first_name' => $first_name, 'last_name' => $last_name]) }}">
+                    <form method="GET" action="{{ route('occupations.createWithinPerson', ['first_name' => $first_name, 'last_name' => $last_name]) }}"> 
+                       
                         @csrf    
                         
                         <input type="text" name="first_name" value="{{ $first_name }}" hidden>

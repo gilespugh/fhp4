@@ -22,10 +22,20 @@ class OccupationController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(Request $request)
     {
         return view('occupations.create',[
-            'people' => Person::where('first_name','=', request()->first_name)->where('last_name', request()->last_name)->get()
+            'people' => Person::where('first_name','=', $request->first_name)->where('last_name', $request->last_name)->get()
+        ]);
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function createWithinPerson(Request $request)
+    {
+        return view('occupations.createWithinPerson',[
+            'people' => Person::where('first_name','=', $request->first_name)->where('last_name', $request->last_name)->get()
         ]);
     }
 
@@ -34,87 +44,95 @@ class OccupationController extends Controller
      */
     public function store(Request $request)
     {
-        DB::transaction(function () use($request) {
+        $id = $request->person_id;
+
+        $person = Person::find($id); 
+        $first_name = $person->first_name;
+        $last_name = $person->last_name;
+
+
+        DB::transaction(function () use($request, $person) {
+
+            $validator = Validator::make($request->all(), [
+                'occupations.*.role' => 'required|string',
+                'occupations.*.organisation'  => 'string|nullable',
+                'occupations.*.comments' => 'string|nullable',
+                'occupations.*.start_date' => 'date|nullable',
+                'occupations.*.end_date' => 'date|nullable',
+
+            ]);
 
             $enteredOccupations = $request->occupations;  // Get just the occupations information from the create $request
 
-            // dump($enteredOccupations); // 1
-
             foreach($enteredOccupations as $occupation){ 
-                    
-                // dump($occupation); // 2
-                
-                $validatedOccupation = Validator::make($occupation, [
-                    
-                    'role' => 'string',
-                    'organisation' => 'string|nullable',
-                    'comments' => 'string|nullable',
-                    'start_date' => 'date|nullable',
-                    'end_date' => 'date|nullable',
-                        
-                ]);
 
+                $relatedPerson = array('person_id' => $person->id);
+               
+                $occupationAndPerson = $relatedPerson + $occupation; // add at start of array the person_id value for each occupation
                 
-                $inputtedOccupation = Occupation::create($occupation);
+                Occupation::create($occupationAndPerson);
                             
-                // dump($inputtedAddress); // 3
-
-                $lastInsertedID = $inputtedOccupation->id;
-
-                // dd($lastInsertedID);//4
-
-                DB::table('occupation_people')->insert([
-
-                    'occupation_id' => $lastInsertedID,
-                    'person_id' => $request->input('person_id'),
-                    'created_at' => Carbon::now(),
-                    'updated_at' => Carbon::now(),
-                ]);
             } // end of foreach loop
 
-            $redirectPeople = Person::where('id', $request->person_id)->get();
-            
-            foreach($redirectPeople as $redirectPerson){
-                $first_name = $redirectPerson->first_name;
-                $last_name = $redirectPerson->last_name;
-            }
-            // dd($first_name, $last_name);
-            // return redirect( '/form-navigation/select-next-entry')->with('success', 'Occupation(s) stored successfully');
-            
-            return redirect()->route('selectNextEntries.show', ['first_name' => $first_name, 'last_name' => $last_name ])->with('success', 'Occupation(s) stored successfully');
-            
-        });
+        }); 
+
+        if ($request->source == "21"){
+            return redirect('home')->with('success', 'Occupation(s) stored successfully');
+        }else{
+            return redirect()->route('selectNextEntries.show', ['first_name' => $first_name, 'last_name' => $last_name ])->with('success', 'Occupation(s) stored successfully');  
+        }
+               
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
-    {
-        //
+    public function show(Request $request)
+    {        
+        $person = Person::where('first_name','=', $request->first_name)->where('last_name', $request->last_name)->first();
+        dump($person);
+        dump($person->occupations);
+        $occupations = $person->occupations;
+        dd($occupations);
+        
+        return view('occupations.show', ['occupations' => $occupations, 'person' => $person]);             
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Occupation $occupation, Person $person)
     {
-        //
+        // dd($person);
+        return view('occupations.edit', ['occupation' => $occupation, 'person' => $person]);    
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Occupation $occupation, Person $person)
     {
-        //
+        dd($person);
+        $formFields = $request->validate([
+            'role' => 'required|string',
+            'organisation'  => 'string|nullable',
+            'comments' => 'string|nullable',
+            'start_date' => 'date|nullable',
+            'end_date' => 'date|nullable',
+        ]);
+
+        $occupation->update($formFields);      
+
+        return redirect()->route('occupations.edit', ['occupation' => $occupation, 'person' => $person])->with('success', 'Occupation updated successfully');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Occupation $occupation)
     {
-        //
+        $occupation->delete();
+
+        return back()->with('success', 'Occupation deleted successfully');
     }
 }

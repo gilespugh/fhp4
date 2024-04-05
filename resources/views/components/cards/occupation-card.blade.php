@@ -1,15 +1,3 @@
-@props(['person'])
-
-<div class=" mt-0 grid grid-cols-12 gap-4">
-    <div class="col-start-2 col-span-10 ... ">            
-        <p class="italic text-center mt-6 px-4">Please enter one or more occupations for <span class="font-bold">{{ $person->full_name }}</span>.</p>
-    </div>
-</div>
-
-<form action="{{ route('occupations.store') }}" method="post" enctype="multipart/form-data"> 
-    @csrf  
-    
-    <input type="text" name="person_id" id="person_id" value="{{ $person->id }}" hidden>
     
     <div id="occupation-container">
         {{-- OCCUPATION 1 --}}
@@ -67,6 +55,12 @@
         </div>
     </div>
 
-</form>
-
-<div class="mb-10"></div>
+    @if ($errors->any())
+    <div class="alert alert-danger">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+    @endif

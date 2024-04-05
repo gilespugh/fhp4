@@ -31,11 +31,30 @@ class AddressController extends Controller
     }
 
     /**
+     * Show the form for creating a new resource.
+     */
+    public function createWithinPerson()
+    {    
+        return view('addresses.createWithinPerson',[
+            'people' => Person::where('first_name','=', request()->first_name)->where('last_name', request()->last_name)->get()
+        ]);
+    }
+
+    /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
     {
-        DB::transaction(function () use($request) {
+       
+        $id = $request->person_id;
+        
+
+        $person = Person::find($id); 
+        
+        $first_name = $person->first_name;        
+        $last_name = $person->last_name;
+
+        DB::transaction(function () use($request, $person) {
 
             $enteredAddresses = $request->addresses;  // Get just the addresses (the name of the parent array) information from the $request
 
@@ -59,59 +78,84 @@ class AddressController extends Controller
                 
                 $inputtedAddress = Address::create($address);
 
-                $lastInsertedID = $inputtedAddress->id;
+                $person->addresses()->attach($inputtedAddress);
 
-                DB::table('address_people')->insert([
-
-                    'address_id' => $lastInsertedID,
-                    'person_id' => $request->input('person_id'),
-                    'created_at' => Carbon::now(),
-                    'updated_at' => Carbon::now(),
-                ]);
-            } // end of foreach loop
-
-            $redirectPeople = Person::where('id', $request->person_id)->get();
-        
-            foreach($redirectPeople as $redirectPerson){
-                $first_name = $redirectPerson->first_name;
-                $last_name = $redirectPerson->last_name;
-            }
-            
-            return redirect()->route('selectNextEntries.show', ['first_name' => $first_name, 'last_name' => $last_name ])->with('success', 'Address(es) stored successfully');
+            } // end of foreach loop          
 
         });
+
+        if ($request->source == "21"){
+            return redirect('home')->with('success', 'Address(es) stored successfully');
+        }else{
+            return redirect()->route('selectNextEntries.show', ['first_name' => $first_name, 'last_name' => $last_name ])->with('success', 'Address(es) stored successfully');
+        }
           
     } // end of store method
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
-    {
-        //
+    public function show(Request $request)
+    {  
+        $first_name = $request->first_name;
+        $last_name = $request->last_name;
+
+        $person = Person::where('first_name','=', $first_name)->where('last_name', $last_name)->get();
+
+        foreach($person as $p){
+            $addresses = $p->addresses;
+        }
+
+        if(empty($addresses)){
+            return redirect('home')->with('error', 'No addresses linked to: '  . $first_name . ' ' . $last_name );
+        }
+        
+        return view('addresses.show', ['addresses' => $addresses, 'person' => $person]);  
+                   
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Address $address, Person $person)
     {
-        //
+        return view('addresses.edit', ['address' => $address, 'person' => $person]);    
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Address $address)
     {
-        //
+        $formFields = $request->validate([
+            'start_date' => 'date|nullable',
+            'end_date' => 'date|nullable',
+            'building_name' => 'string|nullable',
+            'number_road_name' => 'string',
+            'village_area_of_town' => 'string|nullable',
+            'town_city' => 'string',
+            'county_state' => 'string|nullable',
+            'postal_code' => 'string|nullable',
+            'country' => 'string',
+            'landline_telephone' => 'string|nullable',
+            'mobile_telephone' => 'string|nullable',
+            'email'  => 'email:rfc,dns|nullable',
+            'other_address_details' => 'string|nullable', 
+
+        ]);
+
+        $address->update($formFields);
+
+        return back()->with('success', 'Address updated successfully');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Address $address)
     {
-        //
+        $address->delete();
+
+        return back()->with('success', 'Address deleted successfully');
     }
 }

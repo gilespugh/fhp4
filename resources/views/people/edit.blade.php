@@ -20,13 +20,12 @@
 
         <div class=" mt-0 grid grid-cols-12 gap-4">
             <div class="col-start-2 col-span-10 ... ">
-                <p class="italic text-center mt-6 px-4">This page is to edit the entry of a family member into the system. </p>
+                <p class="italic text-center mt-6 px-4">This page is to edit the entry of a family member. </p>
                 <p class="italic text-center px-4"></p>
             </div>
         </div>
 
         <form method="POST" action="{{ route('people.update', [$person->id]) }}" name="person" enctype="multipart/form-data">
-            {{-- Adjust file name, see inter alia https://www.w3schools.com/php/php_file_upload.asp --}}
             @csrf
             @method('PUT')
             <div class=" mt-4 grid grid-cols-12 gap-4">
@@ -44,7 +43,7 @@
     
             <div class="mt-4 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">
-                    <input type="text" name="title" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Title" aria-label="Title" value="{{$person->title}}" required>
+                    <input type="text" name="title" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Title" aria-label="Title" value="{{$person->title}}" >
     
                     @error('title')
                         <p class="text-red-500 text-xs mt-1">{{$message}}</p>

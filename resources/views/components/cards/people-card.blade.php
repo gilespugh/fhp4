@@ -22,7 +22,7 @@
         </form>
 
     </div>
-    <table class="table-auto text-center">
+    <table class="table-auto text-center ">
         <tr class="border border-solid border-l-0 border-r-0 border-black text-base font-bold ">
             <th class="px-2">id</th>
             <th class="px-2">Title</th>

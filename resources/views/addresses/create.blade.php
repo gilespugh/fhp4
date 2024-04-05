@@ -9,7 +9,7 @@
         @include('partials._header')
         
         <div class="text-center mt-5">
-            <h1 class="text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Entering an Address</h1>
+            <h1 class="text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Enter One or More Addresses</h1>
         </div>   
     </x-slot>
 
@@ -18,7 +18,27 @@
       @unless(count($people) == 0)
 
       @foreach($people as $person)
-        <x-cards.address-card :person="$person" />
+
+        <div class=" mt-0 grid grid-cols-12 gap-4">
+            <div class="col-start-2 col-span-10 ... ">            
+                <p class="italic text-center mt-6 px-4">Please enter one or more addresses for <span class="font-bold">{{ $person->full_name }}</span>.</p>
+            </div>
+        </div>
+
+        <form action="{{ route('addresses.store') }}" method="post" enctype="multipart/form-data"> 
+            @csrf
+        
+            <input type="text" name="source" id="source" value="21" hidden>
+        
+            <input type="text" name="person_id" id="person_id" value="{{ $person->id }}" hidden>
+
+
+            <x-cards.address-card />
+
+        </form>
+
+        <div class="mb-10"></div>
+        
       @endforeach
 
       @else

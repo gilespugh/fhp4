@@ -267,52 +267,35 @@
            
             {{-- Uploads --}}
             
-                <div class="mainupload mt-4 grid grid-cols-12 gap-4">
-                    <div class="col-start-2 col-span-5 ..." id="document-container">
-                        <label class="pl-3" for="uploaded_file">Upload a document: </label>
-                        <input type="file" name="documents[1][uploaded_file]" id="uploaded_file">
+            <div class="mt-4 grid grid-cols-12 gap-4">
+                <div class="col-start-2 col-span-5 ..." id="document-container">
+                    <label class="pl-3" for="uploaded_file">Upload a document: </label>
+                    <input type="file" name="documents[1][uploaded_file]" id="uploaded_file">
 
-                        @error('documents[1][uploaded_file')
-                            <p class="text-red-500 text-xs mt-1">{{$message}}</p>
-                        @enderror
-                    </div>
-                    <div class="col-start-7 col-span-5 ...">
-                        <a href="javascript:;" id="add-new-document" class="add-new-document"> <button type="button" class=" px-6 bg-khaki border-2 border-black text-yellow-500 hover:text-yellow-200 font-semibold rounded-full"> Add Another Document</button></a>
-                    </div>            
+                    @error('documents[1][uploaded_file')
+                        <p class="text-red-500 text-xs mt-1">{{$message}}</p>
+                    @enderror
                 </div>
-           
+                <div class="col-start-7 col-span-5 ...">
+                    <a href="javascript:;" id="add-new-document" class="add-new-document"> <button type="button" class=" px-6 bg-khaki border-2 border-black text-yellow-500 hover:text-yellow-200 font-semibold rounded-full"> Add Another Document</button></a>
+                </div>            
+            </div>
+        
 
-            
-                <div class="imageupload mt-4 grid grid-cols-12 gap-4">
-                    <div class="col-start-2 col-span-5" id="image-container">
-                        <label class="pl-3 me-5" for="uploaded_image">Upload an image: </label>
-                        <input type="file" name="images[1][uploaded_image]" id="uploaded_image">
+        
+            <div class="mt-8 grid grid-cols-12 gap-4">
+                <div class="col-start-2 col-span-5" id="image-container">
+                    <label class="pl-3 me-5" for="uploaded_image">Upload an image: </label>
+                    <input type="file" name="images[1][uploaded_image]" id="uploaded_image">
 
-                        @error('images[1][uploaded_image]')
-                            <p class="text-red-500 text-xs mt-1">{{$message}}</p>
-                        @enderror
-                    </div>
-                    <div class="col-start-7 col-span-5 ...">
-                        <a href="javascript:;" id="add-new-image" class="add-new-image"><button type="button" class="px-6 bg-khaki border-2 border-black text-yellow-500 hover:text-yellow-200 font-semibold rounded-full"> Add Another Image</button></a>
-                    </div>
+                    @error('images[1][uploaded_image]')
+                        <p class="text-red-500 text-xs mt-1">{{$message}}</p>
+                    @enderror
                 </div>
-           
-
-            {{-- <div class="imageclone pt-2" style="display: none">
-                <div class="image_duplicate">
-                    <div class="col-start-2 col-span-5 ...">
-                        <label class="pl-3" for="uploaded_image_2">Upload an image: </label>
-                        <input type="file" name="uploaded_image[]" id="uploaded_image_2">
-
-                        @error('uploaded_image_2')
-                            <p class="text-red-500 text-xs mt-1">{{$message}}</p>
-                        @enderror
-                    </div>
-                    <div class="col-start-7 col-span-5 ...">
-                        <button type="button" class="px-6 bg-khaki border-2 border-black text-yellow-500 hover:text-yellow-200 font-semibold rounded-full"> Remove </button>
-                    </div>
+                <div class="col-start-7 col-span-5 ...">
+                    <a href="javascript:;" id="add-new-image" class="add-new-image"><button type="button" class="px-6 bg-khaki border-2 border-black text-yellow-500 hover:text-yellow-200 font-semibold rounded-full"> Add Another Image</button></a>
                 </div>
-            </div> --}}
+            </div>
 
             <div class="mt-8 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">

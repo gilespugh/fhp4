@@ -7,10 +7,12 @@
     <x-slot name="heading">  {{--Relates to guest.blade.php(layout file) --}}
         @include('partials._header')
         
+        
         <div class="text-center ">
             <h1 class="mt-10 text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Welcome to our Family History Website</h1>
             <div class="mt-4">
                 @include('partials._success-message')
+                @include('partials._error-message')
             </div>
         </div>   
     </x-slot>

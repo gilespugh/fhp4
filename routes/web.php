@@ -132,33 +132,46 @@ Route::get('/marriage_people/search-ids', function () {
     return view('marriage_people.search-ids');
 });
 
-
+Route::get('/marriage_people/search-ids-with-name', [MarriagePersonController::class, 'show'])->name('marriage_people.show');
 
 // Route::resource('marriage_people', MarriagePersonController::class);
-
-Route::get('/marriage_people/search-ids-with-name', [MarriagePersonController::class, 'show'])->name('marriage_people.show');
 
 Route::get('/marriage_people/create', [MarriagePersonController::class, 'create'])->name('marriage_people.create');
 
 Route::post('/marriage_people/store', [MarriagePersonController::class, 'store'])->name('marriage_people.store');
+
+Route::get('/marriage_people/edit', [MarriagePersonController::class, 'edit'])->name('marriage_people.edit');
+
+Route::get('/marriage_people/update', [MarriagePersonController::class, 'update'])->name('marriage_people.update');
 
 
 // Route::get('/marriage_people/search-ids-with-name', function () {
 //     return view('marriage_people.search-ids-with-name');
 // });
 
+
 /*
 * CRUD - ADDRESSES
 */
 
-Route::get('/addresses/create', [AddressController::class, 'create'])->name('addresses.create');
-
-Route::post('/addresses', [AddressController::class, 'store'])->name('addresses.store');
-
-// Route::resource('addresses', AddressController::class);
+// Use of Route Group Controller approach
+Route::controller( AddressController::class)->group(function () {
+    Route::get('/addresses/create', 'create')->name('addresses.create');
+    Route::get('/addresses/createWithinPerson', 'createWithinPerson')->name('addresses.createWithinPerson');
+    Route::get('/addresses', 'index')->name('addresses.index');
+    Route::get('/addresses', 'show')->name('addresses.show');   
+    Route::post('/addresses', 'store')->name('addresses.store');
+    Route::get('/addresses/edit/{address}/{person}', 'edit')->name('addresses.edit');
+    Route::put('/addresses/{address}', 'update')->name('addresses.update');
+    Route::delete('/addresses/{address}', 'destroy')->name('addresses.destroy');    
+});
 
 Route::get('/addresses/search-id-create', function () {
     return view('addresses.search-id-create');
+});
+
+Route::get('/addresses/search-id-edit', function () {
+    return view('addresses.search-id-edit');
 });
 
 Route::get('/addresses/search-id-show', function () {
@@ -172,19 +185,23 @@ Route::get('/addresses/search-id-show', function () {
 * CRUD - OCCUPATIONS
 */
 
-Route::get('/occupations/search-id', function () {
-    return view('occupations.search-id');
+Route::get('/occupations/search-id-edit', function () {
+    return view('occupations.search-id-edit');
+});
+Route::get('/occupations/search-id-create', function () {
+    return view('occupations.search-id-create');
 });
 
 // Use of Route Group Controller approach
 Route::controller( OccupationController::class)->group(function () {
     Route::get('/occupations/create', 'create')->name('occupations.create');
+    Route::get('/occupations/createWithinPerson', 'createWithinPerson')->name('occupations.createWithinPerson');
     Route::get('/occupations', 'index')->name('occupations.index');
-    Route::get('/occupations/{occupation}', 'show')->name('occupations.show');   
+    Route::get('/occupations', 'show')->name('occupations.show');   
     Route::post('/occupations', 'store')->name('occupations.store');
-    Route::get('/occupations/{occupation}/edit', 'edit')->name('occupations.edit');
+    Route::get('/occupations/edit/{occupation}/{person}', 'edit')->name('occupations.edit');
     Route::put('/occupations/{occupation}', 'update')->name('occupations.update');
-    Route::delete('/occupations', 'destroy')->name('occupations.destroy');    
+    Route::delete('/occupations/{occupation}', 'destroy')->name('occupations.destroy');    
 });
 
 /* 

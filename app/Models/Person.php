@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Person extends Model
 {
@@ -29,14 +30,15 @@ class Person extends Model
         return $this->hasMany(ImagePerson::class, 'person_id');
     }
 
-    public function address_person(): HasMany
+    public function addresses(): BelongsToMany
     {
-        return $this->hasMany(AddressPerson::class, 'person_id');
+        return $this->belongsToMany(Address::class);
     }
 
-    public function occupation_person(): HasMany
+    // Each role has a unique features for each person, so a direct one to many relationship
+    public function occupation(): HasMany
     {
-        return $this->hasMany(OccupationPerson::class, 'person_id');
+        return $this->hasMany(Occupation::class, 'person_id');
     }
 
     public function father_id()
