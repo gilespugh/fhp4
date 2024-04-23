@@ -66,33 +66,33 @@ class MarriagePersonController extends Controller
      */
     public function edit(Request $request)
     {
-        $person = Person::where('first_name', request()->first_name_1)->where('last_name', request()->last_name_1)->first();
-        // dump($person);
+        // $person = Person::where('first_name', request()->first_name_1)->where('last_name', request()->last_name_1)->first();
+        // // dump($person);
 
-        $person_id = $person->id;
-        // dump($person_id);
+        // $person_id = $person->id;
+        // // dump($person_id);
 
-        $spouse = Person::where('first_name', $request->first_name_2)->where('last_name', $request->last_name_2)->first();
-        // dump($spouse);
+        // $spouse = Person::where('first_name', $request->first_name_2)->where('last_name', $request->last_name_2)->first();
+        // // dump($spouse);
 
-        $spouse_id = $spouse->id;
-        // dump($spouse_id);
+        // $spouse_id = $spouse->id;
+        // // dump($spouse_id);
        
-        $marriage_people = DB::table('marriage_people')
-            ->where('person_id', $spouse_id)
-            ->where('spouse_id', $person_id)
-            ->first();
+        // $marriage_people = DB::table('marriage_people')
+        //     ->where('person_id', $spouse_id)
+        //     ->where('spouse_id', $person_id)
+        //     ->first();
        
-        if($marriage_people == null){
-            $marriage_people = DB::table('marriage_people')
-                ->where('person_id', $person_id)
-                ->where('spouse_id', $spouse_id)
-                ->first();
-        }
+        // if($marriage_people == null){
+        //     $marriage_people = DB::table('marriage_people')
+        //         ->where('person_id', $person_id)
+        //         ->where('spouse_id', $spouse_id)
+        //         ->first();
+        // }
 
-        // dump($marriage_people);
+        // // dump($marriage_people);
 
-        return view('marriage_people.edit', ['marriage_people' => $marriage_people])->with('person', $person)->with('spouse', $spouse);      
+        // return view('marriage_people.edit', ['marriage_people' => $marriage_people])->with('person', $person)->with('spouse', $spouse);      
     }
 
     /**
@@ -114,7 +114,7 @@ class MarriagePersonController extends Controller
 
         $marriage_people->update($marriageFields);
 
-        return redirect(route('marriage_people.edit'))->with('success', 'Marriage/Partnership updated successfully');
+        return redirect('/home')->with('success', 'Marriage/Partnership updated successfully');
     }
 
     /**

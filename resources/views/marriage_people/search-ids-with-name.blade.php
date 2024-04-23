@@ -21,7 +21,7 @@
             <p class="font-bold italic text-center my-6">If the spouse/partner has not yet been entered into the database you should do this step first, by clicking here <a href="/people/create"> <span class="text-blue-500">Enter a Person</span></a>.</p>
             </div>
         </div>    
-        <form method="GET" action="{{ route('marriage_people.create') }}" name="find_two_people" enctype="multipart/form-data">
+        <form method="GET" action="{{ route('searches.edit') }}" name="find_two_people" enctype="multipart/form-data">
             @csrf
             <div class="grid grid-cols-12 gap-4">
                 <div class="col-start-4 col-span-6 ">

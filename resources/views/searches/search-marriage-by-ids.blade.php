@@ -17,7 +17,7 @@
     
     <x-slot name="content">
            
-        <form method="get" action="{{ route('marriage_people.edit') }}" name="find_two_people" enctype="multipart/form-data">
+        <form method="get" action="{{ route('searches.edit') }}" name="find_two_people" enctype="multipart/form-data">
             @csrf          
 
             <x-cards.search-ids-card />

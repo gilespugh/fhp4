@@ -83,6 +83,8 @@ class PersonController extends Controller
             $last_name = $person->last_name;
 
             $lastInsertedPersonID = $person->id;
+
+            
             
             $data = $request->validate([
                 'documents.*.uploaded_file' => 'file|max:10240',

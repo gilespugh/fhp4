@@ -121,47 +121,34 @@ Route::get('/people/search-id', function () {
     return view('people.search-id');
 });
 
+/*
+* CRUD - SEARCH
+*/
+// Access people in a marriage 
+Route::get('/searches/search-marriage-by-ids', [SearchIdsController::class, 'show'])->name('searches.show');
+
+// Identify the marriage id
+Route::get('/searches/edit', [SearchIdsController::class, 'edit'])->name('searches.edit');
 
 
 /*
 * CRUD - MARRIAGE_PEOPLE
 */
 
-Route::get('/marriage_people/search-ids-edit', function () {
-    return view('marriage_people.search-ids-edit');
-});
 
-// Search for Two ID - Form
-// Route::get('/marriage_people/search-ids', function () {
-//     return view('marriage_people.search-ids');
-// });
 
-// Route::get('/marriage_people/search-ids-with-name', [MarriagePersonController::class, 'show'])->name('marriage_people.show');
-
-// Route::get('/marriage_people/create', [MarriagePersonController::class, 'create'])->name('marriage_people.create');
-
-// Route::post('/marriage_people/store', [MarriagePersonController::class, 'store'])->name('marriage_people.store');
-
-// Route::get('/marriage_people/edit', [MarriagePersonController::class, 'edit'])->name('marriage_people.edit');
-
-// Route::put('/marriage_people/{marriage_people}', [MarriagePersonController::class, 'update'])->name('marriage_people.update');
-
-// // Show Edit Form
-// Route::get('/people/{person}/edit', [PersonController::class, 'edit'])->name('people.edit');
-
-// // Update Person
-// Route::put('/people/{person}', [PersonController::class, 'update'])->name('people.update');
 
 Route::controller( MarriagePersonController::class)->group(function () {
-    Route::get('/marriage_people/search-ids-with-name', 'show')->name('marriage_people.show');
-
+    
     Route::get('/marriage_people/create', 'create')->name('marriage_people.create');
     
     Route::post('/marriage_people/store', 'store')->name('marriage_people.store');
     
-    Route::get('/marriage_people/edit', 'edit')->name('marriage_people.edit');
+    Route::get('/marriage_people/{marriage_people}/{person}/{spouse}/edit', 'edit')->name('marriage_people.edit');
     
     Route::put('/marriage_people/{marriage_people}', 'update')->name('marriage_people.update');
+
+    Route::get('/marriage_people/search-ids-with-name', 'show')->name('marriage_people.show');
 
 });
 
