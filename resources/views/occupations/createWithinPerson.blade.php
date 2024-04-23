@@ -20,7 +20,7 @@
 
             <div class=" mt-0 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-10 ... ">            
-                    <p class="italic text-center mt-6 px-4">Please enter one or more occupation for <span class="font-bold">{{ $person->full_name }}</span>.</p>
+                    <p class="italic text-center mt-6 px-4">Please enter one or more occupations for <span class="font-bold">{{ $person->full_name }}</span>.</p>
                 </div>
             </div>
 

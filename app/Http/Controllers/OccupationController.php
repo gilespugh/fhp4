@@ -64,13 +64,16 @@ class OccupationController extends Controller
 
             $enteredOccupations = $request->occupations;  // Get just the occupations information from the create $request
 
+           
+
             foreach($enteredOccupations as $occupation){ 
 
                 $relatedPerson = array('person_id' => $person->id);
                
                 $occupationAndPerson = $relatedPerson + $occupation; // add at start of array the person_id value for each occupation
                 
-                Occupation::create($occupationAndPerson);
+                // Occupation::create($occupationAndPerson);
+                $person->occupation()->create($occupationAndPerson); //check if person_id superflous
                             
             } // end of foreach loop
 
@@ -90,10 +93,13 @@ class OccupationController extends Controller
     public function show(Request $request)
     {        
         $person = Person::where('first_name','=', $request->first_name)->where('last_name', $request->last_name)->first();
-        dump($person);
-        dump($person->occupations);
-        $occupations = $person->occupations;
-        dd($occupations);
+
+        $id = $person->id;
+        // dump($id);
+
+        $occupations = Person::find($id)->occupation;
+        // dd($occupations);
+       
         
         return view('occupations.show', ['occupations' => $occupations, 'person' => $person]);             
     }
@@ -103,17 +109,16 @@ class OccupationController extends Controller
      */
     public function edit(Occupation $occupation, Person $person)
     {
-        // dd($person);
         return view('occupations.edit', ['occupation' => $occupation, 'person' => $person]);    
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Occupation $occupation, Person $person)
+    public function update(Request $request, Occupation $occupation)
     {
-        dd($person);
         $formFields = $request->validate([
+            'person_id' => 'nullable',
             'role' => 'required|string',
             'organisation'  => 'string|nullable',
             'comments' => 'string|nullable',
@@ -123,7 +128,7 @@ class OccupationController extends Controller
 
         $occupation->update($formFields);      
 
-        return redirect()->route('occupations.edit', ['occupation' => $occupation, 'person' => $person])->with('success', 'Occupation updated successfully');
+        return back()->with('success', 'Occupation updated successfully');
     }
 
     /**

@@ -9,7 +9,7 @@
         @include('partials._header')
         
         <div class="text-center mt-10">
-            <h1 class="text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Create a Marriage / Civil Partnership /Long Term Relationship</h1>
+            <h1 class="text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Create a Marriage / Civil Partnership / Long Term Relationship</h1>
         </div>   
     </x-slot>
 

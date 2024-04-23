@@ -20,14 +20,16 @@
 
         <div class=" mt-0 grid grid-cols-12 gap-4">
             <div class="col-start-2 col-span-10 ... ">
-                <p class="italic text-center mt-6 px-4">Make the changes on this page, which will be confirmed after submission. </p>
+                <p class="italic text-center mt-6 px-4">Make the changes on this Occupation page for {{ $person->full_name }}, which will be confirmed after submission. </p>
                 <p class="italic text-center px-4"></p>
             </div>
         </div>
 
-        <form method="POST" action="{{ route('occupations.update', ['occupation' => $occupation, 'person' => $person]) }}" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('occupations.update', ['occupation' => $occupation]) }}" enctype="multipart/form-data">
             @csrf
             @method('PUT')
+
+            <input type="text" name="person_id" id="person_id" value="{{ $person->id }}" hidden>
             
             <x-cards.occupation-edit-card :occupation="$occupation" />
 

@@ -1,0 +1,29 @@
+<x-layout.guest>
+
+    <x-slot name="title">
+        Person to Find
+    </x-slot>
+
+    <x-slot name="heading">
+        @include('partials._header')
+        
+        <div class="text-center mt-5">
+            <h1 class="text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Find a Couple's Details</h1>
+        </div> 
+        <div>
+            <p class="font-bold italic text-center mt-4">Enter the two people to edit their marriage or relationship details.</p>
+        </div> 
+    </x-slot>
+    
+    <x-slot name="content">
+           
+        <form method="get" action="{{ route('marriage_people.edit') }}" name="find_two_people" enctype="multipart/form-data">
+            @csrf          
+
+            <x-cards.search-ids-card />
+
+        </form> 
+ 
+    </x-slot>
+
+</x-layout.guest>
