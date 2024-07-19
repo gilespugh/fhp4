@@ -1,8 +1,8 @@
 {{-- <div class="flex justify-center md:justify-end"> --}}
-<ul class="flex justify-center md:justify-end mr-6">
+<ul class="flex justify-center md:justify-end space-x-3 mr-6">
     @auth
     <li>
-        <span class="font-bold uppercase">
+        <span class="font-bold text-xl">
             Welcome {{ auth()->user()->name }}
         </span>
     </li>
