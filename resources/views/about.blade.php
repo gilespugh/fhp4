@@ -5,7 +5,7 @@
     <x-slot name="heading">
         @include('partials._header')
         
-        <div class="text-center ">
+        <div class="text-center">
             <h1 class="mt-10 text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">About</h1>
         </div>    
     </x-slot>

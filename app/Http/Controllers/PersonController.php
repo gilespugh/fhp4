@@ -47,7 +47,7 @@ class PersonController extends Controller
      */
     public function store(Request $request)
     {
-        $newPerson = DB::transaction(function () use($request, &$first_name, &$last_name) {
+        $newPerson = DB::transaction(function () use($request, &$first_name, &$last_name, &$person) {
                     
             $formFields = $request->validate([
                 'title' => 'string|nullable',
@@ -83,9 +83,7 @@ class PersonController extends Controller
             $last_name = $person->last_name;
 
             $lastInsertedPersonID = $person->id;
-
-            
-            
+                   
             $data = $request->validate([
                 'documents.*.uploaded_file' => 'file|max:10240',
             ]);
@@ -155,6 +153,8 @@ class PersonController extends Controller
             return $person;
            
         }); // end of  DB::transaction
+
+        
 
         return to_route('selectNextEntries.show', ['first_name' => $first_name, 'last_name' => $last_name  ])->with('success', 'Person stored successfully');
 

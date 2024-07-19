@@ -104,3 +104,7 @@
         </div>
     </div>
 </header>
+
+<div class="mt-4">
+  @include('partials._reg-login')
+</div>

@@ -3,6 +3,7 @@
 use Illuminate\Http\Request;
 use Faker\Provider\da_DK\Person;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\PersonController;
 use App\Http\Controllers\AddressController;
 use App\Http\Controllers\SearchidController;
@@ -206,32 +207,23 @@ Route::controller( OccupationController::class)->group(function () {
     Route::delete('/occupations/{occupation}', 'destroy')->name('occupations.destroy');    
 });
 
-/* 
-* ADDITIONAL FORM DISPLAY
-*/
-
-
-// Route::get('/form/standard-searches', function () {
-//     return view('form.standard-searches');
-// });
-
 
 
 /*
 * USER DISPLAY
 */
 
-// // Show Register/Create Form
-// Route::get('/register', [UserController::class, 'create'])->middleware('guest');
+// Show Register/Create Form
+Route::get('user/register', [UserController::class, 'create'])->middleware('guest')->name('user.register');
 
-// // Create New User
-// Route::post('/users', [UserController::class, 'store']);
+// Create New User
+Route::post('/user', [UserController::class, 'store'])->name('user.store');
 
-// // Log User Out
-// Route::post('/logout', [UserController::class, 'logout'])->middleware('auth');
+// Log User Out
+Route::post('/logout', [UserController::class, 'logout'])->middleware('auth');
 
-// // Show Login Form
-// Route::get('/login', [UserController::class, 'login'])->name('login')->middleware('guest');
+// Show Login Form
+Route::get('user/login', [UserController::class, 'login'])->name('user.login')->middleware('guest');
 
-// // Log In User
-// Route::post('/users/authenticate', [UserController::class, 'authenticate']);
+// Log In User
+Route::post('/user/authenticate', [UserController::class, 'authenticate']);

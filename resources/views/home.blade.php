@@ -65,6 +65,5 @@
             </div>
         </div>
     </x-slot>
-
     
 </x-layout.guest>
