@@ -20,7 +20,7 @@
     <x-slot name="content"> {{--Relates to guest.blade.php(layout file) --}}
         <div class="mt-4 grid grid-cols-12 gap-4">
             <div class="col-start-5 col-span-4">
-                <form method="POST" action="/users/authenticate">
+                <form method="POST" action="/user/authenticate">
                     @csrf
             
                     <div class="mb-6">
@@ -30,7 +30,7 @@
                     @error('email')
                     <p class="text-red-500 text-xs mt-1">{{$message}}</p>
                     @enderror
-                    </div>
+                    </div> {{-- Displays error message from UserController --}}                    
             
                     <div class="mb-6">
                     <label for="password" class="inline-block text-lg mb-2">
@@ -53,7 +53,7 @@
                     <div class="mt-8">
                     <p>
                         Don't have an account?
-                        <a href="{{ route('user.register') }}" class="btn bg-khaki border-emerald-500 text-yellow-500  hover:text-yellow-200 font-semibold mr-2">Register</a>
+                        <a href="{{ route('register') }}" class="btn bg-khaki border-emerald-500 text-yellow-500  hover:text-yellow-200 font-semibold mr-2">Register</a>
                     </p>
                     </div>
                 </form>

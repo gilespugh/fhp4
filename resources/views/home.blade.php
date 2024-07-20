@@ -13,6 +13,8 @@
             <div class="mt-4">
                 @include('partials._success-message')
                 @include('partials._error-message')
+                @include('partials._login-message')
+                @include('partials._logout-message')
             </div>
         </div>   
     </x-slot>

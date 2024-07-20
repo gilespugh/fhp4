@@ -16,10 +16,10 @@
     </li>        
      @else
      <li>
-        <a href="{{ route('user.register') }}" class="btn bg-khaki border-emerald-500 text-yellow-500  hover:text-yellow-200 font-semibold mr-2"><i class="fa-solid fa-user-plus mr-1"></i> Register</a>
+        <a href="{{ route('register') }}" class="btn bg-khaki border-emerald-500 text-yellow-500  hover:text-yellow-200 font-semibold mr-2"><i class="fa-solid fa-user-plus mr-1"></i> Register</a>
     </li>
     <li>
-        <a href="{{ route('user.login') }}" class="btn bg-khaki border-emerald-500 text-yellow-500 hover:text-yellow-200 font-semibold"><i class="fa-solid fa-arrow-right-to-bracket mr-2"></i>Log in</a> 
+        <a href="{{ route('login') }}" class="btn bg-khaki border-emerald-500 text-yellow-500 hover:text-yellow-200 font-semibold"><i class="fa-solid fa-arrow-right-to-bracket mr-2"></i>Log in</a> 
     </li>
     @endauth
 </ul>             

@@ -74,7 +74,7 @@
           <div class="mt-8">
             <p>
               Already have an account?
-              <a href="{{ route('user.login') }}" class="btn bg-khaki border-emerald-500 text-yellow-500 hover:text-yellow-200 font-semibold">Log in</a>
+              <a href="{{ route('login') }}" class="btn bg-khaki border-emerald-500 text-yellow-500 hover:text-yellow-200 font-semibold">Log in</a>
             </p>
           </div>
         </form>

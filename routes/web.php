@@ -93,43 +93,43 @@ Route::get('/people/show', [PersonController::class, 'show'])->name('SearchId.sh
 // Route::resource('/people', PersonController::class);
 
 // Show All People
-Route::get('/people/index', [PersonController::class, 'index']);
+Route::get('/people/index', [PersonController::class, 'index'])->middleware('auth');
 
 // Show Create Form
-Route::get('/people/create', [PersonController::class, 'create'])->name('people.create');
+Route::get('/people/create', [PersonController::class, 'create'])->name('people.create')->middleware('auth');
 
 // Store Person Data
-Route::post('/people/store', [PersonController::class, 'store'])->name('people.store');
+Route::post('/people/store', [PersonController::class, 'store'])->name('people.store')->middleware('auth');
 
 // Show Edit Form
-Route::get('/people/{person}/edit', [PersonController::class, 'edit'])->name('people.edit');
+Route::get('/people/{person}/edit', [PersonController::class, 'edit'])->name('people.edit')->middleware('auth');
 
 // Update Person
-Route::put('/people/{person}', [PersonController::class, 'update'])->name('people.update');
+Route::put('/people/{person}', [PersonController::class, 'update'])->name('people.update')->middleware('auth');
 
 // Destroy a Person Entry
-Route::delete('/people/{person}', [PersonController::class, 'destroy'])->name('people.destroy');
+Route::delete('/people/{person}', [PersonController::class, 'destroy'])->name('people.destroy')->middleware('auth');
 
 // Manage People
-Route::get('/people/manage', [PersonController::class, 'manage']);
+Route::get('/people/manage', [PersonController::class, 'manage'])->middleware('auth');
 
 
 // Show Single Person
-Route::get('/people/show', [PersonController::class, 'show'])->name('people.show');
+Route::get('/people/show', [PersonController::class, 'show'])->name('people.show')->middleware('auth');
 
 // Search Single ID - Form
 Route::get('/people/search-id', function () {
     return view('people.search-id');
-});
+})->middleware('auth');
 
 /*
 * CRUD - SEARCH
 */
 // Access people in a marriage 
-Route::get('/searches/search-marriage-by-ids', [SearchIdsController::class, 'show'])->name('searches.show');
+Route::get('/searches/search-marriage-by-ids', [SearchIdsController::class, 'show'])->name('searches.show')->middleware('auth');
 
 // Identify the marriage id
-Route::get('/searches/edit', [SearchIdsController::class, 'edit'])->name('searches.edit');
+Route::get('/searches/edit', [SearchIdsController::class, 'edit'])->name('searches.edit')->middleware('auth');
 
 
 /*
@@ -141,15 +141,15 @@ Route::get('/searches/edit', [SearchIdsController::class, 'edit'])->name('search
 
 Route::controller( MarriagePersonController::class)->group(function () {
     
-    Route::get('/marriage_people/create', 'create')->name('marriage_people.create');
+    Route::get('/marriage_people/create', 'create')->name('marriage_people.create')->middleware('auth');
     
-    Route::post('/marriage_people/store', 'store')->name('marriage_people.store');
+    Route::post('/marriage_people/store', 'store')->name('marriage_people.store')->middleware('auth');
     
-    Route::get('/marriage_people/{marriage_people}/{person}/{spouse}/edit', 'edit')->name('marriage_people.edit');
+    Route::get('/marriage_people/{marriage_people}/{person}/{spouse}/edit', 'edit')->name('marriage_people.edit')->middleware('auth');
     
-    Route::put('/marriage_people/{marriage_people}', 'update')->name('marriage_people.update');
+    Route::put('/marriage_people/{marriage_people}', 'update')->name('marriage_people.update')->middleware('auth');
 
-    Route::get('/marriage_people/search-ids-with-name', 'show')->name('marriage_people.show');
+    Route::get('/marriage_people/search-ids-with-name', 'show')->name('marriage_people.show')->middleware('auth');
 
 });
 
@@ -167,19 +167,19 @@ Route::controller( AddressController::class)->group(function () {
     Route::get('/addresses/edit/{address}/{person}', 'edit')->name('addresses.edit');
     Route::put('/addresses/{address}', 'update')->name('addresses.update');
     Route::delete('/addresses/{address}', 'destroy')->name('addresses.destroy');    
-});
+})->middleware('auth');
 
 Route::get('/addresses/search-id-create', function () {
     return view('addresses.search-id-create');
-});
+})->middleware('auth');
 
 Route::get('/addresses/search-id-edit', function () {
     return view('addresses.search-id-edit');
-});
+})->middleware('auth');
 
 Route::get('/addresses/search-id-show', function () {
     return view('addresses.search-id-show');
-});
+})->middleware('auth');
 
 
 
@@ -190,10 +190,10 @@ Route::get('/addresses/search-id-show', function () {
 
 Route::get('/occupations/search-id-edit', function () {
     return view('occupations.search-id-edit');
-});
+})->middleware('auth');
 Route::get('/occupations/search-id-create', function () {
     return view('occupations.search-id-create');
-});
+})->middleware('auth');
 
 // Use of Route Group Controller approach
 Route::controller( OccupationController::class)->group(function () {
@@ -205,7 +205,7 @@ Route::controller( OccupationController::class)->group(function () {
     Route::get('/occupations/edit/{occupation}/{person}', 'edit')->name('occupations.edit');
     Route::put('/occupations/{occupation}', 'update')->name('occupations.update');
     Route::delete('/occupations/{occupation}', 'destroy')->name('occupations.destroy');    
-});
+})->middleware('auth');
 
 
 
@@ -214,7 +214,7 @@ Route::controller( OccupationController::class)->group(function () {
 */
 
 // Show Register/Create Form
-Route::get('user/register', [UserController::class, 'create'])->middleware('guest')->name('user.register');
+Route::get('user/register', [UserController::class, 'create'])->name('register')->middleware('guest');
 
 // Create New User
 Route::post('/user', [UserController::class, 'store'])->name('user.store');
@@ -223,7 +223,7 @@ Route::post('/user', [UserController::class, 'store'])->name('user.store');
 Route::post('/logout', [UserController::class, 'logout'])->middleware('auth');
 
 // Show Login Form
-Route::get('user/login', [UserController::class, 'login'])->name('user.login')->middleware('guest');
+Route::get('user/login', [UserController::class, 'login'])->name('login')->middleware('guest');
 
 // Log In User
 Route::post('/user/authenticate', [UserController::class, 'authenticate']);

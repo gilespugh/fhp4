@@ -39,7 +39,7 @@ class UserController extends Controller
         $request->session()->invalidate(); //clears their session 
         $request->session()->regenerateToken(); //regenerates their @csrf token
 
-        return redirect('/home')->with('message', 'You have been logged out!');
+        return redirect('/home')->with('logout-message', 'You have been logged out!');
 
     }
 
@@ -48,19 +48,20 @@ class UserController extends Controller
         return view('user.login');
     }
 
-    // Authenticate User
+   // Authenticate User
     public function authenticate(Request $request) {
         $formFields = $request->validate([
             'email' => ['required', 'email'],
             'password' => 'required'
         ]);
 
-        if(auth()->attempt($formFields)) {
+         if(auth()->attempt($formFields)) {  //attempt is a method to try logging in
             $request->session()->regenerate();
 
-            return redirect('/home')->with('message', 'You are now logged in!');
+            return redirect('/home')->with('login-message', 'You are now logged in!');
         }
-
+        // Show issue in error code of login form, general to avoid revealing useful data
         return back()->withErrors(['email' => 'Invalid Credentials'])->onlyInput('email');
+        // Appears only in email field, onlyInput() = flash an array of input to the session.
     }
 }
