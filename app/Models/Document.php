@@ -16,4 +16,9 @@ class Document extends Model
     {
         return $this->hasMany(DocumentPerson::class);
     }
+
+    // Relationship To User
+    public function users() {
+        return $this->belongsTo(User::class);
+    }
 }

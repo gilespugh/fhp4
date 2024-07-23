@@ -16,4 +16,9 @@ class Occupation extends Model
     {
         return $this->belongsTo(Person::class, 'person_id');
     }
+
+    // Relationship To User
+    public function users() {
+        return $this->belongsTo(User::class);
+    }   
 }

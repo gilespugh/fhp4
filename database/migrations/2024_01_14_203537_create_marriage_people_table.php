@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('marriage_people', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id');
             $table->foreignId('person_id');
             $table->foreignId('spouse_id');
             $table->string('partner_type')->nullable();

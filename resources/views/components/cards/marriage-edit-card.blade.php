@@ -1,3 +1,4 @@
+<?php use Carbon\Carbon; ?>
 @props(['person', 'spouse', 'marriage_people'])
 
      
@@ -21,18 +22,13 @@
 
     <div class="mt-4 grid grid-cols-12 gap-4">
         <div class="col-start-2 col-span-5 ...">
-            <fieldset>
-                
-                    <input type="radio" name="partner_type" id="married" value="married" {{ $marriage_people->partner_type == "married" ? 'checked' : ''}}/>
-                    <label for="long_term_relationship"class="ml-1">Married</label>
-                
-                    <input type="radio" name="partner_type" id="civil_partner" value="civil_partner" {{ $marriage_people->partner_type == "civil_partner" ? 'checked' : ''}}/>
-                    <label for="civil_partner"class="ml-1">Civil Partner</label>
-                
-                    <input type="radio" name="partner_type" id="long_term_relationship" value="long_term_relationship"  {{ $marriage_people->partner_type == "long_term_relationship" ? 'checked' : ''}} />
-                    <label for="long_term_relationship" class="ml-1">Long term relationship</label>
-               
-            </fieldset>
+            
+            <label class="pl-2" for="partner_type">Choose a relationship type</label>
+            <select name="partner_type">
+                <option id="partner_type" value="Married">Married</option>
+                <option id="partner_type" value="Civil Partner">Civil Partner</option>
+                <option id="partner_type" value="Long term relationship">Long term relationship</option>
+            </select>
         </div> 
         
     </div>
@@ -49,7 +45,9 @@
     <div class="mt-4 grid grid-cols-12 gap-4">
         <div class="col-start-2 col-span-5 ...">
             <label class="px-2 italic text-sm" for="marriage_date" >(if only year known, use 1st Jan)</label>
-            <input type="date" name="marriage_date" class="" id="marriage_date" aria-describedby="Date of Marriage" value=" {{$marriage_people->marriage_date}} ">
+            <input type="text" name="marriage_date" class="" id="marriage_date" aria-describedby="Date of Marriage" value="{{ isset($marriage_people->marriage_date) ? date('d/m/Y', strtotime($marriage_people->marriage_date)) : ' ' ; }} "> 
+
+             
 
             @error('marriage_date')
                 <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -58,12 +56,13 @@
 
         <div class="col-start-7 col-span-5 ...">
             <label class="px-2 italic text-sm" for="divorce_date" ><span class="">(if only year known, use 1st Jan)</label>
-            <input type="date" name="divorce_date" class="" id="divorce_date"  aria-describedby="Date of Divorce" value=" {{$marriage_people->divorce_date}} ">
+            <input type="text" name="divorce_date" class="" id="divorce_date"  aria-describedby="Date of Divorce" value=" {{ isset($marriage_people->divorce_date) ? date('d/m/Y', strtotime($marriage_people->divorce_date)) : ' ' ;  }} ">
 
             @error('divorce_date')
                 <p class="text-red-500 text-xs mt-1">{{$message}}</p>
             @enderror
-        </div>                           
+        </div>    
+        
     </div>
 
     <div class="mt-4 grid grid-cols-12 gap-4"> 

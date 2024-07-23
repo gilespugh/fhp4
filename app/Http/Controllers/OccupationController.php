@@ -69,19 +69,24 @@ class OccupationController extends Controller
             foreach($enteredOccupations as $occupation){ 
 
                 $relatedPerson = array('person_id' => $person->id);
-               
-                $occupationAndPerson = $relatedPerson + $occupation; // add at start of array the person_id value for each occupation
                 
-                // Occupation::create($occupationAndPerson);
-                $person->occupation()->create($occupationAndPerson); //check if person_id superflous
+               
+                $occupationAndPerson = $relatedPerson + $occupation; // add at start of array the person_id value for each occupation using array union(+)
+
+                $user_id['user_id'] = auth()->id();
+
+                $occupationAndPerson = $user_id + $occupationAndPerson; // add at start of array the user_id value for each occupation using array union(+)
+                
+                Occupation::create($occupationAndPerson);
+                // $person->occupation()->create($occupationAndPerson); //check if person_id superflous fi using this formulation
                             
             } // end of foreach loop
 
         }); 
 
-        if ($request->source == "21"){
+        if ($request->source == "21"){ // "21" indicates this is a one-off occupation entry
             return redirect('home')->with('success', 'Occupation(s) stored successfully');
-        }else{
+        }else{  // else means this is part of the selectNextEntries process
             return redirect()->route('selectNextEntries.show', ['first_name' => $first_name, 'last_name' => $last_name ])->with('success', 'Occupation(s) stored successfully');  
         }
                
@@ -117,8 +122,14 @@ class OccupationController extends Controller
      */
     public function update(Request $request, Occupation $occupation)
     {
+        if($occupation->user_id != auth()->id()) {
+            // Ensure logged in user is the owner
+            abort(403, 'Unauthorised Action');
+        }
+
         $formFields = $request->validate([
-            'person_id' => 'nullable',
+            
+            'person_id' => 'string|nullable',
             'role' => 'required|string',
             'organisation'  => 'string|nullable',
             'comments' => 'string|nullable',

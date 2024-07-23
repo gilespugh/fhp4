@@ -13,7 +13,7 @@ class SearchIdsController extends Controller
      */
     public function index()
     {
-       
+        return view('searches.search-marriage-by-ids');
     }
 
     /**
@@ -38,7 +38,7 @@ class SearchIdsController extends Controller
      */
     public function show()
     {
-        return view('searches.search-marriage-by-ids');
+        return view('searches.search-twoIds');
     }
 
 

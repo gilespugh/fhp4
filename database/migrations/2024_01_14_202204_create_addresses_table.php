@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('addresses', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id');
             $table->date('start_date')->nullable();
             $table->date('end_date')->nullable();
             $table->string('building_name')->nullable();

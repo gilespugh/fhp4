@@ -51,4 +51,9 @@ class Person extends Model
     return $this->hasOne(SELF::class, 'mother_id');
     }
 
+    // Relationship To User
+    public function users() {
+        return $this->belongsTo(User::class);
+    }
+
 }

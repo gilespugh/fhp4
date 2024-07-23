@@ -14,6 +14,7 @@ return new class extends Migration
     {
         Schema::create('occupations', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id');
             $table->foreignIdFor(Person::class, 'person_id');
             $table->string('role');
             $table->string('organisation')->nullable();

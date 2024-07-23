@@ -36,7 +36,7 @@
 
                   <ul class="items-center bg-green-300 text-xs mt-6 absolute invisible group-hover:visible w-auto">
                       <li><a class="px-4 py-2 block text-black " href="/people/create">Enter a Person</a></li>
-                      <li><a class="px-4 py-2 block text-black " href="/marriage_people/search-ids">Enter a Marriage / Partnership</a></li>
+                      <li><a class="px-4 py-2 block text-black " href="{{ route('searches.twoIds') }}">Enter a Marriage / Partnership</a></li>
                       <li><a class="px-4 py-2 block text-black " href="/addresses/search-id-create">Enter an Address</a></li>
                       <li><a class="px-4 py-2 block text-black " href="/occupations/search-id-create">Enter an Occupation</a></li>
                   </ul>
@@ -55,7 +55,7 @@
                       <li><a class="px-4 py-2 block text-black " href="/people/search-id">Update a Person</a></li>
                       <li><a class="px-4 py-2 block text-black " href="/addresses/search-id-edit">Update an Address</a></li>
                       <li><a class="px-4 py-2 block text-black " href="/occupations/search-id-edit">Update an Occupation</a></li>
-                      <li><a class="px-4 py-2 block text-black" href="{{ route('searches.show') }}"> Update a Marriage / Partnership</a></li>
+                      <li><a class="px-4 py-2 block text-black" href="{{ route('searches.search-marriage-by-ids') }}"> Update a Marriage / Partnership</a></li>
                       <li><a class="px-4 py-2 block text-black " href="/people/search-ids">Update a Parent</a></li>
                   </ul>
               </li>

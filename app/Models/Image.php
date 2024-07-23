@@ -16,4 +16,9 @@ class Image extends Model
     {
         return $this->hasMany(ImagePerson::class);
     }
+
+    // Relationship To User
+    public function users() {
+        return $this->belongsTo(User::class);
+    }
 }

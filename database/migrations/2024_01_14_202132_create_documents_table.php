@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('documents', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id');
             $table->string('uploaded_file_path')->nullable();
             $table->timestamps();
         });

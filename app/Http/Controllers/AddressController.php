@@ -76,8 +76,13 @@ class AddressController extends Controller
                     'other_address_details' => 'string|nullable',        
                 ]);
                 
-                $inputtedAddress = Address::create($address);
+                $user_id['user_id'] = auth()->id();
 
+                $address = $user_id + $address; // add at start of array the user_id value for each address using array union(+)
+
+                // dd($address);
+
+                $inputtedAddress = Address::create($address);
                 $person->addresses()->attach($inputtedAddress);
 
             } // end of foreach loop          
@@ -127,7 +132,13 @@ class AddressController extends Controller
      */
     public function update(Request $request, Address $address)
     {
+        if($address->user_id != auth()->id()) {
+            // Ensure logged in user is the owner
+            abort(403, 'Unauthorised Action');
+        }
+
         $formFields = $request->validate([
+            
             'start_date' => 'date|nullable',
             'end_date' => 'date|nullable',
             'building_name' => 'string|nullable',

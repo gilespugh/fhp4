@@ -18,4 +18,9 @@ class Address extends Model
         return $this->belongsToMany(Person::class);
     }
 
+    // Relationship To User
+    public function users() {
+        return $this->belongsTo(User::class);
+    }
+
 }

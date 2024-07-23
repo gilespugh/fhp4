@@ -78,6 +78,8 @@ class PersonController extends Controller
                 'updated_at' => 'date',
             ]);
 
+            $formFields['user_id'] = auth()->id();
+
             $person = Person::create($formFields);
             $first_name = $person->first_name;
             $last_name = $person->last_name;
@@ -175,6 +177,11 @@ class PersonController extends Controller
      */
     public function update(Request $request, Person $person)
     {
+
+        if($person->user_id != auth()->id()) {
+            // Ensure logged in user is the owner
+            abort(403, 'Unauthorised Action');
+        }
 
         $formFields = $request->validate([
             

@@ -1,7 +1,7 @@
 <x-layout.guest>
 
     <x-slot name="title">
-        Person to Find
+        People to Find
     </x-slot>
 
     <x-slot name="heading">
@@ -11,7 +11,7 @@
             <h1 class="text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Find a Couple's Details</h1>
         </div> 
         <div>
-            <p class="font-bold italic text-center mt-4">If the spouse/partner has not yet been entered into the database you should do this step first.</p>
+            <p class="font-bold italic text-center my-6">If the spouse/partner has not yet been entered into the database you should do this step first, by clicking here <a href="/people/create"> <span class="text-blue-500">Enter a Person</span></a>.</p>
         </div> 
     </x-slot>
     

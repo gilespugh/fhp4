@@ -24,6 +24,13 @@ use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
 |
 */
 
+/*
+* REVIEW NAVIGATION TO CREATE A LANDING PAGE THAT STARTS WITH THE LOGIN PAGE
+* AND AN OPTION TO GO TO THE REGISTRATION PAGE.
+* THE REGISTRATION PAGE MUST HAVE A BUFFER AND PROMPT AN EMAIL TO PROCESS ENTRY
+* OF A NEW MEMBER TO THE SITE
+*/
+
 //PAGE VIEWS
 Route::get('/home', function () {
     return view('home');
@@ -32,15 +39,15 @@ Route::get('/home', function () {
 // Principal pages
 Route::get('/about', function () {
     return view('about');
-});
+})->middleware('auth');
 
 Route::get('/forms', function () {
     return view('forms');
-});
+})->middleware('auth');
 
 Route::get('/admin', function () {
     return view('admin');
-});
+})->middleware('auth');
 
 
 Route::get('/contact', function () {
@@ -62,11 +69,11 @@ Route::get('/privacy-policy', function () {
 */
 
 // Form: Select Next Entry
-Route::get('/form_navigation/select-next-entry/{first_name}/{last_name}', [SelectNextEntryController::class, 'show'])->name('selectNextEntries.show');
+Route::get('/form_navigation/select-next-entry/{first_name}/{last_name}', [SelectNextEntryController::class, 'show'])->name('selectNextEntries.show')->middleware('auth');
 
 
 // Form Navigation - Search For Id
-Route::get('/people/show', [PersonController::class, 'show'])->name('SearchId.show');
+Route::get('/people/show', [PersonController::class, 'show'])->name('SearchId.show')->middleware('auth');
 
 
 
@@ -123,10 +130,14 @@ Route::get('/people/search-id', function () {
 })->middleware('auth');
 
 /*
-* CRUD - SEARCH
+* CRUD - MARRIAGE SEARCH
 */
+
+// SEARCH FOR TWO PEOPLE TO LINK IN MARRIAGE/PARTNERSHIP
+Route::get('/searches/search-twoIds', [SearchIdsController::class, 'show'])->name('searches.twoIds')->middleware('auth');
+
 // Access people in a marriage 
-Route::get('/searches/search-marriage-by-ids', [SearchIdsController::class, 'show'])->name('searches.show')->middleware('auth');
+Route::get('/searches/search-marriage-by-ids', [SearchIdsController::class, 'index'])->name('searches.search-marriage-by-ids')->middleware('auth');
 
 // Identify the marriage id
 Route::get('/searches/edit', [SearchIdsController::class, 'edit'])->name('searches.edit')->middleware('auth');
@@ -136,22 +147,23 @@ Route::get('/searches/edit', [SearchIdsController::class, 'edit'])->name('search
 * CRUD - MARRIAGE_PEOPLE
 */
 
-
-
-
 Route::controller( MarriagePersonController::class)->group(function () {
     
     Route::get('/marriage_people/create', 'create')->name('marriage_people.create')->middleware('auth');
     
     Route::post('/marriage_people/store', 'store')->name('marriage_people.store')->middleware('auth');
     
-    Route::get('/marriage_people/{marriage_people}/{person}/{spouse}/edit', 'edit')->name('marriage_people.edit')->middleware('auth');
+    // Route::get('/marriage_people/{marriage_people}/{person}/{spouse}/edit', 'edit')->name('marriage_people.edit')->middleware('auth');
+
+    Route::get('/marriage_people/edit', 'edit')->name('marriage_people.edit')->middleware('auth');
     
     Route::put('/marriage_people/{marriage_people}', 'update')->name('marriage_people.update')->middleware('auth');
 
     Route::get('/marriage_people/search-ids-with-name', 'show')->name('marriage_people.show')->middleware('auth');
 
 });
+
+
 
 /*
 * CRUD - ADDRESSES
