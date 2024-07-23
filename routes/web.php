@@ -10,6 +10,7 @@ use App\Http\Controllers\SearchidController;
 use App\Http\Controllers\SearchIdsController;
 use App\Http\Controllers\OccupationController;
 use App\Http\Controllers\MarriagePersonController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\SelectNextEntryController;
 use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
 
@@ -43,10 +44,6 @@ Route::get('/about', function () {
 
 Route::get('/forms', function () {
     return view('forms');
-})->middleware('auth');
-
-Route::get('/admin', function () {
-    return view('admin');
 })->middleware('auth');
 
 
@@ -239,3 +236,10 @@ Route::get('user/login', [UserController::class, 'login'])->name('login')->middl
 
 // Log In User
 Route::post('/user/authenticate', [UserController::class, 'authenticate']);
+
+
+/*
+* ADMIN
+*/
+
+Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard')->middleware(['auth', 'admin']);  // NB_1 Controller alias; NB_2 multiple middleware in an array

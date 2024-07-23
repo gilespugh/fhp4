@@ -21,16 +21,14 @@
     </div>
 
     <div class="mt-4 grid grid-cols-12 gap-4">
-        <div class="col-start-2 col-span-5 ...">
-            
+        <div class="col-start-2 col-span-5 ...">            
             <label class="pl-2" for="partner_type">Choose a relationship type</label>
             <select name="partner_type">
                 <option id="partner_type" value="Married">Married</option>
                 <option id="partner_type" value="Civil Partner">Civil Partner</option>
                 <option id="partner_type" value="Long term relationship">Long term relationship</option>
             </select>
-        </div> 
-        
+        </div>         
     </div>
 
     <div class="mt-4 grid grid-cols-12 gap-4">
