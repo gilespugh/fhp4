@@ -27,6 +27,7 @@ return new class extends Migration
             $table->string('mobile_telephone')->nullable();
             $table->string('email')->nullable();
             $table->string('other_address_details')->nullable();
+            $table->text('sources')->nullable();
             $table->timestamps();
         });
     }

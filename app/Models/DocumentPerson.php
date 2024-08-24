@@ -12,13 +12,5 @@ class DocumentPerson extends Model
 
     protected $guarded = ['id'];
 
-    public function document(): BelongsTo
-    {
-        return $this->belongsTo(Document::class);
-    }
-    
-    public function person(): BelongsTo
-    {
-        return $this->belongsTo(Person::class);
-    }    
+    protected $table = 'document_person'; 
 }

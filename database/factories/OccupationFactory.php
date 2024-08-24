@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\User;
+use App\Models\Person;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,7 +19,14 @@ class OccupationFactory extends Factory
     public function definition(): array
     {
         return [
-            'occupation_name' => $this->faker->word,
+            'user_id' => User::inRandomOrder()->first()->id,
+            'person_id' => Person::inRandomOrder()->first()->id,
+            'role' => $this->faker->word,
+            'organisation' => $this->faker->word,
+            'comments' => $this->faker->word,
+            'start_date'  => $this->faker->date,
+            'end_date'  => $this->faker->date,
+            'sources' => $this->faker->sentence,
         ];
     }
 }

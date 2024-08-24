@@ -22,7 +22,7 @@ class PersonController extends Controller
     //Show all people
     public function index() {
         return view('people.index', [
-            'people' => Person::all()
+            'people' => Person::orderBy('last_name', 'desc')->get()
         ]);
     }
     
@@ -229,10 +229,11 @@ class PersonController extends Controller
      */
     public function destroy(Person $person)
     {
-        // // Make sure logged in user is owner
-        // if($listing->user_id != auth()->id()) {
-        //     abort(403, 'Unauthorized Action');
-        // }
+
+        // Make sure logged in user is owner
+        if($person->user_id != auth()->id()) {
+            abort(403, 'Unauthorized Action');
+        }
         
         // if($listing->logo && Storage::disk('public')->exists($listing->logo)) {
         //     Storage::disk('public')->delete($listing->logo);

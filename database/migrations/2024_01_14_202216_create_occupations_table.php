@@ -15,12 +15,15 @@ return new class extends Migration
         Schema::create('occupations', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id');
-            $table->foreignIdFor(Person::class, 'person_id');
+            $table->foreignIdFor(Person::class, 'person_id')
+                ->constrained()
+                ->onDelete('cascade');
             $table->string('role');
             $table->string('organisation')->nullable();
             $table->text('comments')->nullable();
             $table->date('start_date')->nullable();
             $table->date('end_date')->nullable();
+            $table->text('sources')->nullable();
             $table->timestamps();
         });
     }

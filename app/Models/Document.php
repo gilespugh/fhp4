@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Document extends Model
 {
@@ -12,13 +13,15 @@ class Document extends Model
 
     protected $guarded = ['id'];
 
-    public function document_person(): HasMany
-    {
-        return $this->hasMany(DocumentPerson::class);
-    }
 
     // Relationship To User
     public function users() {
         return $this->belongsTo(User::class);
     }
+
+    public function people(): BelongsToMany
+    {
+        return $this->belongsToMany(Person::class);
+    }
+
 }

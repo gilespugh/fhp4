@@ -73,7 +73,8 @@ class AddressController extends Controller
                     'landline_telephone' => 'string|nullable',
                     'mobile_telephone' => 'string|nullable',
                     'email'  => 'email:rfc,dns|nullable',
-                    'other_address_details' => 'string|nullable',        
+                    'other_address_details' => 'string|nullable',
+                    'sources' => 'string|nullable',        
                 ]);
                 
                 $user_id['user_id'] = auth()->id();
@@ -152,6 +153,7 @@ class AddressController extends Controller
             'mobile_telephone' => 'string|nullable',
             'email'  => 'email:rfc,dns|nullable',
             'other_address_details' => 'string|nullable', 
+            'sources' => 'string|nullable',  
 
         ]);
 

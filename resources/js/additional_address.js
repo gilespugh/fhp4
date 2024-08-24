@@ -69,7 +69,12 @@ document.getElementById('add-new-address').onclick = function () {
         <div class="col-start-2 col-span-10 ...">                       
             <textarea name="addresses[${i}][other_address_details]" id="other_address_details" class="w-full h-21 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Other address details" aria-label="Other address details"></textarea>
         </div>       
-    </div>  `;
+    </div> 
+    <div class="mt-4 grid grid-cols-12 gap-4">                    
+        <div class="col-start-2 col-span-10 ...">                       
+            <textarea name="addresses[${i}][sources]" id="sources" class="w-full h-21 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Sources" aria-label="Sources"></textarea>
+        </div>       
+    </div> `;
 
     let container = document.getElementById('address-container');
     let div = document.createElement('div');

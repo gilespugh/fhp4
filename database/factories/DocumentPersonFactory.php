@@ -19,8 +19,8 @@ class DocumentPersonFactory extends Factory
     public function definition(): array
     {
         return [
-            'document_id' => Document::factory(),
-            'person_id' => Person::factory(),
+            'document_id' => Document::inRandomOrder()->first()->id,
+            'person_id' => Person::inRandomOrder()->first()->id,
         ];
     }
 }

@@ -73,7 +73,7 @@
             <div class="col-start-2 col-span-1 ">
                 <div class="">
 
-                    <form method="GET" action="{{ route ('marriage_people.show') }}">
+                    <form method="GET" action="{{ route ('marriage.show') }}">
                         @csrf    
                         
                         <input type="text" name="first_name" value="{{ $first_name }}" hidden>

@@ -102,7 +102,7 @@ class OccupationController extends Controller
         $id = $person->id;
         // dump($id);
 
-        $occupations = Person::find($id)->occupation;
+        $occupations = Person::find($id)->occupations;
         // dd($occupations);
        
         

@@ -20,10 +20,8 @@ class AddressPersonFactory extends Factory
     {
         return [
 
-            'address_id'=> Address::factory(),
-            'person_id'=> Person::factory(),
-            'start_date' => $this->faker->date,
-            'end_date' => $this->faker->date,
+            'address_id'=> Address::inRandomOrder()->first()->id,
+            'person_id'=> Person::inRandomOrder()->first()->id,
 
         ];
     }

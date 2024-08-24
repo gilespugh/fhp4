@@ -9,6 +9,14 @@
     @apply rounded-full py-2 px-3 uppercase text-xs font-bold border-2  border-gray-950 cursor-pointer tracking-wider;
 }
 
+.btn_update{
+    @apply rounded-full py-2 px-3 text-sm  font-semibold border  border-black bg-green-500 cursor-pointer tracking-wider;
+}
+
+.btn_delete{
+    @apply rounded-3xl py-2 px-3 text-base font-bold border  border-black bg-red-500 cursor-pointer tracking-wider;
+}
+
 .card{
     @apply rounded bg-white border-gray-200 shadow-md overflow-hidden;
 }

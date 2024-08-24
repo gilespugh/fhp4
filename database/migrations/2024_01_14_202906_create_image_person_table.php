@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('document_people', function (Blueprint $table) {
+        Schema::create('image_person', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('document_id');
+            $table->foreignId('image_id');
             $table->foreignId('person_id');
             $table->timestamps();
         });
@@ -24,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('document_people');
+        Schema::dropIfExists('image_person');
     }
 };

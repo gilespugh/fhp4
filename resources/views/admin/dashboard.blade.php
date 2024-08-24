@@ -1,6 +1,6 @@
 <x-layout.guest>
     <x-slot name="title">
-        Admin
+        Admin Dashboard
     </x-slot>
 
     <x-slot name="heading">
@@ -29,42 +29,52 @@
                     <a href="/forms"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">New Entry</button></a>
                 </div>
 
-
+            </div>
             <div class="col-start-4 col-span-3 text-center mt-5">
                 <h2 class="text-base sm:text-lg  md:text-xl lg:text-2xl font-bold">Update</h2>
             </div>
 
-            <div class="col-start-5 col-span-2 mx-auto">
+            <div class="col-start-4 col-span-3 mx-auto place-items-center">
 
                 <div class="mt-4 ">
-                    <a href="/form/update-person"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Update a Person</button></a>
+                    <a href="{{ route('person-admin-list.index') }}"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Update a Person</button></a>
                 </div>
 
                 <div class="mt-4 ">
-                    <a href="/form/enter-spouse"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Update an Address</button></a>
+                    <a href="{{ route('address-admin-list.index') }}"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Update an Address</button></a>
                 </div>
 
                 <div class="mt-4 ">
-                    <a href="/form/enter-child"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Update an Occupation</button></a>
+                    <a href="/admin/occupation-admin/occupation-admin-list"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Update an Occupation</button></a>
                 </div>
                 
+            </div>
+
+            <div class="col-start-3 col-span-5  ">
+                <div class="py-10 text-center">
+                    <a href="{{ route('marriage-admin-list.index') }}"> <button class="w-80 h-20 rounded-full px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Update a Marriage/Civil Partnership/Long Term Relationship</button></a>                    
+                </div>
             </div>
 
             <div class="col-start-4 col-span-3 text-center mt-5">
                 <h2 class="text-base sm:text-lg  md:text-xl lg:text-2xl font-bold">Delete</h2>
             </div>
 
-            <div class="col-start-5 col-span-2 mx-auto">
+            <div class="col-start-4 col-span-3 mx-auto">
                 <div class="mt-4 ">
-                    <a href="/form/enter-person"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Delete a Person</button></a>
+                    <a href="/admin/person-admin/person-admin-list"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Delete a Person</button></a>
                 </div>
                 <div class="mt-4 ">
-                    <a href="/form/enter-person"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Delete an Address</button></a>
+                    <a href="{{ route('address-admin-list.index') }}"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Delete an Address</button></a>
                 </div>
                 <div class="mt-4 ">
-                    <a href="/form/enter-person"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Delete an Occupation</button></a>
+                    <a href="/admin/occupation-admin/occupation-admin-list"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Delete an Occupation</button></a>
+                </div>                
+            </div>
+            <div class="col-start-3 col-span-5  ">
+                <div class="py-10 text-center">
+                    <a href="{{ route('marriage-admin-list.index') }}"> <button class="w-80 h-20 rounded-full px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Delete a Marriage/Civil Partnership/Long Term Relationship</button></a>                    
                 </div>
-                
             </div>
         </div>
     </x-slot>

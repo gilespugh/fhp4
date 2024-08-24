@@ -19,8 +19,8 @@ class MarriagePersonFactory extends Factory
     public function definition(): array
     {
         return [
-            'marriage_id' => Marriage::factory(),
-            'person_id' => Person::factory(),
+            'marriage_id' => Marriage::inRandomOrder()->first()->id,
+            'person_id' => Person::inRandomOrder()->first()->id,
         ];
     }
 }

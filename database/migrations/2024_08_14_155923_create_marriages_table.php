@@ -11,11 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('marriage_people', function (Blueprint $table) {
+        Schema::create('marriages', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id');
-            $table->foreignId('person_id');
-            $table->foreignId('spouse_id');
             $table->string('partner_type')->nullable();
             $table->date('marriage_date')->nullable();
             $table->string('marriage_location')->nullable();
@@ -30,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('marriage_people');
+        Schema::dropIfExists('marriages');
     }
 };

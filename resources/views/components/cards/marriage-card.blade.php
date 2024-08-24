@@ -1,13 +1,4 @@
 @props(['person', 'spouse'])
-
-<div class=" mt-0 grid grid-cols-12 gap-4">
-    <div class="col-start-2 col-span-10 ">       
-        <p class="italic text-center mt-6 px-4">The couple are <span class="font-bold"> {{  $person->first_name . ' ' . $person->last_name }}</span>  and <span class="font-bold"> {{ $spouse->first_name. ' ' . $spouse->last_name }}</span>. Please enter the details of their marriage / relationship below. </p>
-    </div>
-</div>
-
-<form action="{{ route('marriage_people.store') }}" method="post" enctype="multipart/form-data"> 
-    @csrf
     
     <input type="text" name="person_id"  value="{{ $person->id }}"  hidden>
 
@@ -172,7 +163,5 @@
             <button type="submit" name="" class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline" >Submit</button>
         </div>
     </div>
-
-</form>
 
 <div class="mb-10"></div>

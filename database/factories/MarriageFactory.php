@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,12 +18,12 @@ class MarriageFactory extends Factory
     public function definition(): array
     {
         return [
-            'married'=> $this->faker->boolean,
-            'civil_partner'=> $this->faker->boolean,
-            'long_term_relationship'=> $this->faker->boolean,
+            'user_id' => User::inRandomOrder()->first()->id,
+            'partner_type' => $this->faker->randomElement(['married', 'civil_partner', 'long_term_relationship']),
             'marriage_date'=> $this->faker->date,
             'marriage_location'=> $this->faker->city,
             'divorce_date'=> $this->faker->date,
+            'sources' => $this->faker->sentence,
         ];
     }
 }

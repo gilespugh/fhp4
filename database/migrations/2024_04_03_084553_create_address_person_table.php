@@ -17,6 +17,7 @@ return new class extends Migration
             $table->id();
             $table->foreignIdFor(Address::class);
             $table->foreignIdFor(Person::class);
+            $table->timestamps();
         });
     }
 

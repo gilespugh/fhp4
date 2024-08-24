@@ -13,14 +13,6 @@ class ImagePerson extends Model
 
     protected $guarded = ['id'];
 
-    public function image(): BelongsTo
-    {
-        return $this->belongsTo(Image::class);
-    }
-
-    public function person(): BelongsTo
-    {
-        return $this->belongsTo(Person::class);
-    }
+    protected $table = 'image_person';
 
 }

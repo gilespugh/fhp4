@@ -21,6 +21,5 @@ class DashboardController extends Controller
             return $ex;
         }
 
-        // return view('admin.dashboard');
     }
 }

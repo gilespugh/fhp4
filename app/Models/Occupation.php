@@ -12,11 +12,16 @@ class Occupation extends Model
 
     protected $guarded = ['id'];
 
-    public function person(): BelongsTo
-    {
-        return $this->belongsTo(Person::class, 'person_id');
-    }
+    protected $casts = [
+        'start_date' => 'date:Y/m/d',
+        'end_date' => 'date:Y/m/d',
+    ];
 
+    public function people(): BelongsTo
+    {
+        return $this->belongsTo(Person::class, "id");
+    }
+    
     // Relationship To User
     public function users() {
         return $this->belongsTo(User::class);

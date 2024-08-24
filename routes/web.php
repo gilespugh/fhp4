@@ -1,18 +1,22 @@
 <?php
 
 use Illuminate\Http\Request;
-use Faker\Provider\da_DK\Person;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\PersonController;
 use App\Http\Controllers\AddressController;
-use App\Http\Controllers\SearchidController;
+use App\Http\Controllers\MarriageController;
 use App\Http\Controllers\SearchIdsController;
 use App\Http\Controllers\OccupationController;
 use App\Http\Controllers\MarriagePersonController;
-use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\SelectNextEntryController;
-use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
+use App\Http\Controllers\Admin\PersonAdminController;
+use App\Http\Controllers\Admin\PersonAdminListController;
+use App\Http\Controllers\Admin\AddressAdminListController;
+use App\Http\Controllers\Admin\MarriageAdminListController;
+use App\Http\Controllers\Admin\OccupationAdminListController;
+use App\Http\Controllers\Admin\MarriagePersonAdminListController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 
 /*
 |--------------------------------------------------------------------------
@@ -33,6 +37,7 @@ use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
 */
 
 //PAGE VIEWS
+
 Route::get('/home', function () {
     return view('home');
 });
@@ -136,27 +141,27 @@ Route::get('/searches/search-twoIds', [SearchIdsController::class, 'show'])->nam
 // Access people in a marriage 
 Route::get('/searches/search-marriage-by-ids', [SearchIdsController::class, 'index'])->name('searches.search-marriage-by-ids')->middleware('auth');
 
-// Identify the marriage id
-Route::get('/searches/edit', [SearchIdsController::class, 'edit'])->name('searches.edit')->middleware('auth');
+// // Identify the marriage id
+// Route::get('/searches/edit', [SearchIdsController::class, 'edit'])->name('searches.edit')->middleware('auth');
 
 
 /*
-* CRUD - MARRIAGE_PEOPLE
+* CRUD - MARRIAGE
 */
 
-Route::controller( MarriagePersonController::class)->group(function () {
+Route::controller( MarriageController::class)->group(function () {
     
-    Route::get('/marriage_people/create', 'create')->name('marriage_people.create')->middleware('auth');
+    Route::get('/marriage/create', 'create')->name('marriage.create')->middleware('auth');
     
-    Route::post('/marriage_people/store', 'store')->name('marriage_people.store')->middleware('auth');
+    Route::post('/marriage/store', 'store')->name('marriage.store')->middleware('auth');
     
-    // Route::get('/marriage_people/{marriage_people}/{person}/{spouse}/edit', 'edit')->name('marriage_people.edit')->middleware('auth');
+    // Route::get('/marriage/{marriage}/{person}/{spouse}/edit', 'edit')->name('marriage.edit')->middleware('auth');
 
-    Route::get('/marriage_people/edit', 'edit')->name('marriage_people.edit')->middleware('auth');
+    Route::get('/marriage/edit', 'edit')->name('marriage.edit')->middleware('auth');
     
-    Route::put('/marriage_people/{marriage_people}', 'update')->name('marriage_people.update')->middleware('auth');
+    Route::put('/marriage/{marriage}', 'update')->name('marriage.update')->middleware('auth');
 
-    Route::get('/marriage_people/search-ids-with-name', 'show')->name('marriage_people.show')->middleware('auth');
+    Route::get('/marriage/search-ids-with-name', 'show')->name('marriage.show')->middleware('auth');
 
 });
 
@@ -238,8 +243,111 @@ Route::get('user/login', [UserController::class, 'login'])->name('login')->middl
 Route::post('/user/authenticate', [UserController::class, 'authenticate']);
 
 
+
+
 /*
-* ADMIN
+* ADMINISTRATION
 */
 
-Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard')->middleware(['auth', 'admin']);  // NB_1 Controller alias; NB_2 multiple middleware in an array
+// Dashboard
+Route::get('/admin', [AdminDashboardController::class, 'index'])->name('admin.dashboard')->middleware(['auth', 'admin']);  // NB_1 Controller alias; NB_2 Multiple middleware in an array
+
+/* 
+* ADMIN-Person
+*/
+
+// Person Admin Page
+Route::get('/admin/person-admin/person-admin-list', [PersonAdminListController::class, 'index'])->name('person-admin-list.index')->middleware(['auth', 'admin']);
+
+// Route::get('/admin/person-admin/person-admin-list', function(){
+//     return view('/admin/person-admin/person-admin-list');
+// })->middleware(['auth', 'admin']);
+
+// Show Create Form
+Route::get('/admin/person-admin', [PersonAdminListController::class, 'create'])->name('person-admin.create')->middleware('auth');
+
+// Store Person Data
+Route::post('/admin/person-admin', [PersonAdminListController::class, 'store'])->name('person-admin.store')->middleware('auth');
+
+
+// Person Admin Edit Page
+Route::get('/admin/person-admin/edit/{person}', [PersonAdminListController::class, 'edit'])->name('person-admin.edit')->middleware(['auth', 'admin']);
+
+// Person Admin Update Page
+Route::put('/admin/person-admin/{person}', [PersonAdminListController::class, 'update'])->name('person-admin.update')->middleware(['auth', 'admin']);
+
+// Person Admin Destroy Page
+Route::delete('/admin/person-admin/{person}', [PersonAdminListController::class, 'destroy'])->name('person-admin.destroy')->middleware(['auth', 'admin']);
+
+
+/* 
+* ADMIN-Address
+*/ 
+
+// Address Admin Page
+Route::get('/admin/address-admin/address-admin-list', [AddressAdminListController::class, 'index'])->name('address-admin-list.index')->middleware(['auth', 'admin']);
+
+// Show Create Form
+Route::get('/admin/address-admin', [AddressAdminListController::class, 'create'])->name('address-admin.create')->middleware('auth');
+
+// Store Address Data
+Route::post('/admin/address-admin', [AddressAdminListController::class, 'store'])->name('address-admin.store')->middleware('auth');
+
+// Address Admin Edit Page
+Route::get('/admin/address-admin/edit/{address}', [AddressAdminListController::class, 'edit'])->name('address-admin.edit')->middleware(['auth', 'admin']);
+
+// Address Admin Update Page
+Route::put('/admin/address-admin/{address}', [AddressAdminListController::class, 'update'])->name('address-admin.update')->middleware(['auth', 'admin']);
+
+// Address Admin Destroy Page
+Route::delete('/admin/address-admin/{address}', [AddressAdminListController::class, 'destroy'])->name('address-admin.destroy')->middleware(['auth', 'admin']);
+
+/* 
+* ADMIN-Occupation
+*/ 
+
+// Occupation Admin Page
+Route::get('/admin/occupation-admin/occupation-admin-list', [OccupationAdminListController::class, 'index'])->name('occupation-admin-list.index')->middleware(['auth', 'admin']);
+
+// Show Create Form
+Route::get('/admin/occupation-admin', [OccupationAdminListController::class, 'create'])->name('occupation-admin.create')->middleware('auth');
+
+// Store Occupation Data
+Route::post('/admin/occupation-admin', [OccupationAdminListController::class, 'store'])->name('occupation-admin.store')->middleware('auth');
+
+// Occupation Admin Edit Page
+Route::get('/admin/occupation-admin/edit/{occupationWithPerson}', [OccupationAdminListController::class, 'edit'])->name('occupation-admin.edit')->middleware(['auth', 'admin']);
+// dd($occupationWithPerson);
+
+// Occupation Admin Update Page
+Route::put('/admin/occupation-admin/{occupationWithPerson}', [OccupationAdminListController::class, 'update'])->name('occupation-admin.update')->middleware(['auth', 'admin']);
+
+// Occupation Admin Destroy Page
+Route::delete('/admin/occupation-admin/{occupationWithPerson}', [OccupationAdminListController::class, 'destroy'])->name('occupation-admin.destroy')->middleware(['auth', 'admin']);
+
+
+/* 
+* ADMIN-Marriage
+*/
+
+// Marriage Admin Page
+Route::get('/admin/marriage-admin/marriage-admin-list', [MarriageAdminListController::class, 'index'])->name('marriage-admin-list.index')->middleware(['auth', 'admin']);
+
+// Route::get('/admin/marriage-admin/marriage-admin-list', function(){
+//     return view('/admin/marriage-admin/marriage-admin-list');
+// })->middleware(['auth', 'admin']);
+
+// Show Create Form
+Route::get('/admin/marriage-admin', [MarriageAdminListController::class, 'create'])->name('marriage-admin.create')->middleware('auth');
+
+// Store Marriage Data
+Route::post('/admin/marriage-admin', [MarriageAdminListController::class, 'store'])->name('marriage-admin.store')->middleware('auth');
+
+// Marriage Admin Edit Page
+Route::get('/admin/marriage-admin/edit/{marriage}/{person}/{spouse}', [MarriageAdminListController::class, 'edit'])->name('marriage-admin.edit')->middleware(['auth', 'admin']);
+
+// Marriage Admin Update Page
+Route::put('/admin/marriage-admin/{marriage}', [MarriageAdminListController::class, 'update'])->name('marriage-admin.update')->middleware(['auth', 'admin']);
+
+// Marriage Admin Destroy Page
+Route::delete('/admin/marriage-admin/{marriage}', [MarriageAdminListController::class, 'destroy'])->name('marriage-admin.destroy')->middleware(['auth', 'admin']);

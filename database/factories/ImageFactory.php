@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,7 +18,9 @@ class ImageFactory extends Factory
     public function definition(): array
     {
         return [
-            'image_link' => $this->faker->imageUrl,
+            'user_id' => User::inRandomOrder()->first()->id,
+            'uploaded_image_path' => $this->faker->imageUrl,
+            'sources' => $this->faker->sentence,
         ];
     }
 }

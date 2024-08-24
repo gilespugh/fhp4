@@ -30,19 +30,20 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        Address::factory()->count(10)->create();
-        AddressPerson::factory()->count(10)->create();
-        Child::factory()->count(10)->create();
-        Document::factory()->count(10)->create();
-        DocumentPerson::factory()->count(10)->create();
-        Image::factory()->count(10)->create();
-        ImagePerson::factory()->count(10)->create();
-        Marriage::factory()->count(10)->create();
-        MarriagePerson::factory()->count(10)->create();
-        Occupation::factory()->count(10)->create();
-        OccupationPerson::factory()->count(10)->create();
-        Person::factory()->count(10)->create();
-        Source::factory()->count(10)->create();
-        SourcePerson::factory()->count(10)->create();
+        // run UserSeeder first php artisan db:seed - -class=UserSeeder
+        $this->call([
+            UserSeeder::class,
+            PersonSeeder::class,
+            AddressSeeder::class,
+            DocumentSeeder::class,
+            ImageSeeder::class,
+            MarriageSeeder::class,
+            OccupationSeeder::class,            
+            AddressPersonSeeder::class,
+            DocumentPersonSeeder::class,
+            ImagePersonSeeder::class,
+            MarriagePersonSeeder::class,
+        ]);
+        
     }
 }

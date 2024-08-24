@@ -13,6 +13,11 @@ class Address extends Model
 
     protected $guarded = ['id'];
 
+    protected $casts = [
+        'start_date' => 'date:d/m/Y',
+        'end_date' => 'date:d/m/Y',
+    ];
+
     public function people(): BelongsToMany
     {
         return $this->belongsToMany(Person::class);

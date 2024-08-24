@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,7 +18,9 @@ class DocumentFactory extends Factory
     public function definition(): array
     {
         return [
-            'document_link' => $this->faker->url,
+            'user_id' => User::inRandomOrder()->first()->id,
+            'uploaded_file_path' => $this->faker->url,
+            'sources' => $this->faker->sentence,
         ];
     }
 }
