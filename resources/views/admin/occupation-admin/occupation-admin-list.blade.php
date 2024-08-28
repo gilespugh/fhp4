@@ -1,5 +1,5 @@
 @props([
-    'occupation',
+    'occupations',
 ])
 
 <x-layout.guest>
@@ -23,7 +23,7 @@
               
             </div>
 
-            <div class="col-start-4 col-span-6 mx-auto">
+            <div class="col-start-3 col-span-6 mx-auto">
 
                 <div class=" ">
                     <table class="border-separate border-spacing-2 border border-slate-400">
@@ -31,34 +31,43 @@
                             <tr>
                                 <th>Full Name</th>
                                 <th>Role</th>
+                                <th>Organisation</th>
+                                <th>Comments</th>
                                 <th>Start Date</th>
                                 <th>End Date</th>
+                                <th>Sources</th>
                                 <th>Update</th>
                                 <th>Delete</th>
                             </tr>
                         </thead>
                         <tbody>
                             
-                            @foreach($occupationsWithPeople as $occupationWithPerson)
-                            {{-- {{ dd($occupationWithPerson); }} --}}
+                            @foreach($occupations as $occupation)
+                            {{-- {{ dd($occupation); }} --}}
                             <tr>
                                 
-                                <td>{{ $occupationWithPerson->people->full_name }}</td>
-                                
-                                <td>{{ $occupationWithPerson->role }}</td>
-                                <td>{{ $occupationWithPerson->start_date }}</td>
-                                <td>{{ $occupationWithPerson->end_date }}</td>
+                                <td>
+                                    {{ \App\Models\Person::find($occupation->person_id)->full_name}}
+                                    
+                                                                       
+                                </td>                                                                
+                                <td>{{ $occupation->role }}</td>
+                                <td>{{ $occupation->organisation }}</td>
+                                <td>{{ $occupation->comments }}</td>
+                                <td>{{ $occupation->start_date }}</td>
+                                <td>{{ $occupation->end_date }}</td>
+                                <td>{{ $occupation->sources }}</td>
                                 
                                 <td>
                                     
-                                    <form method="GET" action="{{ route('occupation-admin.edit', ['occupationWithPerson' => $occupationWithPerson]) }}">
+                                    <form method="GET" action="{{ route('occupation-admin.edit', ['occupation' => $occupation]) }}">
                                         @csrf                                    
                                         <button  class="btn_update">Update</button>
                                     </form>
                                 
                                 </td>
                                 <td>
-                                    <form method="POST" action="{{ route('occupation-admin.destroy', ['occupationWithPerson' => $occupationWithPerson]) }}">
+                                    <form method="POST" action="{{ route('occupation-admin.destroy', ['occupation' => $occupation]) }}">
                                         @csrf 
                                         @method('delete') 
                                         <button class="btn_delete">Delete</button>
@@ -69,8 +78,8 @@
                         </tbody>
                     </table>
                 </div>
-                {{-- {{ dump($occupationWithPerson->people) }}
-                {{ dd($occupationWithPerson); }} --}}
+                {{-- {{ dump($occupation->people) }}
+                {{ dd($occupation); }} --}}
 
             
     </x-slot>

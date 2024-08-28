@@ -38,10 +38,9 @@ class Person extends Model
 
 
     // Each role has a unique features for each person, so a direct one to many relationship
-    // Convert occupation() to plural? DONE
     public function occupations(): HasMany
     {
-        return $this->hasMany(Occupation::class, "id");
+        return $this->hasMany(Occupation::class);
     }
 
     // public function father_id()

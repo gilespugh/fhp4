@@ -26,10 +26,10 @@ class OccupationAdminListController extends Controller
         try{
             $isAdmin = Auth::user()->isAdmin;
             if ( $isAdmin == 1){
-                
-                $occupationsWithPeople = Occupation::get(); 
-               
-                return view( 'admin.occupation-admin.occupation-admin-list', ['occupationsWithPeople' => $occupationsWithPeople]);
+                //WIP
+                $occupations = Occupation::get(); 
+                // dd($occupations);
+                return view( 'admin.occupation-admin.occupation-admin-list', ['occupations' => $occupations]);
 
             } else { 
                 return view('/home');
@@ -217,14 +217,14 @@ class OccupationAdminListController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Person $person)
+    public function destroy(Occupation $occupation)
     {
-        
+        // dd($occupation);
         try{
             $isAdmin = Auth::user()->isAdmin;
             if ( $isAdmin == 1){
-                $person->delete();
-                return redirect('/home')->with('success', 'Occupation deleted successfully');
+                $occupation->delete();
+                return redirect(route('admin.dashboard'))->with('success', 'Occupation deleted successfully');
             } else { 
                 return view('/home');
             }

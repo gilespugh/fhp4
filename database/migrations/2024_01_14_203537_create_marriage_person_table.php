@@ -15,12 +15,8 @@ return new class extends Migration
     {
         Schema::create('marriage_person', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('marriage_id')
-                ->constrained()
-                ->onDelete('cascade');
-            $table->foreignId('person_id')
-                ->constrained()
-                ->onDelete('cascade');
+            $table->foreignId('marriage_id');
+            $table->foreignId('person_id');
             $table->timestamps();
             
         });

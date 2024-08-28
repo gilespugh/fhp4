@@ -15,8 +15,12 @@ return new class extends Migration
     {
         Schema::create('address_person', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(Address::class);
-            $table->foreignIdFor(Person::class);
+            $table->foreignIdFor(Address::class)
+                ->constrained()
+                ->onDelete('cascade');
+            $table->foreignIdFor(Person::class)
+                ->constrained()
+                ->onDelete('cascade');
             $table->timestamps();
         });
     }

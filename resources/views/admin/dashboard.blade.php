@@ -9,6 +9,11 @@
         <div class="text-center ">
             <h1 class="mt-10 text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Admin Panel</h1>
         </div>
+
+        <div class="mt-4 text-center">
+            @include('partials._success-message')
+            @include('partials._error-message')
+        </div>
     </x-slot>
 
     <x-slot name="content">
@@ -68,7 +73,7 @@
                     <a href="{{ route('address-admin-list.index') }}"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Delete an Address</button></a>
                 </div>
                 <div class="mt-4 ">
-                    <a href="/admin/occupation-admin/occupation-admin-list"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Delete an Occupation</button></a>
+                    <a href="{{ route('occupation-admin-list.index') }}"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Delete an Occupation</button></a>
                 </div>                
             </div>
             <div class="col-start-3 col-span-5  ">

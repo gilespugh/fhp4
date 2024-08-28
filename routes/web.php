@@ -9,6 +9,7 @@ use App\Http\Controllers\MarriageController;
 use App\Http\Controllers\SearchIdsController;
 use App\Http\Controllers\OccupationController;
 use App\Http\Controllers\MarriagePersonController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\SelectNextEntryController;
 use App\Http\Controllers\Admin\PersonAdminController;
 use App\Http\Controllers\Admin\PersonAdminListController;
@@ -16,7 +17,6 @@ use App\Http\Controllers\Admin\AddressAdminListController;
 use App\Http\Controllers\Admin\MarriageAdminListController;
 use App\Http\Controllers\Admin\OccupationAdminListController;
 use App\Http\Controllers\Admin\MarriagePersonAdminListController;
-use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 
 /*
 |--------------------------------------------------------------------------
@@ -250,7 +250,11 @@ Route::post('/user/authenticate', [UserController::class, 'authenticate']);
 */
 
 // Dashboard
-Route::get('/admin', [AdminDashboardController::class, 'index'])->name('admin.dashboard')->middleware(['auth', 'admin']);  // NB_1 Controller alias; NB_2 Multiple middleware in an array
+// Route::get('/admin', [DashboardController::class, 'show'])->name('admin.dashboard')->middleware(['auth', 'admin']); 
+
+Route::get('/admin/dashboard', function(){
+    return view('admin.dashboard');
+})->name('admin.dashboard')->middleware(['auth', 'admin']);
 
 /* 
 * ADMIN-Person
@@ -306,24 +310,24 @@ Route::delete('/admin/address-admin/{address}', [AddressAdminListController::cla
 * ADMIN-Occupation
 */ 
 
-// Occupation Admin Page
+// Occupation Admin Index Page
 Route::get('/admin/occupation-admin/occupation-admin-list', [OccupationAdminListController::class, 'index'])->name('occupation-admin-list.index')->middleware(['auth', 'admin']);
 
-// Show Create Form
+// Show Occupation Admin Create Form
 Route::get('/admin/occupation-admin', [OccupationAdminListController::class, 'create'])->name('occupation-admin.create')->middleware('auth');
 
 // Store Occupation Data
 Route::post('/admin/occupation-admin', [OccupationAdminListController::class, 'store'])->name('occupation-admin.store')->middleware('auth');
 
 // Occupation Admin Edit Page
-Route::get('/admin/occupation-admin/edit/{occupationWithPerson}', [OccupationAdminListController::class, 'edit'])->name('occupation-admin.edit')->middleware(['auth', 'admin']);
+Route::get('/admin/occupation-admin/edit/{occupation}', [OccupationAdminListController::class, 'edit'])->name('occupation-admin.edit')->middleware(['auth', 'admin']);
 // dd($occupationWithPerson);
 
 // Occupation Admin Update Page
-Route::put('/admin/occupation-admin/{occupationWithPerson}', [OccupationAdminListController::class, 'update'])->name('occupation-admin.update')->middleware(['auth', 'admin']);
+Route::put('/admin/occupation-admin/{occupation}', [OccupationAdminListController::class, 'update'])->name('occupation-admin.update')->middleware(['auth', 'admin']);
 
 // Occupation Admin Destroy Page
-Route::delete('/admin/occupation-admin/{occupationWithPerson}', [OccupationAdminListController::class, 'destroy'])->name('occupation-admin.destroy')->middleware(['auth', 'admin']);
+Route::delete('/admin/occupation-admin/{occupation}/destroy', [OccupationAdminListController::class, 'destroy'])->name('occupation-admin.destroy')->middleware(['auth', 'admin']);
 
 
 /* 

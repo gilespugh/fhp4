@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
 {
-    public function index() {
+    public function show() {
         try{
             $isAdmin = Auth::user()->isAdmin;
             if ( $isAdmin == 1){
