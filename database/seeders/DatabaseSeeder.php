@@ -42,7 +42,6 @@ class DatabaseSeeder extends Seeder
             AddressPersonSeeder::class,
             DocumentPersonSeeder::class,
             ImagePersonSeeder::class,
-            MarriagePersonSeeder::class,
         ]);
         
     }

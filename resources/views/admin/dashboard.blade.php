@@ -57,7 +57,7 @@
 
             <div class="col-start-3 col-span-5  ">
                 <div class="py-10 text-center">
-                    <a href="{{ route('marriage-admin-list.index') }}"> <button class="w-80 h-20 rounded-full px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Update a Marriage/Civil Partnership/Long Term Relationship</button></a>                    
+                    <a href="{{ route('marriage-admin-list.index') }}"> <button class="w-80 h-20 rounded-full px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Update a Marriage/ Civil Partnership/ Long Term Relationship</button></a>                    
                 </div>
             </div>
 
@@ -78,7 +78,7 @@
             </div>
             <div class="col-start-3 col-span-5  ">
                 <div class="py-10 text-center">
-                    <a href="{{ route('marriage-admin-list.index') }}"> <button class="w-80 h-20 rounded-full px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Delete a Marriage/Civil Partnership/Long Term Relationship</button></a>                    
+                    <a href="{{ route('marriage-admin-list.index') }}"> <button class="w-80 h-20 rounded-full px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Delete a Marriage/ Civil Partnership/ Long Term Relationship</button></a>                    
                 </div>
             </div>
         </div>

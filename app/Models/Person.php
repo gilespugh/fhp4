@@ -33,7 +33,7 @@ class Person extends Model
 
     public function marriages(): BelongsToMany
     {
-        return $this->belongsToMany(Marriage::class);
+        return $this->belongsToMany(Marriage::class, 'marriage_person', 'person_id', 'marriage_id');
     }
 
 

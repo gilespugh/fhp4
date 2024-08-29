@@ -172,7 +172,11 @@ class AddressAdminListController extends Controller
         try{
             $isAdmin = Auth::user()->isAdmin;
             if ( $isAdmin == 1){
-                $address->delete();
+                DB::transaction(function () use ($address){
+                    $address->people()->detach();
+                    $address->delete();
+                });
+                // $address->delete();
                 return redirect('/home')->with('success', 'Address deleted successfully');
             } else { 
                 return view('/home');

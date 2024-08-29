@@ -132,6 +132,6 @@ class MarriageController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        
     }
 }

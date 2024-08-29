@@ -148,15 +148,17 @@ class MarriageAdminListController extends Controller
             $isAdmin = Auth::user()->isAdmin;
             if ( $isAdmin == 1){
 
-                $marriage->delete();
-                
+                DB::transaction(function () use ($marriage){
+                    $marriage->people()->detach();
+                    $marriage->delete();
+                });
+
                 return redirect('/home')->with('success', ' Marriage deleted successfully');
             } else { 
                 return view('/home');
             }
         } catch (Exception $ex){
             return $ex;
-        }
-        
+        }        
     }
 }

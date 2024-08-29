@@ -6,6 +6,7 @@ use App\Models\Marriage;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
+
 class MarriageSeeder extends Seeder
 {
     /**

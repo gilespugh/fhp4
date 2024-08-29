@@ -19,7 +19,7 @@ class Marriage extends Model
 
     public function people(): BelongsToMany
     {
-        return $this->belongsToMany(Person::class);
+        return $this->belongsToMany(Person::class, 'marriage_person', 'marriage_id', 'person_id');
     }
 
     // Relationship To User
