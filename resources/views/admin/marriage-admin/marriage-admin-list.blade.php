@@ -43,7 +43,6 @@
                         <tbody>
                             @foreach($marriages as $marriage)
                             <tr>
-                                {{-- Adjust --}}
                                 @foreach($marriage->people as $person)
                                     <td>{{ $person->full_name }}</td>
                                 @endforeach

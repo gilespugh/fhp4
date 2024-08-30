@@ -240,8 +240,16 @@ class PersonAdminListController extends Controller
         try{
             $isAdmin = Auth::user()->isAdmin;
             if ( $isAdmin == 1){
-                $person->delete();
-                return redirect('/home')->with('success', 'Person deleted successfully');
+                DB::transaction(function () use ($person){
+                    $person->addresses()->detach();
+                    $person->documents()->detach();
+                    $person->images()->detach();
+                    $person->marriages()->detach();
+                    $person->occupations()->delete();
+                    $person->delete();
+                });
+                
+                return redirect('/admin/dashboard')->with('success', 'Person deleted successfully');
             } else { 
                 return view('/home');
             }

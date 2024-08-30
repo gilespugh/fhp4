@@ -7,7 +7,7 @@
         @include('partials._header')
 
         <div class="text-center ">
-            <h1 class="mt-10 text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Person Update or Delete</h1>
+            <h1 class="mt-10 text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Document Update or Delete</h1>
         </div>
     </x-slot>
 
@@ -15,7 +15,7 @@
         <div class="mt-4 grid grid-cols-9 gap-4">
             <div class="col-start-4 col-span-3">
 
-                <p class="text-center">This page is for amending the database by changing or deleting a person's details. 
+                <p class="text-center">This page is for amending the database by changing or deleting a document's details. 
               
             </div>
 
@@ -25,27 +25,28 @@
                     <table class="border-separate border-spacing-2 border border-slate-400">
                         <thead>
                             <tr>
-                                <th>Full Name</th>
+                                <th>Uploaded_file_path</th>
+                                <th>Sources</th>
                                 <th>Update</th>
                                 <th>Delete</th>
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach($people as $person)
+                            @foreach($images as $image)
                             <tr>
-                                <td>{{ $person->full_name }}</td>
+                                <td>{{ $image->uploaded_image_path }}</td>
+                                <td>{{ $image->sources }}</td>
                                 <td>
-                                    <form method="GET" action="{{ route('person-admin.edit', ['person' => $person]) }}">
+                                    <form method="GET" action="{{ route('image-admin.edit', ['image' => $image]) }}">
                                         @csrf                                    
                                         <button  class="btn_update">Update</button>
                                     </form>
                                 
                                 </td>
                                 <td>
-                                    <form method="POST" action="{{ route('person-admin.destroy', $person->id) }}">
+                                    <form method="POST" action="{{ route('image-admin.destroy', ['image' => $image]) }}">
                                         @csrf 
                                         @method('delete') 
-                                        {{-- Form Method Spoofing required --}}
                                         <button class="btn_delete">Delete</button>
                                     </form>
                                 </td>

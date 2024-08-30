@@ -12,8 +12,10 @@ use App\Http\Controllers\MarriagePersonController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\SelectNextEntryController;
 use App\Http\Controllers\Admin\PersonAdminController;
+use App\Http\Controllers\Admin\ImageAdminListController;
 use App\Http\Controllers\Admin\PersonAdminListController;
 use App\Http\Controllers\Admin\AddressAdminListController;
+use App\Http\Controllers\Admin\DocumentAdminListController;
 use App\Http\Controllers\Admin\MarriageAdminListController;
 use App\Http\Controllers\Admin\OccupationAdminListController;
 use App\Http\Controllers\Admin\MarriagePersonAdminListController;
@@ -250,8 +252,6 @@ Route::post('/user/authenticate', [UserController::class, 'authenticate']);
 */
 
 // Dashboard
-// Route::get('/admin', [DashboardController::class, 'show'])->name('admin.dashboard')->middleware(['auth', 'admin']); 
-
 Route::get('/admin/dashboard', function(){
     return view('admin.dashboard');
 })->name('admin.dashboard')->middleware(['auth', 'admin']);
@@ -260,19 +260,14 @@ Route::get('/admin/dashboard', function(){
 * ADMIN-Person
 */
 
-// Person Admin Page
+// Person Admin Index Page
 Route::get('/admin/person-admin/person-admin-list', [PersonAdminListController::class, 'index'])->name('person-admin-list.index')->middleware(['auth', 'admin']);
 
-// Route::get('/admin/person-admin/person-admin-list', function(){
-//     return view('/admin/person-admin/person-admin-list');
-// })->middleware(['auth', 'admin']);
-
-// Show Create Form
+// Person Admin Create Form
 Route::get('/admin/person-admin', [PersonAdminListController::class, 'create'])->name('person-admin.create')->middleware('auth');
 
-// Store Person Data
+// Person Admin Store Data
 Route::post('/admin/person-admin', [PersonAdminListController::class, 'store'])->name('person-admin.store')->middleware('auth');
-
 
 // Person Admin Edit Page
 Route::get('/admin/person-admin/edit/{person}', [PersonAdminListController::class, 'edit'])->name('person-admin.edit')->middleware(['auth', 'admin']);
@@ -355,3 +350,48 @@ Route::put('/admin/marriage-admin/{marriage}', [MarriageAdminListController::cla
 
 // Marriage Admin Destroy Page
 Route::delete('/admin/marriage-admin/{marriage}', [MarriageAdminListController::class, 'destroy'])->name('marriage-admin.destroy')->middleware(['auth', 'admin']);
+
+/* 
+* ADMIN-Document
+*/
+
+// Document Admin Index Page
+Route::get('/admin/document-admin/document-admin-list', [DocumentAdminListController::class, 'index'])->name('document-admin.index')->middleware(['auth', 'admin']);
+
+// Document Admin Create Form
+Route::get('/admin/document-admin', [DocumentAdminListController::class, 'create'])->name('document-admin.create')->middleware('auth');
+
+// Document Admin Store Data
+Route::post('/admin/document-admin', [DocumentAdminListController::class, 'store'])->name('document-admin.store')->middleware('auth');
+
+// Document Admin Edit Page
+Route::get('/admin/document-admin/{document}/edit', [DocumentAdminListController::class, 'edit'])->name('document-admin.edit')->middleware(['auth', 'admin']);
+
+// Document Admin Update Page
+Route::put('/admin/document-admin/{document}', [DocumentAdminListController::class, 'update'])->name('document-admin.update')->middleware(['auth', 'admin']);
+
+// Document Admin Destroy Page
+Route::delete('/admin/document-admin/{document}', [DocumentAdminListController::class, 'destroy'])->name('document-admin.destroy')->middleware(['auth', 'admin']);
+
+
+/* 
+* ADMIN-Image
+*/
+
+// Image Admin Index Page
+Route::get('/admin/image-admin/image-admin-list', [ImageAdminListController::class, 'index'])->name('image-admin.index')->middleware(['auth', 'admin']);
+
+// Image Admin Create Form
+Route::get('/admin/image-admin', [ImageAdminListController::class, 'create'])->name('image-admin.create')->middleware('auth');
+
+// Image Admin Store Data
+Route::post('/admin/image-admin', [ImageAdminListController::class, 'store'])->name('image-admin.store')->middleware('auth');
+
+// Image Admin Edit Page
+Route::get('/admin/image-admin/{image}/edit', [ImageAdminListController::class, 'edit'])->name('image-admin.edit')->middleware(['auth', 'admin']);
+
+// Image Admin Update Page
+Route::put('/admin/image-admin/{image}', [ImageAdminListController::class, 'update'])->name('image-admin.update')->middleware(['auth', 'admin']);
+
+// Image Admin Destroy Page
+Route::delete('/admin/image-admin/{image}', [ImageAdminListController::class, 'destroy'])->name('image-admin.destroy')->middleware(['auth', 'admin']);

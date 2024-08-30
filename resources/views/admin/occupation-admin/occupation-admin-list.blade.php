@@ -43,13 +43,10 @@
                         <tbody>
                             
                             @foreach($occupations as $occupation)
-                            {{-- {{ dd($occupation); }} --}}
                             <tr>
                                 
                                 <td>
                                     {{ \App\Models\Person::find($occupation->person_id)->full_name}}
-                                    
-                                                                       
                                 </td>                                                                
                                 <td>{{ $occupation->role }}</td>
                                 <td>{{ $occupation->organisation }}</td>
@@ -59,12 +56,10 @@
                                 <td>{{ $occupation->sources }}</td>
                                 
                                 <td>
-                                    
                                     <form method="GET" action="{{ route('occupation-admin.edit', ['occupation' => $occupation]) }}">
                                         @csrf                                    
                                         <button  class="btn_update">Update</button>
                                     </form>
-                                
                                 </td>
                                 <td>
                                     <form method="POST" action="{{ route('occupation-admin.destroy', ['occupation' => $occupation]) }}">

@@ -33,11 +33,9 @@
                                 <th>county_state</th>
                                 <th>postal_code</th>
                                 <th>country</th>
-                                <th>landline_telephone</th>
-                                <th>mobile_telephone</th>
+
                                 <th>email</th>
-                                <th>other_address_details</th>
-                                <th>sources</th>
+                                
                                 <th>Update</th>
                                 <th>Delete</th>
                             </tr>
@@ -55,11 +53,9 @@
                                 <td>{{ $addressWithPerson->county_state }}</td>
                                 <td>{{ $addressWithPerson->postal_code }}</td>
                                 <td>{{ $addressWithPerson->country }}</td>
-                                <td>{{ $addressWithPerson->landline_telephone }}</td>
-                                <td>{{ $addressWithPerson->mobile_telephone }}</td>
+                                
                                 <td>{{ $addressWithPerson->email }}</td>
-                                <td>{{ $addressWithPerson->other_address_details }}</td>
-                                <td>{{ $addressWithPerson->sources }}</td>
+                                
                                 <td>
                                      <form method="GET" action="{{ route('address-admin.edit', ['address' => $addressWithPerson]) }}">
                                         @csrf                                    
