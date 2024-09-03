@@ -20,7 +20,7 @@
         <div class="mt-4 grid grid-cols-9 gap-4">
             <div class="col-start-4 col-span-3">
 
-                <p class="text-center">This page is for amending the database by changing a person's details, their address, or their occupation.  To change a source go to Update a Person. 
+                <p class="text-center">This page is for amending the database by selecting a person's details, their address, their occupation, their relationship or a related document or image.  
               
             </div>
 
@@ -42,34 +42,34 @@
             <div class="col-start-4 col-span-3 mx-auto place-items-center">
 
                 <div class="mt-4 ">
-                    <a href="{{ route('person-admin-list.index') }}"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Update a Person</button></a>
+                    <a href="{{ route('person-admin-list.index') }}"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Person</button></a>
                 </div>
 
                 <div class="mt-4 ">
-                    <a href="{{ route('address-admin-list.index') }}"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Update an Address</button></a>
+                    <a href="{{ route('address-admin-list.index') }}"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Address</button></a>
                 </div>
 
                 <div class="mt-4 ">
-                    <a href="/admin/occupation-admin/occupation-admin-list"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Update an Occupation</button></a>
+                    <a href="/admin/occupation-admin/occupation-admin-list"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Occupation</button></a>
                 </div>
                 
             </div>
 
             <div class="col-start-3 col-span-5  ">
                 <div class="text-center">
-                    <a href="{{ route('marriage-admin-list.index') }}"> <button class="w-80 h-20 rounded-full px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Update a Marriage/ Civil Partnership/ Long Term Relationship</button></a>                    
+                    <a href="{{ route('marriage-admin-list.index') }}"> <button class="w-80 h-20 rounded-full px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Marriage/ Civil Partnership/ Long Term Relationship</button></a>                    
                 </div>
             </div>
             <div class="col-start-4 col-span-3 mx-auto">                
                 <div class=" ">
-                    <a href="{{ route('document-admin.index') }}"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Update a Document</button></a>
+                    <a href="{{ route('document-admin.index') }}"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Document</button></a>
                 </div>
                 <div class="mt-4 ">
-                    <a href="{{ route('image-admin.index') }}"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Update an Image</button></a>
+                    <a href="{{ route('image-admin.index') }}"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Image</button></a>
                 </div>                         
             </div>
 
-            <div class="col-start-4 col-span-3 text-center mt-5">
+            {{-- <div class="col-start-4 col-span-3 text-center mt-5">
                 <h2 class="text-base sm:text-lg  md:text-xl lg:text-2xl font-bold">Delete</h2>
             </div>
 
@@ -96,7 +96,7 @@
                 <div class="mt-4 ">
                     <a href="{{ route('image-admin.index') }}t"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Delete an Image</button></a>
                 </div>                         
-            </div>
+            </div> --}}
         </div>
     </x-slot>
 

@@ -52,8 +52,6 @@ class MarriageController extends Controller
 
         $marriageFields = $user_id + $marriageFields; // add at start of array the user_id value for each address using array union(+)
 
-        // dd($marriageFields);
-
         Marriage::create($marriageFields);
 
         return redirect('/home')->with('success', 'Marriage/Partnership stored successfully');

@@ -7,7 +7,7 @@
         @include('partials._header')
 
         <div class="text-center ">
-            <h1 class="mt-10 text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Address Update or Delete</h1>
+            <h1 class="mt-10 text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Address <span class="text-green-600">Update</span> or <span class="text-red-600">Delete</span></h1>
         </div>
     </x-slot>
 
@@ -15,7 +15,7 @@
         <div class="mt-4 grid grid-cols-12 gap-4">
             <div class="col-start-5 col-span-4">
 
-                <p class="text-center italic">This page is for selecting an address for amending or deleting in the database. 
+                <p class="text-center">Select the entry you would like to change or delete. </p>
               
             </div>
 

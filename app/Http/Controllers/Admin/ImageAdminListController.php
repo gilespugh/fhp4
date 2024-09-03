@@ -24,9 +24,9 @@ class ImageAdminListController extends Controller
             $isAdmin = Auth::user()->isAdmin;
             if ( $isAdmin == 1){
 
-                $imagesWithPeople = Image::with('people')->get();              
+                $images = Image::with('people')->get();              
                     
-                return view( 'admin.image-admin.image-admin-list', ['imagesWithPeople' => $imagesWithPeople]);
+                return view( 'admin.image-admin.image-admin-list', ['images' => $images]);
 
             } else { 
                 return view('/home');

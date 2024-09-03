@@ -176,7 +176,7 @@ class AddressAdminListController extends Controller
                     $address->people()->detach();
                     $address->delete();
                 });
-                // $address->delete();
+
                 return redirect('/home')->with('success', 'Address deleted successfully');
             } else { 
                 return view('/home');

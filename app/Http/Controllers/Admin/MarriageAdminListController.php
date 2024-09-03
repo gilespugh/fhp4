@@ -21,7 +21,9 @@ class MarriageAdminListController extends Controller
             $isAdmin = Auth::user()->isAdmin;
             if ( $isAdmin == 1){
 
-                $marriages = Marriage::with('people')->get();              
+                $marriages = Marriage::with('people')->get();   
+                
+                // dd($marriages);
                     
                 return view( 'admin.marriage-admin.marriage-admin-list', ['marriages' => $marriages]);
 

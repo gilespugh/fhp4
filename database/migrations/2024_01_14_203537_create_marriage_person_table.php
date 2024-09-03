@@ -18,13 +18,11 @@ return new class extends Migration
 
             $table->foreignId('marriage_id')
             ->constrained()
-            ->onDelete('cascade')
-            ->unique();
+            ->onDelete('cascade');
       
             $table->foreignId('person_id')
             ->constrained()
-            ->onDelete('cascade')
-            ->unique();
+            ->onDelete('cascade');
             
         });
     }

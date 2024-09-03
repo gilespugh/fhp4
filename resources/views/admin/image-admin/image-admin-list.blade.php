@@ -7,7 +7,7 @@
         @include('partials._header')
 
         <div class="text-center ">
-            <h1 class="mt-10 text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Document Update or Delete</h1>
+            <h1 class="mt-10 text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Image <span class="text-green-600">Update</span> or <span class="text-red-600">Delete</span></h1>
         </div>
     </x-slot>
 
@@ -15,11 +15,11 @@
         <div class="mt-4 grid grid-cols-9 gap-4">
             <div class="col-start-4 col-span-3">
 
-                <p class="text-center">This page is for amending the database by changing or deleting a document's details. 
+                <p class="text-center">Select the entry you would like to change or delete. </p>
               
             </div>
 
-            <div class="col-start-4 col-span-3 mx-auto">
+            <div class="col-start-3 col-span-3 mx-auto">
 
                 <div class=" ">
                     <table class="border-separate border-spacing-2 border border-slate-400">

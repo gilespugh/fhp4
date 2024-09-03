@@ -14,6 +14,8 @@ return new class extends Migration
         Schema::create('marriages', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id');
+            $table->string('spouse_A_id');
+            $table->string('spouse_B_id');
             $table->string('partner_type')->nullable();
             $table->date('marriage_date')->nullable();
             $table->string('marriage_location')->nullable();

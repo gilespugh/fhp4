@@ -39,9 +39,6 @@ class DatabaseSeeder extends Seeder
             ImageSeeder::class,
             MarriageSeeder::class,
             OccupationSeeder::class,            
-            AddressPersonSeeder::class,
-            DocumentPersonSeeder::class,
-            ImagePersonSeeder::class,
         ]);
         
     }
