@@ -28,15 +28,15 @@
 <div class="mt-4 grid grid-cols-12 gap-4">                    
     <div class="col-start-2 col-span-5 ..."> 
         <label class="px-2 font-semibold" for="start_date" >Start Date <span class="italic text-sm">(if known)</span></label>                      
-        <p class="px-4 italic"> Currently recorded date: <span class="font-bold"> {{date('d/m/Y', strtotime($occupation->start_date)) }} </span></p>
-        <p class="px-4 italic">Enter a changed date below: </p> 
-        <input type="date" name="start_date" id="start_date" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" aria-label="Start Date in this occupation"  > 
+        {{-- <p class="px-4 italic"> Currently recorded date: <span class="font-bold  text-red-600"> {{date('d/m/Y', strtotime($occupation->start_date)) }} </span></p>
+        <p class="px-4 italic">Enter a changed date below: </p>  --}}
+        <input type="date" name="start_date" id="start_date" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" aria-label="Start Date in this occupation" value="{{ $occupation->start_date }}" > 
     </div>
 
     <div class="col-start-2 col-span-5 ..."> 
         <label class="px-2 font-semibold" for="end_date" >End Date <span class="italic text-sm">(if known)</span></label>
-        <p class="px-4 italic"> Currently recorded date: <span class="font-bold"> {{date('d/m/Y', strtotime($occupation->end_date)) }} </span></p>
-        <p class="px-4 italic">Enter a changed date below: </p>                       
-        <input type="date" name="end_date" id="end_date" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" aria-label="End Date in this occupation"  >         
+        {{-- <p class="px-4 italic"> Currently recorded date: <span class="font-bold  text-red-600"> {{date('d/m/Y', strtotime($occupation->end_date)) }} </span></p>
+        <p class="px-4 italic">Enter a changed date below: </p>                        --}}
+        <input type="date" name="end_date" id="end_date" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" aria-label="End Date in this occupation" value="{{ $occupation->end_date }}" >         
     </div>
 </div>

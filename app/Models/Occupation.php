@@ -12,10 +12,10 @@ class Occupation extends Model
 
     protected $guarded = ['id'];
 
-    protected $casts = [
-        'start_date' => 'date:Y/m/d',
-        'end_date' => 'date:Y/m/d',
-    ];
+    // protected $casts = [
+    //     'start_date' => 'date:Y/m/d',
+    //     'end_date' => 'date:Y/m/d',
+    // ];
 
     public function people(): BelongsTo
     {

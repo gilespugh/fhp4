@@ -144,7 +144,7 @@ class AddressAdminListController extends Controller
                     'country' => 'string',
                     'landline_telephone' => 'string|nullable',
                     'mobile_telephone' => 'string|nullable',
-                    'email'  => 'email:rfc,dns|nullable',
+                    'email'  => 'email|nullable',
                     'other_address_details' => 'string|nullable',
                     'sources' => 'string|nullable', 
         

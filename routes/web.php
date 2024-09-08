@@ -3,8 +3,10 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ImageController;
 use App\Http\Controllers\PersonController;
 use App\Http\Controllers\AddressController;
+use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\MarriageController;
 use App\Http\Controllers\SearchIdsController;
 use App\Http\Controllers\OccupationController;
@@ -222,6 +224,61 @@ Route::controller( OccupationController::class)->group(function () {
     Route::put('/occupations/{occupation}', 'update')->name('occupations.update');
     Route::delete('/occupations/{occupation}', 'destroy')->name('occupations.destroy');    
 })->middleware('auth');
+
+
+/*
+* CRUD - DOCUMENTS
+*/
+
+Route::get('/documents/search-id-edit', function () {
+    return view('documents.search-id-edit');
+})->middleware('auth');
+Route::get('/documents/search-id-create', function () {
+    return view('documents.search-id-create');
+})->middleware('auth');
+
+// Use of Route Group Controller approach
+Route::controller( DocumentController::class)->group(function () {
+    Route::get('/documents/create', 'create')->name('documents.create');
+    Route::get('/documents/createWithinPerson', 'createWithinPerson')->name('documents.createWithinPerson');
+    Route::get('/documents', 'index')->name('documents.index');
+    Route::get('/documents', 'show')->name('documents.show');   
+    Route::post('/documents', 'store')->name('documents.store');
+    Route::get('/documents/edit/{document}/{person}', 'edit')->name('documents.edit');
+    Route::put('/documents/{document}', 'update')->name('documents.update');
+    Route::delete('/documents/{document}', 'destroy')->name('documents.destroy');    
+})->middleware('auth');
+
+
+/*
+* CRUD - IMAGES
+*/
+
+Route::get('/images/search-id-edit', function () {
+    return view('images.search-id-edit');
+})->middleware('auth');
+Route::get('/images/search-id-create', function () {
+    return view('images.search-id-create');
+})->middleware('auth');
+
+// Use of Route Group Controller approach
+Route::controller( ImageController::class)->group(function () {
+    Route::get('/images/create', 'create')->name('images.create');
+    Route::get('/images/createWithinPerson', 'createWithinPerson')->name('images.createWithinPerson');
+    Route::get('/images', 'index')->name('images.index');
+    Route::get('/images', 'show')->name('images.show');   
+    Route::post('/images', 'store')->name('images.store');
+    Route::get('/images/edit/{image}/{person}', 'edit')->name('images.edit');
+    Route::put('/images/{image}', 'update')->name('images.update');
+    Route::delete('/images/{image}', 'destroy')->name('images.destroy');    
+})->middleware('auth');
+
+
+
+
+
+
+
 
 
 

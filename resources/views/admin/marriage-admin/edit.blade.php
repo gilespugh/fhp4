@@ -8,7 +8,7 @@
         @include('partials._header')
 
         <div class="text-center mt-5">
-            <h1 class="text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Edit a Database Entry</h1>
+            <h1 class="text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Edit a Marriage/Civil Partnership/Long-term Relationship</h1>
         </div>
 
         <div class="mt-4 text-center text-xl">
@@ -20,7 +20,7 @@
     <x-slot name="content">
         <div class=" mt-0 grid grid-cols-12 gap-4">
             <div class="col-start-2 col-span-10 ... ">
-                <p class="italic text-center mt-6 px-4">This page is to edit the marriage/relationship details of family members. </p>
+                <p class="italic text-center mt-6 px-4">This page is to edit the marriage/civil partnership/long-term relationship details of family members. </p>
                 <p class="italic text-center px-4"></p>
             </div>
         </div>

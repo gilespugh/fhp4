@@ -15,23 +15,17 @@
 
     <x-slot name="content">
 
-        @unless(count($person) == 0)
+        @unless($spouse_A == null||$spouse_B == null)
 
         <div class=" mt-0 grid grid-cols-12 gap-4">
             <div class="col-start-2 col-span-10 ">       
-                <p class="italic text-center mt-6 px-4">The couple are <span class="font-bold"> {{  $person->first_name . ' ' . $person->last_name }}</span>  and <span class="font-bold"> {{ $spouse->first_name. ' ' . $spouse->last_name }}</span>. Please enter the details of their marriage / relationship below. </p>
+                <p class="italic text-center mt-6 px-4">The couple are <span class="font-bold"> {{  $spouse_A->first_name . ' ' . $spouse_A->last_name }}</span>  and <span class="font-bold"> {{ $spouse_B->first_name. ' ' . $spouse_B->last_name }}</span>. Please enter the details of their marriage / relationship below. </p>
             </div>
         </div>
 
         <form action="{{ route('marriage.store') }}" method="post" enctype="multipart/form-data"> 
-            @csrf
-
-            @foreach($person as $p)
-                @foreach($spouse as $s)
-                    <x-cards.marriage-card :person="$p" :spouse="$s"/>
-                @endforeach
-            @endforeach
-  
+            @csrf  
+                    <x-cards.marriage-card :spouse_A="$spouse_A" :spouse_B="$spouse_B"/>                
         </form>
 
         @else

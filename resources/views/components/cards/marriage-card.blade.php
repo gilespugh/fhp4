@@ -1,14 +1,16 @@
-@props(['person', 'spouse'])
+@props(['spouse_A', 'spouse_B'])
     
-    <input type="text" name="person_id"  value="{{ $person->id }}"  hidden>
+    
+    <input type="text" name="spouse_A_id"  value="{{ $spouse_A->id }}"  hidden>
 
-    @error('person_id')
+    @error('spouse_A_id')
         <p class="text-red-500 text-xs mt-1">{{$message}}</p>
     @enderror
 
-    <input type="text" name="spouse_id"  value="{{ $spouse->id}}"  hidden>
+    <input type="text" name="spouse_B_id"  value="{{ $spouse_B->id}}"  hidden>
 
-    @error('spouse_id')
+
+    @error('spouse_B_id')
         <p class="text-red-500 text-xs mt-1">{{$message}}</p>
     @enderror
 
@@ -67,7 +69,7 @@
 
     <div class="mt-4 grid grid-cols-12 gap-4"> 
         <div class="col-start-2 col-span-5 ...">
-            <input type="text" name="marriage_location" id="marriage_location" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Place of Marriage/Civil Partnership" aria-label="Place of Marriage/Civil Partnership">
+            <input type="text" name="marriage_location" id="marriage_location" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Place of Marriage/Civil Partnership" aria-label="Place of Marriage/Civil Partnership" value="{{old('marriage_location')}}">
 
             @error('marriage_location')
                 <p class="text-red-500 text-xs mt-1">{{$message}}</p>

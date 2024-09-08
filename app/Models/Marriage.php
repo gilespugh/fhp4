@@ -9,13 +9,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 class Marriage extends Model
 {
     use HasFactory;
+    protected $guarded = ['person_id'];
 
-    protected $casts = [
-        'marriage_date' => 'datetime',
-        'divorce_date' => 'datetime',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
+    // protected $fillable = ['partner_type','marriage_date', 'marriage_location','divorce_date', 'sources'];
 
     public function people(): BelongsToMany
     {

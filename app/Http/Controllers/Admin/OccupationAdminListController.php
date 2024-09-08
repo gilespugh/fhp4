@@ -178,15 +178,15 @@ class OccupationAdminListController extends Controller
     /**
      * Show the form for editing a Person.
      */
-    public function edit(Occupation $occupationWithPerson)
+    public function edit(Occupation $occupation)
     {
-        return view('admin.occupation-admin.edit', ['occupationWithPerson' => $occupationWithPerson]);
+        return view('admin.occupation-admin.edit', ['occupation' => $occupation]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Occupation $occupationWithPerson)
+    public function update(Request $request, Occupation $occupation)
     {
         try{
             $isAdmin = Auth::user()->isAdmin;
@@ -202,7 +202,7 @@ class OccupationAdminListController extends Controller
                 'end_date' => 'date|nullable',
             ]);
 
-            $occupationWithPerson->update($formFields);
+            $occupation->update($formFields);
 
             return back()->with('success', 'Occupation edited successfully');
 

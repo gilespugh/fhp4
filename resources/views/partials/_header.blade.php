@@ -36,9 +36,11 @@
 
                   <ul class="items-center bg-green-300 text-xs mt-6 absolute invisible group-hover:visible w-auto">
                       <li><a class="px-4 py-2 block text-black " href="/people/create">Enter a Person</a></li>
-                      <li><a class="px-4 py-2 block text-black " href="{{ route('searches.twoIds') }}">Enter a Marriage / Partnership</a></li>
                       <li><a class="px-4 py-2 block text-black " href="/addresses/search-id-create">Enter an Address</a></li>
                       <li><a class="px-4 py-2 block text-black " href="/occupations/search-id-create">Enter an Occupation</a></li>
+                      <li><a class="px-4 py-2 block text-black " href="{{ route('searches.twoIds') }}">Enter a Marriage / Partnership</a></li>
+                      <li><a class="px-4 py-2 block text-black " href="/documents/search-id-create">Enter a Document</a></li>
+                      <li><a class="px-4 py-2 block text-black " href="/images/search-id-create">Enter an Image</a></li>                      
                   </ul>
               </li> 
 

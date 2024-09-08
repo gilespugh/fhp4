@@ -26,8 +26,8 @@
                         <thead>
                             <tr>
                                 
-                                <th>person</th> 
-                                <th>spouse</th> 
+                                <th>spouse A</th> 
+                                <th>spouse B</th> 
                                 <th>partner_type</th> 
                                 <th>marriage_date</th>
                                 <th>marriage_location</th>
@@ -42,18 +42,8 @@
                         <tbody>
                             @foreach($marriages as $marriage)
                             <tr>
-                                @foreach($marriage->people as $person)
-                                   @foreach($marriage->people as $person)
-                                   <td>@if($loop->iteration == 1)
-                                            {{$person->full_name}}
-                                   </td>
-                                    <td>@elseif ($loop->iteration == 2) 
-                                            {{$person->full_name}}
-                                        @else
-                                            No spouse details
-                                        @endif
-                                    @endforeach</td>
-                                @endforeach
+                                <td>{{ App\Models\Person::find($marriage->spouse_A_id)->full_name }}</td>
+                                <td>{{ App\Models\Person::find($marriage->spouse_B_id)->full_name }}</td>
                                 <td>{{ $marriage->partner_type }}</td>
                                 <td>{{ $marriage->marriage_date }}</td>
                                 <td>{{ $marriage->marriage_location }}</td>
@@ -62,23 +52,11 @@
                                 <td>{{ $marriage->created_at }}</td>
                                 <td>{{ $marriage->updated_at }}</td>
                                 <td>
-                                    {{-- <span style="display:none;">
-                                    @foreach($marriage->people as $person)
-                                        @if($loop->iteration == 1)
-                                            {{$person1 = $person->id}}
-                                            {{ dump($person1); }}
-                                        @elseif ($loop->iteration == 2) 
-                                            {{$spouse = $person->id}}
-                                            {{ dd($spouse); }}
-                                        @else
-                                            No spouse details
-                                        @endif
-                                    @endforeach
-                                    </span> --}}
-                                     {{-- <form method="GET" action="{{ route('marriage-admin.edit', ['marriage' => $marriage, 'person' => $person1, 'spouse' => $spouse]) }}">
+                                    
+                                     <form method="GET" action="{{ route('marriage-admin.edit', ['marriage' => $marriage, 'person' => App\Models\Person::find($marriage->spouse_A_id) , 'spouse' => App\Models\Person::find($marriage->spouse_B_id) ]) }}">
                                         @csrf                                    
                                         <button  class="btn_update">Update</button>
-                                    </form>                               --}}
+                                    </form>                              
                                 </td>
                                 <td>
                                     <form method="POST" action="{{ route('marriage-admin.destroy', ['marriage' => $marriage]) }}">

@@ -7,7 +7,7 @@
         @include('partials._header')
 
         <div class="text-center mt-5">
-            <h1 class="text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Edit an Address Database Entry</h1>
+            <h1 class="text-base sm:text-xl  md:text-2xl lg:text-3xl font-bold">Edit an Address</h1>
             <p >The person/people associated with this address is/are:
                 @foreach($address->people as $person)
                     <span class="font-bold italic">{{ $person->full_name }}</span>

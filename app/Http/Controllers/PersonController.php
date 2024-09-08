@@ -105,11 +105,11 @@ class PersonController extends Controller
                     // Save File
                     $file_path = Storage::putFileAs('public/documents', $aFile['uploaded_file'], $uniqueFileName);
 
-                    $document = Document::create(['uploaded_file_path' => $file_path]);
+                    $document = Document::create(['user_id' => auth()->id(),'uploaded_file_path' => $file_path]);
                     $lastInsertedDocumentID = $document->id;
 
-                    DB::table('document_people')->insert([
-
+                    DB::table('document_person')->insert([
+                        
                         'document_id' => $lastInsertedDocumentID,
                         'person_id' => $lastInsertedPersonID,
                         'created_at' => Carbon::now(),
@@ -140,7 +140,7 @@ class PersonController extends Controller
                     $image = Image::create(['uploaded_image_path' => $image_path]);
                     $lastInsertedImageID = $image->id;
 
-                    DB::table('image_people')->insert([
+                    DB::table('image_person')->insert([
 
                         'image_id' => $lastInsertedImageID,
                         'person_id' => $lastInsertedPersonID,

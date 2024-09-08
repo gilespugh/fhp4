@@ -122,9 +122,9 @@ class MarriageAdminListController extends Controller
 
                 $formFields = $request->validate([            
                     'partner_type' => 'string',                           
-                    'marriage_date' => 'date',
+                    'marriage_date' => 'date|nullable',
                     'marriage_location' => 'string',
-                    'divorce_date' => 'date',              
+                    'divorce_date' => 'date|nullable',              
                     'sources' => 'string',         
                 ]);
         
@@ -144,23 +144,25 @@ class MarriageAdminListController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy( Marriage $marriage)
-    {        
+    public function destroy(Marriage $marriage)
+    {
+
         try{
             $isAdmin = Auth::user()->isAdmin;
             if ( $isAdmin == 1){
-
                 DB::transaction(function () use ($marriage){
-                    $marriage->people()->detach();
+                    $marriage->people()->detach($marriage->spouse_A_id);
+                    $marriage->people()->detach($marriage->spouse_B_id);
                     $marriage->delete();
                 });
 
-                return redirect('/home')->with('success', ' Marriage deleted successfully');
-            } else { 
+                return redirect('/home')->with('success', 'marriage deleted successfully');
+            } else {
                 return view('/home');
             }
         } catch (Exception $ex){
             return $ex;
-        }        
+        }
+
     }
 }

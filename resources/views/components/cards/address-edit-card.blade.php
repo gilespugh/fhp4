@@ -12,15 +12,15 @@
         <div class="mt-4 grid grid-cols-12 gap-4">                    
             <div class="col-start-2 col-span-5 ..."> 
                 <label class="px-2" for="start_date" ><span class="font-bold">Start Date</span> <span class="italic text-sm">(at address; use 1st Jan if only year known)</span></label> 
-                <p class="px-4 italic"> Currently recorded date: <span class="font-bold"> {{date('d/m/Y', strtotime($address->start_date)) }} </span></p>
-                <p class="px-4 italic">Enter a changed date below: </p>                     
-                <input type="date" name="start_date" id="start_date" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" aria-label="Start Date at this address" > 
+                {{-- <p class="px-4 italic"> Currently recorded date: <span class="font-bold  text-red-600"> {{date('d/m/Y', strtotime($address->start_date)) }} </span></p>
+                <p class="px-4 italic">Enter a changed date below: </p>                      --}}
+                <input type="date" name="start_date" id="start_date" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" aria-label="Start Date at this address" value="{{ $address->start_date }}" > 
             </div>
             <div class="col-start-2 col-span-5 ..."> 
                 <label class="px-2" for="end_date" ><span class="font-bold">End Date</span> <span class="italic text-sm">(at address; use 1st Jan if only year known)</span></label>
-                <p class="px-4 italic"> Currently recorded date: <span class="font-bold"> {{ date('d/m/Y', strtotime($address->end_date)) }} </span></p>
-                <p class="px-4 italic">Enter a changed date below: </p>                       
-                <input type="date" name="end_date" id="end_date" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" aria-label="End Date at this address" > 
+                {{-- <p class="px-4 italic"> Currently recorded date: <span class="font-bold  text-red-600"> {{ date('d/m/Y', strtotime($address->end_date)) }} </span></p>
+                <p class="px-4 italic">Enter a changed date below: </p>                        --}}
+                <input type="date" name="end_date" id="end_date" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" aria-label="End Date at this address" value="{{ $address->end_date }}"> 
             </div>
         </div>
 

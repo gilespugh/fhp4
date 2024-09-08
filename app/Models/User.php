@@ -42,11 +42,7 @@ class User extends Authenticatable
       return $this->hasMany(Occupation::class);
    }
 
-   // Relationship With MarriagePerson
-   public function MarriagePerson(): HasMany 
-   {
-      return $this->hasMany(MarriagePerson::class);
-   }
+   
      
    // Relationship With Image
    public function images(): HasMany 

@@ -21,14 +21,20 @@ class MarriageController extends Controller
      * Show the form for creating a new resource.
      */
     public function create(Request $request)
-    {        
-        $person = Person::where('first_name', '=', request()->first_name_1)->where('last_name', '=',  request()->last_name_1)->get();
+    {
+        $spouses_A = Person::where('first_name', '=', request()->first_name_1)->where('last_name', '=',  request()->last_name_1)->get();
 
-        $spouse = Person::where('first_name', $request->first_name_2)->where('last_name', $request->last_name_2)->get();
+        $spouses_B = Person::where('first_name', $request->first_name_2)->where('last_name', $request->last_name_2)->get();
+        
+        foreach($spouses_A as $first_spouse){
+            $spouse_A = $first_spouse;
+        }
 
-        // dump($person, $spouse);
+        foreach($spouses_B as $second_spouse){
+            $spouse_B = $second_spouse;
+        }
 
-        return view('/marriage/create')->with('person', $person)->with('spouse', $spouse);        
+        return view('/marriage/create')->with('spouse_A', $spouse_A)->with('spouse_B', $spouse_B);
     }
 
     /**
@@ -36,15 +42,13 @@ class MarriageController extends Controller
      */
     public function store(Request $request)
     {
-        //dd($request->all());
-
         $marriageFields = $request->validate([
-            'person_id' => 'string', 
-            'spouse_id' => 'string', 
+            'spouse_A_id' => 'string',
+            'spouse_B_id' => 'string',
             'partner_type' => 'nullable',
             'marriage_date' => 'before:today|nullable',
             'marriage_location' => 'string|nullable',
-            'divorce_date' => 'before:today|nullable',          
+            'divorce_date' => 'before:today|nullable',
             'sources' => 'string|nullable',
         ]);
 
@@ -52,7 +56,13 @@ class MarriageController extends Controller
 
         $marriageFields = $user_id + $marriageFields; // add at start of array the user_id value for each address using array union(+)
 
-        Marriage::create($marriageFields);
+        $marriage = Marriage::create($marriageFields);
+        
+        DB::transaction(function () use ($marriage){
+            $marriage->people()->attach($marriage->spouse_A_id);
+            $marriage->people()->attach($marriage->spouse_B_id);
+        });
+
 
         return redirect('/home')->with('success', 'Marriage/Partnership stored successfully');
     }

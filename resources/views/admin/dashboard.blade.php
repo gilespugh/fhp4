@@ -28,13 +28,39 @@
                 <h2 class="text-base sm:text-lg  md:text-xl lg:text-2xl font-bold">Create</h2>
             </div>
 
-            <div class="col-start-4 col-span-3 mx-auto">
+            <div class="col-start-4 col-span-3 mx-auto place-items-center">
 
-                <div class=" ">
-                    <a href="/forms"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">New Entry</button></a>
+                <div class=" mt-4 ">
+                    <a href="/people/create"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">New Person</button></a>
+                </div>
+
+                <div class="mt-4 ">
+                    <a href="/addresses/search-id-create"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">New Address</button></a>
+                </div>
+
+                <div class=" mt-4 ">
+                    <a href="/occupations/search-id-create"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">New Occupation</button></a>
+                </div>
+            </div>
+
+            <div class="col-start-3 col-span-5  ">
+                <div class=" text-center ">
+                    <a href="{{ route('searches.twoIds') }}"> <button class="w-80 h-20 rounded-full px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Marriage/ Civil Partnership/ Long Term Relationship</button></a>
+                </div>
+            </div>
+       
+            <div class="col-start-4 col-span-3 mx-auto"> 
+
+                <div class=" mt-2 ">
+                    <a href="/documents/search-id-create"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">New Document</button></a>
+                </div>
+
+                <div class=" mt-4 ">
+                    <a href="/images/search-id-create"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">New Image</button></a>
                 </div>
 
             </div>
+
             <div class="col-start-4 col-span-3 text-center mt-5">
                 <h2 class="text-base sm:text-lg  md:text-xl lg:text-2xl font-bold"><span class="text-green-700">Update</span> or <span class="text-red-600">Delete</span></h2>
             </div>
@@ -61,42 +87,14 @@
                 </div>
             </div>
             <div class="col-start-4 col-span-3 mx-auto">                
-                <div class=" ">
+                <div class=" mt-2 ">
                     <a href="{{ route('document-admin.index') }}"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Document</button></a>
                 </div>
-                <div class="mt-4 ">
+                <div class=" mt-4 ">
                     <a href="{{ route('image-admin.index') }}"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Image</button></a>
                 </div>                         
             </div>
-
-            {{-- <div class="col-start-4 col-span-3 text-center mt-5">
-                <h2 class="text-base sm:text-lg  md:text-xl lg:text-2xl font-bold">Delete</h2>
-            </div>
-
-            <div class="col-start-4 col-span-3 mx-auto">
-                <div class="mt-4 ">
-                    <a href="/admin/person-admin/person-admin-list"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Delete a Person</button></a>
-                </div>
-                <div class="mt-4 ">
-                    <a href="{{ route('address-admin-list.index') }}"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Delete an Address</button></a>
-                </div>
-                <div class="mt-4 ">
-                    <a href="{{ route('occupation-admin-list.index') }}"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Delete an Occupation</button></a>
-                </div>                
-            </div>
-            <div class="col-start-3 col-span-5  ">
-                <div class="text-center">
-                    <a href="{{ route('marriage-admin-list.index') }}"> <button class="w-80 h-20 rounded-full px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Delete a Marriage/ Civil Partnership/ Long Term Relationship</button></a>                    
-                </div>
-            </div>
-            <div class="col-start-4 col-span-3 mx-auto">                
-                <div class=" ">
-                    <a href="{{ route('document-admin.index') }}"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Delete a Document</button></a>
-                </div>
-                <div class="mt-4 ">
-                    <a href="{{ route('image-admin.index') }}t"> <button class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Delete an Image</button></a>
-                </div>                         
-            </div> --}}
+            
         </div>
     </x-slot>
 

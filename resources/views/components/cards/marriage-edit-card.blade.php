@@ -43,9 +43,9 @@
     <div class="mt-4 grid grid-cols-12 gap-4">
         <div class="col-start-2 col-span-5 ...">
             <label class="pl-2 italic text-sm" for="marriage_date" >(if only year known, use 1st Jan)</label>
-            <p class="pl-4 italic"> Currently recorded date: <span class="font-semibold"> {{date('d/m/Y', strtotime($marriage->marriage_date)) }} </span></p>
-            <p class="pl-4 italic">Enter a changed date below: </p>
-            <input class="pl-4" type="date" name="marriage_date" class="" id="marriage_date" aria-describedby="Date of Marriage" > 
+            {{-- <p class="pl-4 italic"> Currently recorded date: <span class="font-semibold text-red-600"> {{date('d/m/Y', strtotime($marriage->marriage_date)) }} </span></p>
+            <p class="pl-4 italic">Enter a changed date below: </p> --}}
+            <input class="pl-4" type="date" name="marriage_date" class="" id="marriage_date" aria-describedby="Date of Marriage"value="{{ $marriage->marriage_date }}" > 
             
             @error('marriage_date')
                 <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -54,9 +54,9 @@
 
         <div class="col-start-7 col-span-5 ...">
             <label class="px-2 italic text-sm" for="divorce_date" ><span class="">(if only year known, use 1st Jan)</label>
-            <p class="pl-4 italic"> Currently recorded date: <span class="font-bold"> {{date('d/m/Y', strtotime($marriage->divorce_date)) }} </span></p>
-            <p class="pl-4 italic">Enter a changed date below: </p>
-            <input class="pl-4" type="date" name="divorce_date" class="" id="divorce_date"  aria-describedby="Date of Divorce" >
+            {{-- <p class="pl-4 italic"> Currently recorded date: <span class="font-bold  text-red-600"> {{date('d/m/Y', strtotime($marriage->divorce_date)) }} </span></p>
+            <p class="pl-4 italic">Enter a changed date below: </p> --}}
+            <input class="pl-4" type="date" name="divorce_date" class="" id="divorce_date"  aria-describedby="Date of Divorce" value="{{ $marriage->divorce_date }}" >
 
             @error('divorce_date')
                 <p class="text-red-500 text-xs mt-1">{{$message}}</p>
