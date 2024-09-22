@@ -57,8 +57,8 @@ class OccupationController extends Controller
                 'occupations.*.role' => 'required|string',
                 'occupations.*.organisation'  => 'string|nullable',
                 'occupations.*.comments' => 'string|nullable',
-                'occupations.*.start_date' => 'date|nullable',
-                'occupations.*.end_date' => 'date|nullable',
+                'occupations.*.start_date' => 'date|before:today|nullable',
+                'occupations.*.end_date' => 'date|after:start_date|before:today|nullable',
 
             ]);
 
@@ -132,8 +132,8 @@ class OccupationController extends Controller
             'role' => 'required|string',
             'organisation'  => 'string|nullable',
             'comments' => 'string|nullable',
-            'start_date' => 'date|nullable',
-            'end_date' => 'date|nullable',
+            'start_date' => 'date|before:today|nullable',
+            'end_date' => 'date|after:start_date|before:today|nullable',
         ]);
 
         $occupation->update($formFields);      

@@ -46,9 +46,9 @@ class MarriageController extends Controller
             'spouse_A_id' => 'string',
             'spouse_B_id' => 'string',
             'partner_type' => 'nullable',
-            'marriage_date' => 'before:today|nullable',
+            'marriage_date' => 'date|before:today|nullable',
             'marriage_location' => 'string|nullable',
-            'divorce_date' => 'before:today|nullable',
+            'divorce_date' => 'date|after:marriage_date|before:today|nullable',
             'sources' => 'string|nullable',
         ]);
 
