@@ -19,8 +19,9 @@ class DocumentFactory extends Factory
     {
         return [
             'user_id' => User::inRandomOrder()->first()->id,
+            'doc_title' => $this->faker->sentence,
             'uploaded_file_path' => $this->faker->url,
-            'sources' => $this->faker->sentence,
+            'doc_source' => $this->faker->sentence,
         ];
     }
 }

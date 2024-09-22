@@ -21,21 +21,14 @@
     </div>
 
     <div class="mt-4 grid grid-cols-12 gap-4">
-        <div class="col-start-2 col-span-5 ...">
-            <fieldset>
-                
-                    <input type="radio" name="partner_type" id="married" value="married" checked/>
-                    <label for="long_term_relationship"class="ml-1">Married</label>
-                
-                    <input type="radio" name="partner_type" id="civil_partner" value="civil partner"/>
-                    <label for="civil_partner"class="ml-1">Civil Partner</label>
-                
-                    <input type="radio" name="partner_type" id="long_term_relationship" value="long term relationship"/>
-                    <label for="long_term_relationship" class="ml-1">Long term relationship</label>
-               
-            </fieldset>
-        </div> 
-        
+        <div class="col-start-2 col-span-5">            
+            <label class="pl-2" for="partner_type"><span class="">Choose a relationship type: </span></label>
+            <select name="partner_type" id="partner_type">
+                <option  value="Married" {{ "Married" === old('partner_type') ? 'selected' : '' }}>Married</option>
+                <option  value="Civil Partner" {{ "Civil Partner" === old('partner_type') ? 'selected' : '' }}>Civil Partner</option>
+                <option  value="Long term relationship" {{ "Long term relationship" === old('partner_type') ? 'selected' : '' }}>Long term relationship</option>
+            </select>
+        </div>         
     </div>
 
     <div class="mt-4 grid grid-cols-12 gap-4">
@@ -50,7 +43,7 @@
     <div class="mt-4 grid grid-cols-12 gap-4">
         <div class="col-start-2 col-span-5 ...">
             <label class="px-2 italic text-sm" for="marriage_date" >(if only year known, use 1st Jan)</label>
-            <input type="date" name="marriage_date" class="" id="marriage_date" aria-describedby="Date of Marriage">
+            <input type="date" name="marriage_date" class="" id="marriage_date" aria-describedby="Date of Marriage" value="{{old('marriage_date') }}" }}>
 
             @error('marriage_date')
                 <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -59,7 +52,7 @@
 
         <div class="col-start-7 col-span-5 ...">
             <label class="px-2 italic text-sm" for="divorce_date" ><span class="">(if only year known, use 1st Jan)</label>
-            <input type="date" name="divorce_date" class="" id="divorce_date"  aria-describedby="Date of Divorce">
+            <input type="date" name="divorce_date" class="" id="divorce_date"  aria-describedby="Date of Divorce" value="{{old('divorce_date') }}" }}>
 
             @error('divorce_date')
                 <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -146,7 +139,7 @@
 
     <div class="mt-4 grid grid-cols-12 gap-4">
         <div class="col-start-2 col-span-5 ...">
-            <textarea class="w-full h-16 px-3 py-2 text-base text-gray-700 placeholder-gray-400 border rounded-lg focus:shadow-outline" rows="10" name="sources" id="sources" placeholder="Source information." aria-label="Source information"></textarea>
+            <textarea class="w-full h-16 px-3 py-2 text-base text-gray-700 placeholder-gray-400 border rounded-lg focus:shadow-outline" rows="10" name="sources" id="sources" placeholder="Source information." aria-label="Source information">{{old('sources')}}</textarea>
 
             @error('sources')
                 <p class="text-red-500 text-xs mt-1">{{$message}}</p>

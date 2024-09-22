@@ -40,7 +40,7 @@
             @csrf
             @method('PUT')
 
-            <x-cards.marriage-edit-card :person="$person" :spouse="$spouse" :marriage="$marriage" />
+            <x-cards.marriage-edit-card :spouse_A="$spouse_A" :spouse_B="$spouse_B" :marriage="$marriage" />
             
             <div class="mt-10 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">

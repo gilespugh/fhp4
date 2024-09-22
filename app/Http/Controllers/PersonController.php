@@ -46,9 +46,7 @@ class PersonController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
-    {
-        $newPerson = DB::transaction(function () use($request, &$first_name, &$last_name, &$person) {
-                    
+    {                       
             $formFields = $request->validate([
                 'title' => 'string|nullable',
                 'first_name' => 'required|string|max:255',
@@ -84,81 +82,9 @@ class PersonController extends Controller
             $first_name = $person->first_name;
             $last_name = $person->last_name;
 
-            $lastInsertedPersonID = $person->id;
-                   
-            $data = $request->validate([
-                'documents.*.uploaded_file' => 'file|max:10240',
-            ]);
-
-            // $data['documents'];
-
-            // dump($data);
-            if(isset($data['documents'])){            
             
-                foreach($data['documents'] as $aFile)
-                {
-                    // dump($aFile);
-                    // Rename
-                    $originalFileName = $aFile['uploaded_file']->getClientOriginalName();
-                    $uniqueFileName = time().rand(99, 9999).$originalFileName;
 
-                    // Save File
-                    $file_path = Storage::putFileAs('public/documents', $aFile['uploaded_file'], $uniqueFileName);
-
-                    $document = Document::create(['user_id' => auth()->id(),'uploaded_file_path' => $file_path]);
-                    $lastInsertedDocumentID = $document->id;
-
-                    DB::table('document_person')->insert([
-                        
-                        'document_id' => $lastInsertedDocumentID,
-                        'person_id' => $lastInsertedPersonID,
-                        'created_at' => Carbon::now(),
-                        'updated_at' => Carbon::now(),
-                    ]); 
-                }
-
-            }
-
-            $image_data = $request->validate([
-                'images.*.uploaded_image' => 'file|max:10240',
-            ]);
-            
-            // $image_data['images'];
-
-            if(isset($image_data['images'])){             
-
-                foreach($image_data['images'] as $anImage)
-                {
-
-                    // Rename for uniqueness
-                    $originalImageName = $anImage['uploaded_image']->getClientOriginalName();
-                    $uniqueImageName = time().rand(99, 9999).$originalImageName;
-
-                    // Save File
-                    $image_path = Storage::putFileAs('public/images', $anImage['uploaded_image'], $uniqueImageName);
-
-                    $image = Image::create(['uploaded_image_path' => $image_path]);
-                    $lastInsertedImageID = $image->id;
-
-                    DB::table('image_person')->insert([
-
-                        'image_id' => $lastInsertedImageID,
-                        'person_id' => $lastInsertedPersonID,
-                        'created_at' => Carbon::now(),
-                        'updated_at' => Carbon::now(),
-                    ]); 
-
-                }
-
-            } // end of image_data
-
-            return $person;
-           
-        }); // end of  DB::transaction
-
-        
-
-        return to_route('selectNextEntries.show', ['first_name' => $first_name, 'last_name' => $last_name  ])->with('success', 'Person stored successfully');
+        return to_route('selectNextEntries.show', ['person' => $person, 'first_name' => $first_name, 'last_name' => $last_name  ])->with('success', 'Person stored successfully');
 
     }
 

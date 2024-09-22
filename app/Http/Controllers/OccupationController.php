@@ -62,9 +62,7 @@ class OccupationController extends Controller
 
             ]);
 
-            $enteredOccupations = $request->occupations;  // Get just the occupations information from the create $request
-
-           
+            $enteredOccupations = $request->occupations;  // Get just the occupations information from the create $request           
 
             foreach($enteredOccupations as $occupation){ 
 
@@ -78,7 +76,8 @@ class OccupationController extends Controller
                 $occupationAndPerson = $user_id + $occupationAndPerson; // add at start of array the user_id value for each occupation using array union(+)
                 
                 Occupation::create($occupationAndPerson);
-                // $person->occupation()->create($occupationAndPerson); //check if person_id superflous fi using this formulation
+                // $person->occupation()->create($occupationAndPerson); 
+                //check if person_id superflous if using this formulation
                             
             } // end of foreach loop
 

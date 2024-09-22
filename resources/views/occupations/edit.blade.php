@@ -35,7 +35,7 @@
 
             <div class="mt-10 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">
-                    <p class="text-base italic text-right pe-8">Enter this revised occupation into the database by clicking Submit. </p>
+                    <p class="text-base italic text-right pe-8">Enter this revised occupation by clicking Submit. </p>
                 </div>
                 <div class="col-start-7 col-span-5 ...">
                     <button type="submit" name="" class="w-52 h-10 rounded-full py-2 px-3 uppercase text-xs font-bold hover:text-red-500 border-2  border-gray-950 cursor-pointer tracking-wider bg-green-400  focus:shadow-outline">Submit</button>

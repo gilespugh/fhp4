@@ -27,7 +27,7 @@
 
         <div class=" mt-0 grid grid-cols-12 gap-4">
             <div class="col-start-2 col-span-10 ">       
-                <p class="italic text-center mt-6 px-4">The couple are <span class="font-bold"> {{  $person->first_name . ' ' . $person->last_name }}</span>  and <span class="font-bold"> {{ $spouse->first_name. ' ' . $spouse->last_name }}</span>. Please edit the details of their marriage / relationship below. </p>
+                <p class="italic text-center mt-6 px-4">The couple are <span class="font-bold"> {{  $spouse_A->first_name . ' ' . $spouse_A->last_name }}</span>  and <span class="font-bold"> {{ $spouse_B->first_name. ' ' . $spouse_B->last_name }}</span>. Please edit the details of their marriage / relationship below. </p>
             </div>
         </div>
         
@@ -35,7 +35,7 @@
             @csrf
             @method('PUT')
 
-            <x-cards.marriage-edit-card :person="$person" :spouse="$spouse" :marriage="$marriage" />
+            <x-cards.marriage-edit-card :spouse_A="$spouse_A" :spouse_B="$spouse_B" :marriage="$marriage" />
             
             <div class="mt-10 grid grid-cols-12 gap-4">
                 <div class="col-start-2 col-span-5 ...">

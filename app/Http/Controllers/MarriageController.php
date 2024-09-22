@@ -80,33 +80,32 @@ class MarriageController extends Controller
      */
     public function edit(Request $request)
     {
-        $person = Person::where('first_name', request()->first_name_1)->where('last_name', request()->last_name_1)->first();
-        // dump($person);
+        $spouses_A = Person::where('first_name', '=', request()->first_name_1)->where('last_name', '=',  request()->last_name_1)->get();
 
-        $person_id = $person->id;
-        // dump($person_id);
+        $spouses_B = Person::where('first_name', $request->first_name_2)->where('last_name', $request->last_name_2)->get();
+        
+        foreach($spouses_A as $first_spouse){
+            $spouse_A = $first_spouse;
+        }
 
-        $spouse = Person::where('first_name', $request->first_name_2)->where('last_name', $request->last_name_2)->first();
-        // dump($spouse);
+        foreach($spouses_B as $second_spouse){
+            $spouse_B = $second_spouse;
+        }
 
-        $spouse_id = $spouse->id;
-        // dump($spouse_id);
-       
         $marriage = DB::table('marriages')
-            ->where('person_id', $spouse_id)
-            ->where('spouse_id', $person_id)
+            ->where('spouse_A_id', $spouse_A->id)
+            ->where('spouse_B_id', $spouse_B->id)
             ->first();
        
         if($marriage == null){ //order fungible so if null, reverse the sequence
             $marriage = DB::table('marriages')
-                ->where('person_id', $person_id)
-                ->where('spouse_id', $spouse_id)
+                ->where('spouse_A_id', $spouse_A->id)
+                ->where('spouse_B_id', $spouse_B->id)
                 ->first();
         }
 
-        // dump($marriage_people);
-
-        return view('marriage/edit', ['marriage' => $marriage])->with('person', $person)->with('spouse', $spouse);      
+        return view('marriage/edit')->with('marriage', $marriage)->with('spouse_A', $spouse_A)->with('spouse_B', $spouse_B);
+             
     }
 
     /**
@@ -119,10 +118,9 @@ class MarriageController extends Controller
             abort(403, 'Unauthorised Action');
         }
 
-        $marriageFields = $request->validate([
+        // NB Spouse ID fields not updatable as would change the marriage partners
+        $marriageFields = $request->validate([            
             
-            'person_id' => 'string',
-            'spouse_id' => 'string',
             'partner_type' => 'nullable',
             'marriage_date' => 'before:today|nullable',
             'marriage_location' => 'string|nullable',
@@ -140,6 +138,6 @@ class MarriageController extends Controller
      */
     public function destroy(string $id)
     {
-        
+        // Can only be deleted by Administrator not User
     }
 }

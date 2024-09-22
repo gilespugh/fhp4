@@ -1,6 +1,6 @@
 <x-layout.guest>
     <x-slot name="title">
-        Person_Admin
+        Document_Admin
     </x-slot>
 
     <x-slot name="heading">

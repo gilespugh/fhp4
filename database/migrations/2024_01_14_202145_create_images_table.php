@@ -14,8 +14,9 @@ return new class extends Migration
         Schema::create('images', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id');
+            $table->text('description');
             $table->string('uploaded_image_path')->nullable();
-            $table->text('sources')->nullable();
+            $table->text('img_source')->nullable();
             $table->timestamps();
         });
     }

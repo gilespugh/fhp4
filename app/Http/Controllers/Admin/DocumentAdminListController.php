@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 
 // CHECK
@@ -34,14 +36,6 @@ class DocumentAdminListController extends Controller
         } catch (Exception $ex){
             return $ex;
         }                
-    }
-    
-     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        return view('admin.person-admin.create');
     }
 
     /**
@@ -120,15 +114,15 @@ class DocumentAdminListController extends Controller
                 $formFields = $request->validate([
                     
                     'user_id' => 'string|nullable',
+                    'doc_title' => 'string|nullable', 
                     'uploaded_file_path' => 'string|nullable',
-                    'sources' => 'string|nullable',   
+                    'doc_source' => 'string|nullable',   
         
                 ]);
         
                 $document->update($formFields);
         
-                return back()->with('success', 'Document updated successfully');
-                
+                return back()->with('success', 'Document updated successfully');                
 
             } else { 
                 return view('/home');
@@ -143,14 +137,17 @@ class DocumentAdminListController extends Controller
      */
     public function destroy(Document $document)
     {
-        
+        $file_path = 'uploaded_files/' . $document->uploaded_file_path;
+        // dd($file_path);
+
         try{
             $isAdmin = Auth::user()->isAdmin;
             if ( $isAdmin == 1){
-                DB::transaction(function () use ($document){
+                DB::transaction(function () use ($document, $file_path){
+                    File::delete($file_path);
                     $document->people()->detach();
                     $document->delete();
-                });
+                });                                                
                 
                 return redirect(route('admin.dashboard'))->with('success', 'Document deleted successfully');
             } else { 

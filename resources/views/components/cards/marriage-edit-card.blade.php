@@ -1,14 +1,14 @@
-<?php use Carbon\Carbon; ?>
-@props(['person', 'spouse', 'marriage'])
+@props(['spouse_A', 'spouse_B', 'marriage'])
 
+{{-- {{ dd($spouse_A) }} --}}
      
-    <input type="text" name="person_id" id="person_id" value="{{ $person->id }}" hidden>
+    <input type="text" name="spouse_A_id"  value="{{ $spouse_A->id }}" hidden>
 
     @error('person_id')
         <p class="text-red-500 text-xs mt-1">{{$message}}</p>
     @enderror
 
-    <input type="text" name="spouse_id"  value="{{ $spouse->id}}"  hidden>
+    <input type="text" name="spouse_B_id"  value="{{ $spouse_B->id}}"  hidden>
 
     @error('spouse_id')
         <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -23,10 +23,10 @@
     <div class="mt-4 grid grid-cols-12 gap-4">
         <div class="col-start-2 col-span-5 ...">            
             <label class="pl-2" for="partner_type"><span class="">Choose a relationship type: </span></label>
-            <select name="partner_type">
-                <option id="partner_type" value="Married">Married</option>
-                <option id="partner_type" value="Civil Partner">Civil Partner</option>
-                <option id="partner_type" value="Long term relationship">Long term relationship</option>
+            <select name="partner_type" id="partner_type">
+                <option  value="Married" {{ $marriage->partner_type == "Married" ? 'selected' : '' }}>Married</option>
+                <option  value="Civil Partner" {{ $marriage->partner_type == "Civil Partner" ? 'selected' : '' }}>Civil Partner</option>
+                <option  value="Long term relationship" {{ $marriage->partner_type == "Long term relationship" ? 'selected' : '' }}>Long term relationship</option>
             </select>
         </div>         
     </div>
@@ -43,8 +43,6 @@
     <div class="mt-4 grid grid-cols-12 gap-4">
         <div class="col-start-2 col-span-5 ...">
             <label class="pl-2 italic text-sm" for="marriage_date" >(if only year known, use 1st Jan)</label>
-            {{-- <p class="pl-4 italic"> Currently recorded date: <span class="font-semibold text-red-600"> {{date('d/m/Y', strtotime($marriage->marriage_date)) }} </span></p>
-            <p class="pl-4 italic">Enter a changed date below: </p> --}}
             <input class="pl-4" type="date" name="marriage_date" class="" id="marriage_date" aria-describedby="Date of Marriage"value="{{ $marriage->marriage_date }}" > 
             
             @error('marriage_date')
@@ -54,8 +52,6 @@
 
         <div class="col-start-7 col-span-5 ...">
             <label class="px-2 italic text-sm" for="divorce_date" ><span class="">(if only year known, use 1st Jan)</label>
-            {{-- <p class="pl-4 italic"> Currently recorded date: <span class="font-bold  text-red-600"> {{date('d/m/Y', strtotime($marriage->divorce_date)) }} </span></p>
-            <p class="pl-4 italic">Enter a changed date below: </p> --}}
             <input class="pl-4" type="date" name="divorce_date" class="" id="divorce_date"  aria-describedby="Date of Divorce" value="{{ $marriage->divorce_date }}" >
 
             @error('divorce_date')

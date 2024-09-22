@@ -61,11 +61,11 @@ class MarriageAdminListController extends Controller
 
                 DB::transaction(function () use($request, $person) {
 
-                    $enteredMarriages = $request-> marriage;  // Get just the  marriage_people (the name of the parent array) information from the $request
+                    $enteredMarriages = $request->marriage;  // Get just the  marriage_people (the name of the parent array) information from the $request
 
                     foreach($enteredMarriages as $marriage){ 
 
-                        $validatedAddress = Validator::make($marriage, [
+                        Validator::make($marriage, [
                             'partner_type' => 'string',                           
                             'marriage_date' => 'date',
                             'marriage_location' => 'string',
@@ -79,8 +79,8 @@ class MarriageAdminListController extends Controller
 
                         // dd($marriage);
 
-                        $inputtedAddress = Address::create($marriage);
-                        $person-> marriage_people()->attach($inputtedAddress);
+                        $inputtedMarriage = Marriage::create($marriage);
+                        $marriage->people()->attach($person->id);
 
                     } // end of foreach loop          
 
@@ -103,11 +103,11 @@ class MarriageAdminListController extends Controller
     /**
      * Show the form for editing a Person.
      */
-    public function edit( Marriage $marriage, Person $person, Person $spouse)
+    public function edit( Marriage $marriage, Person $spouse_A, Person $spouse_B)
     {
         // dd($marriage, $person, $spouse);
         
-        return view('admin.marriage-admin.edit', ['marriage' => $marriage, 'person' =>$person, 'spouse' => $spouse]);
+        return view('admin.marriage-admin.edit', ['marriage' => $marriage, 'spouse_A' =>$spouse_A, 'spouse_B' => $spouse_B]);
     }
 
     /**

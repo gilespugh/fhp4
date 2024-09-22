@@ -66,22 +66,18 @@ Route::get('/privacy-policy', function () {
 
 /* 
 * COMPONENT CONTROLLERS
-*/ 
-
-
+*/
 
 /*
 * FORM NAVIGATION
 */
 
 // Form: Select Next Entry
-Route::get('/form_navigation/select-next-entry/{first_name}/{last_name}', [SelectNextEntryController::class, 'show'])->name('selectNextEntries.show')->middleware('auth');
+Route::get('/form_navigation/select-next-entry/{person}/{first_name}/{last_name}', [SelectNextEntryController::class, 'show'])->name('selectNextEntries.show')->middleware('auth');
 
 
 // Form Navigation - Search For Id
 Route::get('/people/show', [PersonController::class, 'show'])->name('SearchId.show')->middleware('auth');
-
-
 
 
 /*
@@ -153,20 +149,19 @@ Route::get('/searches/search-marriage-by-ids', [SearchIdsController::class, 'ind
 * CRUD - MARRIAGE
 */
 
-Route::controller( MarriageController::class)->group(function () {
-    
+Route::controller(MarriageController::class)->group(function () {
+
     Route::get('/marriage/create', 'create')->name('marriage.create')->middleware('auth');
-    
+
     Route::post('/marriage/store', 'store')->name('marriage.store')->middleware('auth');
-    
+
     // Route::get('/marriage/{marriage}/{person}/{spouse}/edit', 'edit')->name('marriage.edit')->middleware('auth');
 
     Route::get('/marriage/edit', 'edit')->name('marriage.edit')->middleware('auth');
-    
+
     Route::put('/marriage/{marriage}', 'update')->name('marriage.update')->middleware('auth');
 
     Route::get('/marriage/search-ids-with-name', 'show')->name('marriage.show')->middleware('auth');
-
 });
 
 
@@ -176,15 +171,15 @@ Route::controller( MarriageController::class)->group(function () {
 */
 
 // Use of Route Group Controller approach
-Route::controller( AddressController::class)->group(function () {
+Route::controller(AddressController::class)->group(function () {
     Route::get('/addresses/create', 'create')->name('addresses.create');
     Route::get('/addresses/createWithinPerson', 'createWithinPerson')->name('addresses.createWithinPerson');
     Route::get('/addresses', 'index')->name('addresses.index');
-    Route::get('/addresses', 'show')->name('addresses.show');   
+    Route::get('/addresses', 'show')->name('addresses.show');
     Route::post('/addresses', 'store')->name('addresses.store');
-    Route::get('/addresses/edit/{address}/{person}', 'edit')->name('addresses.edit');
+    Route::get('/addresses/edit/{address}/{person_id}', 'edit')->name('addresses.edit');
     Route::put('/addresses/{address}', 'update')->name('addresses.update');
-    Route::delete('/addresses/{address}', 'destroy')->name('addresses.destroy');    
+    Route::delete('/addresses/{address}', 'destroy')->name('addresses.destroy');
 })->middleware('auth');
 
 Route::get('/addresses/search-id-create', function () {
@@ -214,15 +209,15 @@ Route::get('/occupations/search-id-create', function () {
 })->middleware('auth');
 
 // Use of Route Group Controller approach
-Route::controller( OccupationController::class)->group(function () {
+Route::controller(OccupationController::class)->group(function () {
     Route::get('/occupations/create', 'create')->name('occupations.create');
     Route::get('/occupations/createWithinPerson', 'createWithinPerson')->name('occupations.createWithinPerson');
     Route::get('/occupations', 'index')->name('occupations.index');
-    Route::get('/occupations', 'show')->name('occupations.show');   
+    Route::get('/occupations', 'show')->name('occupations.show');
     Route::post('/occupations', 'store')->name('occupations.store');
     Route::get('/occupations/edit/{occupation}/{person}', 'edit')->name('occupations.edit');
     Route::put('/occupations/{occupation}', 'update')->name('occupations.update');
-    Route::delete('/occupations/{occupation}', 'destroy')->name('occupations.destroy');    
+    Route::delete('/occupations/{occupation}', 'destroy')->name('occupations.destroy');
 })->middleware('auth');
 
 
@@ -238,16 +233,17 @@ Route::get('/documents/search-id-create', function () {
 })->middleware('auth');
 
 // Use of Route Group Controller approach
-Route::controller( DocumentController::class)->group(function () {
+Route::controller(DocumentController::class)->group(function () {
     Route::get('/documents/create', 'create')->name('documents.create');
-    Route::get('/documents/createWithinPerson', 'createWithinPerson')->name('documents.createWithinPerson');
     Route::get('/documents', 'index')->name('documents.index');
-    Route::get('/documents', 'show')->name('documents.show');   
+    Route::get('/documents', 'show')->name('documents.show');
     Route::post('/documents', 'store')->name('documents.store');
-    Route::get('/documents/edit/{document}/{person}', 'edit')->name('documents.edit');
+    Route::get('/documents/edit/{document}', 'edit')->name('documents.edit');
     Route::put('/documents/{document}', 'update')->name('documents.update');
-    Route::delete('/documents/{document}', 'destroy')->name('documents.destroy');    
+    Route::delete('/documents/{document}', 'destroy')->name('documents.destroy');
 })->middleware('auth');
+
+Route::get('/documents/createWithinPerson', [DocumentController::class, 'createWithinPerson'])->name('documents.createWithinPerson');
 
 
 /*
@@ -262,16 +258,17 @@ Route::get('/images/search-id-create', function () {
 })->middleware('auth');
 
 // Use of Route Group Controller approach
-Route::controller( ImageController::class)->group(function () {
+Route::controller(ImageController::class)->group(function () {
     Route::get('/images/create', 'create')->name('images.create');
-    Route::get('/images/createWithinPerson', 'createWithinPerson')->name('images.createWithinPerson');
     Route::get('/images', 'index')->name('images.index');
-    Route::get('/images', 'show')->name('images.show');   
+    Route::get('/images', 'show')->name('images.show');
     Route::post('/images', 'store')->name('images.store');
-    Route::get('/images/edit/{image}/{person}', 'edit')->name('images.edit');
+    Route::get('/images/edit/{image}', 'edit')->name('images.edit');
     Route::put('/images/{image}', 'update')->name('images.update');
-    Route::delete('/images/{image}', 'destroy')->name('images.destroy');    
+    Route::delete('/images/{image}', 'destroy')->name('images.destroy');
 })->middleware('auth');
+
+Route::get('/images/createWithinPerson', [ImageController::class, 'createWithinPerson'])->name('images.createWithinPerson');
 
 
 
@@ -309,7 +306,7 @@ Route::post('/user/authenticate', [UserController::class, 'authenticate']);
 */
 
 // Dashboard
-Route::get('/admin/dashboard', function(){
+Route::get('/admin/dashboard', function () {
     return view('admin.dashboard');
 })->name('admin.dashboard')->middleware(['auth', 'admin']);
 
@@ -338,7 +335,7 @@ Route::delete('/admin/person-admin/{person}', [PersonAdminListController::class,
 
 /* 
 * ADMIN-Address
-*/ 
+*/
 
 // Address Admin Page
 Route::get('/admin/address-admin/address-admin-list', [AddressAdminListController::class, 'index'])->name('address-admin-list.index')->middleware(['auth', 'admin']);
@@ -360,7 +357,7 @@ Route::delete('/admin/address-admin/{address}', [AddressAdminListController::cla
 
 /* 
 * ADMIN-Occupation
-*/ 
+*/
 
 // Occupation Admin Index Page
 Route::get('/admin/occupation-admin/occupation-admin-list', [OccupationAdminListController::class, 'index'])->name('occupation-admin-list.index')->middleware(['auth', 'admin']);
@@ -389,10 +386,6 @@ Route::delete('/admin/occupation-admin/{occupation}/destroy', [OccupationAdminLi
 // Marriage Admin Page
 Route::get('/admin/marriage-admin/marriage-admin-list', [MarriageAdminListController::class, 'index'])->name('marriage-admin-list.index')->middleware(['auth', 'admin']);
 
-// Route::get('/admin/marriage-admin/marriage-admin-list', function(){
-//     return view('/admin/marriage-admin/marriage-admin-list');
-// })->middleware(['auth', 'admin']);
-
 // Show Create Form
 Route::get('/admin/marriage-admin', [MarriageAdminListController::class, 'create'])->name('marriage-admin.create')->middleware('auth');
 
@@ -400,7 +393,7 @@ Route::get('/admin/marriage-admin', [MarriageAdminListController::class, 'create
 Route::post('/admin/marriage-admin', [MarriageAdminListController::class, 'store'])->name('marriage-admin.store')->middleware('auth');
 
 // Marriage Admin Edit Page
-Route::get('/admin/marriage-admin/edit/{marriage}/{person}/{spouse}', [MarriageAdminListController::class, 'edit'])->name('marriage-admin.edit')->middleware(['auth', 'admin']);
+Route::get('/admin/marriage-admin/edit/{marriage}/{spouse_A}/{spouse_B}', [MarriageAdminListController::class, 'edit'])->name('marriage-admin.edit')->middleware(['auth', 'admin']);
 
 // Marriage Admin Update Page
 Route::put('/admin/marriage-admin/{marriage}', [MarriageAdminListController::class, 'update'])->name('marriage-admin.update')->middleware(['auth', 'admin']);
@@ -422,7 +415,7 @@ Route::get('/admin/document-admin', [DocumentAdminListController::class, 'create
 Route::post('/admin/document-admin', [DocumentAdminListController::class, 'store'])->name('document-admin.store')->middleware('auth');
 
 // Document Admin Edit Page
-Route::get('/admin/document-admin/{document}/edit', [DocumentAdminListController::class, 'edit'])->name('document-admin.edit')->middleware(['auth', 'admin']);
+Route::get('/admin/document-admin/edit/{document}', [DocumentAdminListController::class, 'edit'])->name('document-admin.edit')->middleware(['auth', 'admin']);
 
 // Document Admin Update Page
 Route::put('/admin/document-admin/{document}', [DocumentAdminListController::class, 'update'])->name('document-admin.update')->middleware(['auth', 'admin']);
@@ -445,7 +438,7 @@ Route::get('/admin/image-admin', [ImageAdminListController::class, 'create'])->n
 Route::post('/admin/image-admin', [ImageAdminListController::class, 'store'])->name('image-admin.store')->middleware('auth');
 
 // Image Admin Edit Page
-Route::get('/admin/image-admin/{image}/edit', [ImageAdminListController::class, 'edit'])->name('image-admin.edit')->middleware(['auth', 'admin']);
+Route::get('/admin/image-admin/edit/{image}', [ImageAdminListController::class, 'edit'])->name('image-admin.edit')->middleware(['auth', 'admin']);
 
 // Image Admin Update Page
 Route::put('/admin/image-admin/{image}', [ImageAdminListController::class, 'update'])->name('image-admin.update')->middleware(['auth', 'admin']);

@@ -18,9 +18,9 @@
 
     <x-slot name="content">
         <div class="mt-4 grid grid-cols-9 gap-4">
-            <div class="col-start-4 col-span-3">
+            <div class="col-start-3 col-span-5">
 
-                <p class="text-center">This page is for amending the database by selecting a person's details, their address, their occupation, their relationship or a related document or image.  
+                <p class="text-center">This page is for amending the database. You can select a person's details, their address, their occupation, their relationship or a related document or image.  
               
             </div>
 

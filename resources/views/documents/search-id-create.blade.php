@@ -14,7 +14,7 @@
 
     <x-slot name="subheading">
         <div class="text-center ">            
-            <p class="px-3">Please enter below the First Name and Last Name of the Person for whom you wish to add a Document.</p>
+            <p class="px-3">Please enter below the First Name and Last Name of the Person for whom you wish to add a <span class="font-semibold">Document</span>.</p>
         </div> 
     </x-slot>    
     

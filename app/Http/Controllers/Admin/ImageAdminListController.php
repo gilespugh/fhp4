@@ -3,12 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use Exception;
-use App\Models\Person;
 use App\Models\Image;
+use App\Models\Person;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Validator;
 
 // CHECK
@@ -120,6 +121,7 @@ class ImageAdminListController extends Controller
                 $formFields = $request->validate([
                     
                     'user_id' => 'string|nullable',
+                    'description' => 'string|nullable',
                     'uploaded_image_path' => 'string|nullable',
                     'sources' => 'string|nullable',                     
         
@@ -144,22 +146,24 @@ class ImageAdminListController extends Controller
     public function destroy(Image $image)
     {
         
+        $file_path = 'uploaded_images/' . $image->uploaded_image_path;
+
         try{
             $isAdmin = Auth::user()->isAdmin;
             if ( $isAdmin == 1){
-                DB::transaction(function () use ($image){
+                DB::transaction(function () use ($image, $file_path){
+                    File::delete($file_path);
                     $image->people()->detach();
                     $image->delete();
-                });
+                });                                                
                 
-                return redirect(route('admin.dashboard'))->with('success', 'Image deleted successfully');
+                return redirect(route('admin.dashboard'))->with('success', 'Document deleted successfully');
             } else { 
                 return view('/home');
             }
         } catch (Exception $ex){
             return $ex;
         }
-        
     }
 }
 

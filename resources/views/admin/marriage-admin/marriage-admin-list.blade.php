@@ -53,7 +53,8 @@
                                 <td>{{ $marriage->updated_at }}</td>
                                 <td>
                                     
-                                     <form method="GET" action="{{ route('marriage-admin.edit', ['marriage' => $marriage, 'person' => App\Models\Person::find($marriage->spouse_A_id) , 'spouse' => App\Models\Person::find($marriage->spouse_B_id) ]) }}">
+                                     <form method="GET" action="{{ route('marriage-admin.edit', ['marriage' => $marriage, 'spouse_A' => App\Models\Person::find($marriage->spouse_A_id) , 
+                                     'spouse_B' => App\Models\Person::find($marriage->spouse_B_id) ]) }}">
                                         @csrf                                    
                                         <button  class="btn_update">Update</button>
                                     </form>                              

@@ -13,15 +13,8 @@
             </button>
         </form>
 
-        <form method="POST" action="{{ route('people.destroy', $person->id) }}">
-            @csrf
-            @method('delete')
-            <button class="bg-beige_cream hover:bg-green-400 text-red-600 text-xl font-bold py-2 my-2 mx-6 px-4 rounded-full border border-black ">
-                <i class="fa-solid fa-trash mx-3 pt-2 "></i> Delete
-            </button>
-        </form>
-
     </div>
+    
     <table class="table-auto text-center ">
         <tr class="border border-solid border-l-0 border-r-0 border-black text-base font-bold ">
             <th class="px-2">id</th>

@@ -14,8 +14,9 @@
 </div>
 
 <div class="mt-4 grid grid-cols-12 gap-4">
-    <div class="col-start-2 col-span-5 ...">
-        <input type="text" name="title" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Title" aria-label="Title" value="{{$person->title}}" >
+    <div class="col-start-2 col-span-5 ">
+        <label class="pl-3 italic" for="title">Title </label>    
+        <input type="text" name="title" id="title" class=" w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Title" aria-label="Title" value="{{$person->title}}" >
 
         @error('title')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -25,14 +26,16 @@
 
 <div class="mt-4 grid grid-cols-12 gap-4">
     <div class="col-start-2 col-span-5 ...">
-        <input type="text" name="first_name" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="First name *" aria-label="First name" value="{{$person->first_name}}" required>
+        <label class="pl-3 italic" for="first_name">First Name </label>
+        <input type="text" name="first_name" id="first_name" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="First name *" aria-label="First name" value="{{$person->first_name}}" required>
 
         @error('first_name')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
         @enderror
     </div>
     <div class="col-start-7 col-span-5 ...">
-        <input type="text" name="last_name" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Last name *" aria-label="Last name" value="{{$person->last_name}}" required>
+        <label class="pl-3 italic" for="last_name">Last Name </label>
+        <input type="text" name="last_name" id="last_name" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Last name *" aria-label="Last name" value="{{$person->last_name}}" required>
 
         @error('last_name')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -41,7 +44,8 @@
 </div>
 <div class="mt-4 grid grid-cols-12 gap-4">
     <div class="col-start-2 col-span-5 ...">
-        <input type="text" name="middle_names" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Middle names" aria-label="Middle names" value="{{$person->middle_names}}">
+        <label class="pl-3 italic" for="middle_names">Middle Names </label>
+        <input type="text" name="middle_names" id="middle_names" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Middle names" aria-label="Middle names" value="{{$person->middle_names}}">
 
         @error('middle_names')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -51,14 +55,16 @@
 
 <div class="mt-4 grid grid-cols-12 gap-4">
     <div class="col-start-2 col-span-5 ...">
-        <input type="text" name="previous_or_maiden_name" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Previous or maiden name" aria-label="Previous or maiden name" value="{{$person->previous_or_maiden_name}}">
+        <label class="pl-3 italic" for="previous_or_maiden_name">Previous or Maiden Name </label>
+        <input type="text" name="previous_or_maiden_name" id="previous_or_maiden_name" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Previous or maiden name" aria-label="Previous or maiden name" value="{{$person->previous_or_maiden_name}}">
 
         @error('previous_or_maiden_name')
             <p class="text-red-500 text-xs mt-1"> {{ $message }}</p>
         @enderror
     </div>
     <div class="col-start-7 col-span-5 ...">
-        <input type="text" name="previous_name2" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Second previous name" aria-label="Second previous name" value="{{$person->previous_name2}}">
+        <label class="pl-3 italic" for="previous_name2">Second Previous Name </label>
+        <input type="text" name="previous_name2" id="previous_name2" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Second previous name" aria-label="Second previous name" value="{{$person->previous_name2}}">
 
         @error('previous_name2')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -67,15 +73,16 @@
 </div>
 <div class="mt-4 grid grid-cols-12 gap-4">
     <div class="col-start-2 col-span-5 ...">
-        <input type="text" name="nickname" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Nickname e.g. Bob, Liz" aria-label="Nickname" value="{{$person->nickname}}">
+        <label class="pl-3 italic" for="nickname">Nickname </label>
+        <input type="text" name="nickname" id="nickname" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Nickname e.g. Bob, Liz" aria-label="Nickname" value="{{$person->nickname}}">
 
         @error('nickname')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
         @enderror
     </div>
 
-    <div class="col-start-7 col-span-5 ...">
-        <label for="gender" class="px-2">Gender:</label>
+    <div class="col-start-7 col-span-5 mt-7">
+        <label class="pl-3 italic " for="gender" >Gender</label>
         <select id="gender" name="gender" >
             <option value="not specified" select>Not specified</option>
             <option value="male" {{ $person->gender == "male" ? 'selected' : ''}}>Male</option>
@@ -97,6 +104,7 @@
 
 <div class="mt-4 grid grid-cols-12 gap-4">
     <div class="col-start-2 col-span-5 ...">
+        <br>
         <label class="pl-2" for="d_o_b">Date of Birth <span class="text-red-500">*</span> <span class="italic text-sm">(if only year known, use 1st Jan)</span></label>
         
         <input type="date" name="date_of_birth" class="pl-2" id="d_o_b" aria-describedby="Date of Birth" value="{{$person->date_of_birth}}">
@@ -107,7 +115,8 @@
 
     </div>
     <div class="col-start-7 col-span-5 ...">
-        <input type="text" name="place_of_birth" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Place of Birth" aria-describedby="Place of Birth" value="{{$person->place_of_birth}}">
+        <label class="pl-3 italic" for="place_of_birth">Place of Birth </label>
+        <input type="text" name="place_of_birth" id="place_of_birth" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Place of Birth" aria-describedby="Place of Birth" value="{{$person->place_of_birth}}">
 
         @error('place_of_birth')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -117,6 +126,7 @@
 
 <div class="mt-4 grid grid-cols-12 gap-4">
     <div class="col-start-2 col-span-5 ...">
+        <br>
         <label class="px-2" for="d_o_d">Date of Death <span class="italic text-sm">(if only year known, use 1st Jan)</span></label>
         <input type="date" name="date_of_death" class="" id="d_o_d" aria-describedby="Date of Death" value="{{$person->date_of_death}}">
 
@@ -125,7 +135,8 @@
         @enderror
     </div>
     <div class="col-start-7 col-span-5 ...">
-        <input type="text" name="place_of_death" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Place of Death" aria-describedby="Place of Death" value="{{$person->place_of_death}}">
+        <label class="pl-3 italic" for="place_of_death">Place of Death </label>
+        <input type="text" name="place_of_death" id="place_of_death" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Place of Death" aria-describedby="Place of Death" value="{{$person->place_of_death}}">
 
         @error('place_of_death')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -152,14 +163,16 @@
 
 <div class="mt-4 grid grid-cols-12 gap-4">
     <div class="col-start-2 col-span-5 ...">
-        <input type="text" name="father_first_name" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Father first name" aria-label="Father first name" value="{{$person->father_first_name}}">
+        <label class="pl-3 italic" for="father_first_name">Father First Name </label>
+        <input type="text" name="father_first_name" id="father_first_name" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Father first name" aria-label="Father first name" value="{{$person->father_first_name}}">
 
         @error('father_first_name')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
         @enderror
     </div>
     <div class="col-start-7 col-span-5 ...">
-        <input type="text" name="father_last_name" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Father last name" aria-label="Father last name" value="{{$person->father_last_name}}">
+        <label class="pl-3 italic" for="father_last_name">Father Last Name </label>
+        <input type="text" name="father_last_name" id="father_last_name" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Father last name" aria-label="Father last name" value="{{$person->father_last_name}}">
 
         @error('father_last_name')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -169,14 +182,16 @@
 </div>
 <div class="mt-4 grid grid-cols-12 gap-4">
     <div class="col-start-2 col-span-5 ...">
-        <input type="text" name="mother_first_name" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Mother first name" aria-label="Mother first name" value="{{$person->mother_first_name}}">
+        <label class="pl-3 italic" for="father_last_name">Mother First Name </label>
+        <input type="text" name="mother_first_name" id="mother_first_name" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Mother first name" aria-label="Mother first name" value="{{$person->mother_first_name}}">
 
         @error('mother_first_name')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
         @enderror
     </div>
     <div class="col-start-7 col-span-5 ...">
-        <input type="text" name="mother_last_name" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Mother last name" aria-label="Mother last name" value="{{$person->mother_last_name}}">
+        <label class="pl-3 italic" for="mother_last_name">Mother Last Name </label>
+        <input type="text" name="mother_last_name" id="mother_last_name" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Mother last name" aria-label="Mother last name" value="{{$person->mother_last_name}}">
 
         @error('mother_last_name')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -194,7 +209,8 @@
 
 <div class="mt-4 grid grid-cols-12 gap-4">
     <div class="col-start-2 col-span-5 ...">
-        <input type="text" name="qualifs_medals" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Qualifications and medals" aria-label="Qualifications" value="{{$person->qualifs_medals}}">
+        <label class="pl-3 italic" for="qualifs_medals">Qualifications and Medals </label>
+        <input type="text" name="qualifs_medals" id="qualifs_medals" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Qualifications and medals" aria-label="Qualifications" value="{{$person->qualifs_medals}}">
 
         @error('qualifs_medals')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -207,7 +223,8 @@
 
 <div class="mt-10 grid grid-cols-12 gap-4">
     <div class="col-start-2 col-span-5 ...">
-        <input type="text" name="country_of_domicile" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Country of domicile" aria-label="Country of domicile" value="{{$person->country_of_domicile}}">
+        <label class="pl-3 italic" for="country_of_domicile">Country of Domicile </label>
+        <input type="text" name="country_of_domicile" id="country_of_domicile" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Country of domicile" aria-label="Country of domicile" value="{{$person->country_of_domicile}}">
 
         @error('country_of_domicile')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -219,7 +236,8 @@
 </div>
 <div class="mt-10 grid grid-cols-12 gap-4">
     <div class="col-start-2 col-span-5 ...">
-        <input type="text" name="principal_occupation" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Principal Occupation" aria-label="Principal Occupation" value="{{$person->principal_occupation}}">
+        <label class="pl-3 italic" for="principal_occupation">Principal Occupation </label>
+        <input type="text" name="principal_occupation" id="principal_occupation" class="w-full h-7 px-3 text-base placeholder-gray-400 border rounded-lg hover:shadow-outline" placeholder="Principal Occupation" aria-label="Principal Occupation" value="{{$person->principal_occupation}}">
 
         @error('principal_occupation')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -232,7 +250,8 @@
 
 <div class="mt-10 grid grid-cols-12 gap-4">
     <div class="col-start-2 col-span-10 ...">
-        <textarea class="w-full h-16 px-3 py-2 text-base text-gray-700 placeholder-gray-400 border rounded-lg focus:shadow-outline" name="comment" placeholder="Comment or additional information" aria-label="Comment" >{{$person->comment}}</textarea>
+        <label class="pl-3 italic" for="comment">Comment or additional information</label>
+        <textarea class="w-full h-16 px-3 py-2 text-base text-gray-700 placeholder-gray-400 border rounded-lg focus:shadow-outline" name="comment" id="comment" placeholder="Comment or additional information" aria-label="Comment" >{{$person->comment}}</textarea>
 
         @error('comment')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -309,7 +328,8 @@
 
 <div class="mt-4 grid grid-cols-12 gap-4">
     <div class="col-start-2 col-span-5 ...">
-        <textarea class="w-full h-16 px-3 py-2 text-base text-gray-700 placeholder-gray-400 border rounded-lg focus:shadow-outline" rows="10" name="sources" placeholder="Source information." aria-label="Source information" > {{$person->sources}}</textarea>
+        <label class="pl-3 italic" for="sources">Source information</label>
+        <textarea class="w-full h-16 px-3 py-2 text-base text-gray-700 placeholder-gray-400 border rounded-lg focus:shadow-outline" rows="10" name="sources" id="sources" placeholder="Source information." aria-label="Source information" > {{$person->sources}}</textarea>
 
         @error('sources')
             <p class="text-red-500 text-xs mt-1">{{$message}}</p>

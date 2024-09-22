@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Person;
 use Illuminate\Http\Request;
 use App\Models\MarriagePerson;
+use Ramsey\Uuid\Type\Integer;
 
 class SelectNextEntryController extends Controller
 {
@@ -35,9 +36,13 @@ class SelectNextEntryController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(String $first_name, String $last_name )
+    public function show(Person $person, String $first_name, String $last_name )
     {
-        return view('form_navigation.select-next-entry')->with(['first_name' => $first_name])->with(['last_name' => $last_name]);
+        
+        return view('form_navigation.select-next-entry')
+            ->with(['person_id' => $person->id])
+            ->with(['first_name' => $first_name])
+            ->with(['last_name' => $last_name]);
     }
 
     /**

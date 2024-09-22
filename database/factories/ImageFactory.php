@@ -19,8 +19,9 @@ class ImageFactory extends Factory
     {
         return [
             'user_id' => User::inRandomOrder()->first()->id,
+            'description' =>$this->faker->sentence,
             'uploaded_image_path' => $this->faker->imageUrl,
-            'sources' => $this->faker->sentence,
+            'img_source' => $this->faker->sentence,
         ];
     }
 }
