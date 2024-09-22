@@ -61,8 +61,8 @@ class AddressController extends Controller
             foreach($enteredAddresses as $address){ 
 
                 $validatedAddress = Validator::make($address, [
-                    'start_date' => 'date|nullable',
-                    'end_date' => 'date|nullable',
+                    'start_date' => 'date|before:today|nullable',
+                    'end_date' => 'date|after:start_date|before:today|nullable',
                     'building_name' => 'string|nullable',
                     'number_road_name' => 'string',
                     'village_area_of_town' => 'string|nullable',
@@ -140,8 +140,8 @@ class AddressController extends Controller
 
         $formFields = $request->validate([
             
-            'start_date' => 'date|nullable',
-            'end_date' => 'date|nullable',
+            'start_date' => 'date|before:today|nullable',
+            'end_date' => 'date|after:start_date|before:today|nullable',
             'building_name' => 'string|nullable',
             'number_road_name' => 'string',
             'village_area_of_town' => 'string|nullable',
