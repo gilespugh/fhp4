@@ -122,7 +122,6 @@ Route::delete('/people/{person}', [PersonController::class, 'destroy'])->name('p
 // Manage People
 Route::get('/people/manage', [PersonController::class, 'manage'])->middleware('auth');
 
-
 // Show Single Person
 Route::get('/people/show', [PersonController::class, 'show'])->name('people.show')->middleware('auth');
 
@@ -130,6 +129,12 @@ Route::get('/people/show', [PersonController::class, 'show'])->name('people.show
 Route::get('/people/search-id', function () {
     return view('people.search-id');
 })->middleware('auth');
+
+Route::get('/people/parent-child', function () {
+    return view('people.parent-child');
+})->name('people.parent_child')->middleware('auth');
+
+Route::get('/people', [PersonController::class, 'parent_update'])->name('people.parent_update')->middleware('auth');
 
 /*
 * CRUD - MARRIAGE SEARCH

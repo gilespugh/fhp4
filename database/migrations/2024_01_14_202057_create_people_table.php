@@ -33,8 +33,18 @@ return new class extends Migration
             $table->string('father_last_name')->nullable();
             $table->string('mother_first_name')->nullable();
             $table->string('mother_last_name')->nullable();
-            $table->string('father_id')->nullable();
-            $table->string('mother_id')->nullable();
+
+            $table->unsignedBigInteger('father_id')->nullable();
+            $table->foreign('father_id')
+                ->references('id')
+                ->on('people')
+                ->cascadeOnDelete();
+            $table->unsignedBigInteger('mother_id')->nullable();
+            $table->foreign('mother_id')
+                ->references('id')
+                ->on('people')
+                ->cascadeOnDelete();
+                
             $table->string('qualifs_medals')->nullable();
             $table->string('country_of_domicile')->nullable();
             $table->string('principal_occupation')->nullable();

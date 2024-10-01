@@ -3,15 +3,9 @@
 namespace App\Http\Controllers;
 
 use Carbon\Carbon;
-use App\Models\Image;
 use App\Models\Person;
-use App\Models\Document;
-use Illuminate\View\View;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Validator;
+
 
 class PersonController extends Controller
 {
@@ -155,19 +149,68 @@ class PersonController extends Controller
      */
     public function destroy(Person $person)
     {
-
         // Make sure logged in user is owner
         if($person->user_id != auth()->id()) {
             abort(403, 'Unauthorized Action');
         }
-        
-        // if($listing->logo && Storage::disk('public')->exists($listing->logo)) {
-        //     Storage::disk('public')->delete($listing->logo);
-        // }
-
-        
+       
         $person->delete();
 
         return redirect('/')->with('success', 'Person deleted successfully');
+    }
+
+    public function parent_update()
+    {
+        $people = Person::get();
+
+        foreach($people as $person){
+            
+            if(isset($person->father_first_name) && isset($person->father_last_name)){
+                $dt1_f = new Carbon($person->date_of_birth);                
+                $dt2_f = new Carbon($person->date_of_birth);
+                
+                $seventy_f = date($dt1_f->subYears(70));
+                $fifteen_f = date($dt2_f->subYears(15));
+                
+                // add try ... catch
+                $fathers = Person::where('first_name', '=', $person->father_first_name)->where('last_name', '=', $person->father_last_name)->whereBetween('date_of_birth',  [$seventy_f, $fifteen_f ])->get();
+                
+                foreach($fathers as $father){
+                    // dump($father->id);
+
+                    $person->father_id = $father->id;
+                        $person->save();
+                    
+                    // EXISTS
+                    // if(!Person::where('id', $person->id)->where('father_id', $person->father_id)->exists()){
+                    //     $person->father_id = $father->id;
+                    //     $person->save(); 
+                    // }                    
+                }            
+            }
+            if(isset($person->mother_first_name) && isset($person->mother_last_name)){
+                
+                $dt1_m = new Carbon($person->date_of_birth);                
+                $dt2_m = new Carbon($person->date_of_birth);
+                
+                $seventy_m = date($dt1_m->subYears(70));
+                $fifteen_m = date($dt2_m->subYears(15));
+                
+                // add try ... catch
+                $mothers = Person::where('first_name', '=', $person->mother_first_name)->where('last_name', '=', $person->mother_last_name)->whereBetween('date_of_birth',  [$seventy_m, $fifteen_m ])->get();
+                
+                foreach($mothers as $mother){
+                    // dump($mother->id);
+                    $person->mother_id = $mother->id;
+                        $person->save(); 
+
+                    // EXISTS
+                    // if(!Person::where('id', $person->id)->where('mother_id', $person->mother_id)->exists()){
+                    //     $person->mother_id = $mother->id;
+                    //     $person->save(); 
+                    // }
+                } 
+            }                
+        }
     }
 }
