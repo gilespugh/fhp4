@@ -130,11 +130,18 @@ Route::get('/people/search-id', function () {
     return view('people.search-id');
 })->middleware('auth');
 
+/**
+ * Update child-parent relationships
+ */
+
+
 Route::get('/people/parent-child', function () {
     return view('people.parent-child');
 })->name('people.parent_child')->middleware('auth');
 
 Route::get('/people', [PersonController::class, 'parent_update'])->name('people.parent_update')->middleware('auth');
+
+
 
 /*
 * CRUD - MARRIAGE SEARCH

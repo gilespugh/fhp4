@@ -58,7 +58,7 @@
                       <li><a class="px-4 py-2 block text-black " href="/addresses/search-id-edit">Update an Address</a></li>
                       <li><a class="px-4 py-2 block text-black " href="/occupations/search-id-edit">Update an Occupation</a></li>
                       <li><a class="px-4 py-2 block text-black" href="{{ route('searches.search-marriage-by-ids') }}"> Update a Marriage / Partnership</a></li>
-                      <li><a class="px-4 py-2 block text-black " href="{{ route('people.parent_child') }}">Update Parents</a></li>
+                      <li><a class="px-4 py-2 block text-black " href="{{ route('people.parent_child') }}">Update Parent-Child relationships</a></li>
                   </ul>
               </li>
 

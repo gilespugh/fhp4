@@ -179,13 +179,8 @@ class PersonController extends Controller
                     // dump($father->id);
 
                     $person->father_id = $father->id;
-                        $person->save();
-                    
-                    // EXISTS
-                    // if(!Person::where('id', $person->id)->where('father_id', $person->father_id)->exists()){
-                    //     $person->father_id = $father->id;
-                    //     $person->save(); 
-                    // }                    
+                    $person->save();
+                               
                 }            
             }
             if(isset($person->mother_first_name) && isset($person->mother_last_name)){
@@ -204,13 +199,9 @@ class PersonController extends Controller
                     $person->mother_id = $mother->id;
                         $person->save(); 
 
-                    // EXISTS
-                    // if(!Person::where('id', $person->id)->where('mother_id', $person->mother_id)->exists()){
-                    //     $person->mother_id = $mother->id;
-                    //     $person->save(); 
-                    // }
                 } 
             }                
         }
+        return redirect('/home')->with('success', 'Parent-child relationships updated');
     }
 }
