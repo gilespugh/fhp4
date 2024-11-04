@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\PersonCreated;
 use Carbon\Carbon;
 use App\Models\Person;
 use Illuminate\Http\Request;
@@ -76,7 +77,7 @@ class PersonController extends Controller
             $first_name = $person->first_name;
             $last_name = $person->last_name;
 
-            
+            PersonCreated::dispatch($person);
 
         return to_route('selectNextEntries.show', ['person' => $person, 'first_name' => $first_name, 'last_name' => $last_name  ])->with('success', 'Person stored successfully');
 
@@ -135,6 +136,7 @@ class PersonController extends Controller
 
         $person->update($formFields);
 
+        PersonCreated::dispatch($person);
 
         return back()->with('success', 'Entry edited successfully');
     }
