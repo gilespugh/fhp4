@@ -38,7 +38,10 @@
             
 
         </main>
-        <footer class="flex flex-row justify-center mt-32 mb-8">
+        <br>
+        <br>
+        <br>
+        <footer class="flex flex-row justify-center mt-50 mb-8">
             <div class="flex text-sm font-bold">
                 <a href="/privacy-policy"  class="hover:text-red-400"><p> Privacy Policy</p></a>
                 <p class="mx-10">&copy; {{ $carbon->year }} Giles Pugh - All Rights Reserved</p>
